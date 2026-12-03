@@ -104,7 +104,7 @@ main { overflow-x: clip; }
 
 /* land anchor jumps on the section titles, not on the big top paddings */
 #about { scroll-margin-top: -10.4rem; }
-#projects { scroll-margin-top: -32.8rem; }
+#projects { scroll-margin-top: -26rem; }
 #work { scroll-margin-top: -26rem; }
 
 img { display: block; max-width: 100%; }
@@ -406,16 +406,18 @@ ul, ol { list-style: none; }
 .statement__text {
   position: relative;
   grid-column: 9 / -1;
-  margin-top: 6rem;
+  margin-top: 12.8rem;
   font-size: max(14px, 1.5rem);
-  line-height: 1.5;
+  line-height: 1.8;
   letter-spacing: -0.02em;
   word-break: keep-all;
 }
+/* desktop wraps per syllable like the Figma frame */
+@media (min-width: 768px) { .statement__text { word-break: normal; } }
 
 /* ---------- MAIN: projects list ---------- */
 
-.projects { padding-top: 44.8rem; }
+.projects { padding-top: 38rem; }
 .section-title {
   grid-column: 1 / -1;
   font-family: var(--font-sf);
@@ -547,7 +549,7 @@ a.plist__row:hover { color: var(--accent); }
 
 /* ---------- MAIN: select projects ---------- */
 
-.work { padding-top: 44.2rem; padding-bottom: 8.4rem; }
+.work { padding-top: 44.2rem; padding-bottom: 8.87rem; }
 .work .section-title { font-family: var(--font-pre); }
 .chips {
   grid-column: 1 / -1;
@@ -571,8 +573,8 @@ a.plist__row:hover { color: var(--accent); }
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  row-gap: 9.3rem;
-  margin-top: 6.7rem;
+  row-gap: 10.12rem;
+  margin-top: 6.33rem;
 }
 .card {
   display: block;
@@ -596,8 +598,6 @@ a.plist__row:hover { color: var(--accent); }
   height: 100%;
   object-fit: cover;
 }
-.card--story .card__media > img.cover { object-position: 50% 40.5%; }
-.card--diptyque .card__media > img.cover { object-position: 50% 41.9%; }
 a.card .card__media::after {
   content: "";
   position: absolute;

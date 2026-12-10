@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>CAMPFLOW 전체 디스플레이</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Noto+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="cluster_v3.css">
+<style>
+/* CAMPFLOW 전체 디스플레이 프로토타입: 와이드 화면 3000 × 700 = 클러스터 1400(보는 곳) + 센터 1600(누르는 곳)
+   주행 그림 = 21_와이드_3D, 캠핑 그림 = 22_캠핑모드, 독 시트 = Figma 탭 프로토타입(1096:574)과 같은 배치 */
+:root{--en:"Montserrat","Pretendard Variable","Noto Sans KR",sans-serif;color-scheme:dark;--kr:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0B0D;color:#E6E8EC;font:15px/1.55 var(--kr);word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+code{font-size:.92em;color:#D4CCFF}
+.page{max-width:1900px;margin:0 auto;padding-block:26px 64px;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+html.raw body{background:#000}
+html.raw .page{max-width:none;padding:0}
+html.raw{padding:0}
+html.raw .hide{display:none}
+.head h1{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.head p{margin-top:6px;color:#A2A8B2;font-size:14px;max-width:110ch}
+
+/* 화면 틀: 디스플레이 전체를 한 번에 줄인다 */
+.frame{position:relative;width:100%;aspect-ratio:3000/700;margin-top:16px;overflow:hidden;background:#000;border-radius:12px;box-shadow:0 0 0 1px #24272D,0 24px 60px -28px rgba(0,0,0,.8)}
+html.raw .frame{margin:0;border-radius:0;box-shadow:none}
+html.emb,html.emb body{height:100%;overflow:hidden;background:transparent}
+html.emb .page,html.emb .frame{height:100%}
+html.emb .frame{aspect-ratio:auto;background:transparent}
+/* 웹쇼잉에 끼운 센터 화면(#embed=center)만: 길 안내·목적지·여행 에너지 카드가 오른쪽, 독이 가운데(Figma 480:3의 센터 배치). 홈 탭에서는 원래 홈 자리로 간다 */
+html.embc .dr .tbt{transform:translate(calc(781px - var(--hk) * 431px),calc(var(--hk) * 20px))}
+html.embc .dr .dest{left:1077px}
+html.embc .dr .en{transform:translate(calc(1077px + var(--hk) * 3px),calc(var(--hk) * 112px))}
+.frame:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.disp{position:absolute;left:0;top:0;width:3000px;height:700px;transform-origin:0 0;overflow:hidden;background:#000;color:#F3F0FF;font-family:var(--kr)}
+.clz{position:absolute;left:0;top:0;width:1400px;height:700px;overflow:hidden;z-index:2}
+.clw{position:absolute;left:0;top:0;width:1400px;height:700px}
+/* 센터는 잘라 내지 않는다: 캠핑 3D가 클러스터 밑까지 깔린다(클러스터가 위) */
+.cen{position:absolute;left:1400px;top:0;width:1600px;height:700px;z-index:1}
+.off{visibility:hidden}
+
+/* ── 캠핑 클러스터(22_캠핑모드와 같음): 주행 때 속도 자리에 귀가 후 예상 ── */
+.cc{position:absolute;left:0;top:0;width:1400px;height:700px;overflow:hidden;color:#F5F3FA;font-family:var(--kr);
+  --sub:rgba(236,233,246,.72);--dim:rgba(236,233,246,.34);--st:#CDBBFF;--stbg:rgba(255,255,255,.075);--stln:rgba(255,255,255,.16)}
+.cc[data-st="warn"]{--st:#F88330;--stbg:rgba(248,131,48,.14);--stln:rgba(255,170,110,.42)}
+.cc[data-st="risk"]{--st:#FF5761;--stbg:rgba(255,70,84,.15);--stln:rgba(255,110,120,.45)}
+.cc .bg{display:none}
+.cc[data-st="ok"] .bg[data-t="ok"],.cc[data-st="warn"] .bg[data-t="warn"],.cc[data-st="risk"] .bg[data-t="risk"]{opacity:1}
+.cc .a{position:absolute;white-space:nowrap;line-height:1}
+.cc svg{display:block}
+.cc .clock{right:46px;top:39.7px;display:flex;gap:25px;align-items:baseline;font:400 30px/1 var(--en)}
+.cc .clock span{color:var(--sub)}
+.cc .clock b{font-weight:600;font-variant-numeric:tabular-nums}
+.cc .gear{left:96px;top:260.5px;font:400 114px/1 var(--en)}
+.cc .hero{left:0;width:1400px;top:203.2px;display:flex;justify-content:center;align-items:baseline;transition:opacity .26s ease-out,transform .26s ease-out}
+.cc .hero.swap{opacity:0;transform:translateY(8px)}
+.cc .hero .n{font:400 204px/1 var(--en);letter-spacing:-.01em;transition:color .6s ease-out}
+.cc .hero .u{font:400 62px/1 var(--en);margin-left:6px;transition:color .6s ease-out}
+.cc .hero .x{font:600 50px/1 var(--kr);margin-left:12px;letter-spacing:-.02em;color:var(--st)}
+.cc[data-st="risk"] .hero .n,.cc[data-st="risk"] .hero .u,.cc[data-st="warn"] .hero .n,.cc[data-st="warn"] .hero .u{color:var(--st)}
+.cc .herol{left:450px;width:500px;top:406.5px;text-align:center;font-size:27px;color:#F5F3FA}
+.cc .bat{left:249.3px;top:281.4px}
+.cc .bat .v{display:flex;align-items:center;font:400 48px/1 var(--en);letter-spacing:-.04em}
+.cc .bat .v svg{width:46.5px;height:22px;margin-right:13.5px;position:relative;top:1px}
+.cc .bat .v small{font-size:.44em;margin-left:0;align-self:flex-end;position:relative;bottom:3px}
+.cc .bat .s{position:absolute;left:0;top:57.1px;font-size:20px;color:#F5F3FA}
+.cc .rate{left:979.7px;top:284.6px;transition:opacity .26s ease-out}
+.cc .rate.swap{opacity:0}
+.cc .rate .ic{position:absolute;left:-12.7px;top:4.7px;width:66px;height:66px;color:#F5F3FA}
+.cc .rate .v{position:absolute;left:72px;top:-2.6px;display:flex;align-items:baseline;font:400 51.5px/1 var(--en);letter-spacing:-.01em;font-variant-numeric:tabular-nums;transition:color .6s ease-out}
+.cc .rate .v small{font:400 21px/1 var(--kr);margin-left:8px;color:var(--sub)}
+.cc[data-st="risk"] .rate .v,.cc[data-st="warn"] .rate .v{color:var(--st)}
+.cc .rate .s{position:absolute;left:69px;top:58.9px;font-size:18px;letter-spacing:-.02em;color:#F5F3FA}
+.cc .msg{left:0;width:1400px;top:542px;text-align:center;font-size:22px;color:#F5F3FA;transition:opacity .26s ease-out}
+.cc .msg.swap{opacity:0}
+.cc .cf{left:0;width:1400px;top:584px;display:flex;justify-content:center}
+.cc .pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 27px 0 22px;border-radius:24px;background:var(--stbg);box-shadow:inset 0 0 0 1px var(--stln);font-size:21px;color:var(--sub);transition:background-color .6s ease-out,box-shadow .6s ease-out}
+.cc .pill .w{margin-right:4px;display:inline-flex;align-items:center;gap:8px;color:var(--st);font-weight:600;transition:color .6s ease-out}
+.cc .pill .w svg{width:23px;height:23px}
+.cc .pill i{width:4px;height:4px;border-radius:50%;background:var(--dim)}
+.cc .pill .w.pulse svg{animation:pulse .7s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(1.35)}}
+
+/* ── 센터: 모드마다 레이어 하나(3D + 카드). 독과 시트는 두 모드가 같이 쓴다 ── */
+.ly{position:absolute;left:0;top:0;width:1600px;height:700px;transform-origin:40% 50%;
+  --st:#B9A4FF;--stbg:rgba(185,164,255,.14);--line:rgba(205,190,255,.14);--sub:rgba(228,222,255,.7);--dim:rgba(228,222,255,.42)}
+.ly[data-st="warn"]{--st:#F88330;--stbg:rgba(248,131,48,.16);--line:rgba(255,190,150,.18)}
+.ly[data-st="risk"]{--st:#FF6B74;--stbg:rgba(255,70,84,.16);--line:rgba(255,150,156,.18)}
+.ly.nt,.ly.nt *{transition:none!important}
+.ly > *{position:absolute}
+.ly canvas{left:0;top:0;width:1600px;height:700px}
+/* 클러스터의 물결이 센터로 넘어온다. 왼쪽 끝은 클러스터와 같은 검정에서 시작하고, 물결은 빛만 더한다 */
+.veil{left:0;top:0;width:1600px;height:700px;pointer-events:none;
+  background:radial-gradient(ellipse 980px 430px at 0 210px,rgba(0,0,0,.6),rgba(0,0,0,.32) 45%,rgba(0,0,0,.1) 75%,transparent),
+    linear-gradient(90deg,#000 0,rgba(0,0,0,.97) 110px,rgba(0,0,0,.9) 220px,rgba(0,0,0,.77) 340px,rgba(0,0,0,.58) 460px,rgba(0,0,0,.38) 580px,rgba(0,0,0,.2) 690px,rgba(0,0,0,.07) 790px,transparent 880px)}
+.wv{left:0;top:0;width:1600px;height:700px;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .9s ease-in-out;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 120px,rgba(0,0,0,.75) 260px,rgba(0,0,0,.52) 400px,rgba(0,0,0,.32) 540px,rgba(0,0,0,.16) 680px,rgba(0,0,0,.06) 800px,transparent 900px);
+  mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 120px,rgba(0,0,0,.75) 260px,rgba(0,0,0,.52) 400px,rgba(0,0,0,.32) 540px,rgba(0,0,0,.16) 680px,rgba(0,0,0,.06) 800px,transparent 900px)}
+.ly[data-st="ok"] .wv[data-t="ok"],.ly[data-st="warn"] .wv[data-t="warn"],.ly[data-st="risk"] .wv[data-t="risk"]{opacity:1}
+/* 웹쇼잉에 끼운 센터·캠핑 화면만(#embed=center|camp): Figma 480:3에서 사용자가 배경 위에 얹은 어둡게 하기(12-09).
+   Figma 값 그대로 = 선형 그라데이션 rgb(18,0,42) → 투명, Darken, 73%. 왼쪽 빛 물결만 가라앉고 오른쪽은 그대로다. 3D·물결 위, 글자·카드 아래.
+   주의·위험(Warning) 화면에도 똑같이 얹는다(12-09 사용자 지시). 23 본체 화면에는 없다 */
+.dk{display:none;left:0;top:0;width:1600px;height:700px;pointer-events:none;mix-blend-mode:darken;opacity:.73;transition:opacity .9s ease-in-out;
+  background:linear-gradient(100.06deg,rgba(18,0,43,1) 45px,rgba(16,0,38,.9) 103px,rgba(14,0,34,.8) 161px,rgba(13,0,30,.7) 219px,rgba(11,0,26,.6) 277px,rgba(9,0,21,.5) 334px,rgba(7,0,17,.4) 392px,rgba(5,0,13,.3) 450px,rgba(4,0,9,.2) 508px,rgba(2,0,4,.1) 566px,rgba(0,0,0,0) 624px)}
+.cp .dk{left:-1400px;width:3000px;
+  background:linear-gradient(108.41deg,rgba(18,0,43,1) 81px,rgba(16,0,38,.9) 186px,rgba(14,0,34,.8) 290px,rgba(13,0,30,.7) 395px,rgba(11,0,26,.6) 500px,rgba(9,0,21,.5) 604px,rgba(7,0,17,.4) 709px,rgba(5,0,13,.3) 814px,rgba(4,0,9,.2) 918px,rgba(2,0,4,.1) 1023px,rgba(0,0,0,0) 1128px)}
+html.embc .dr .dk,html.embp .cp .dk{display:block}
+.dr .dk{opacity:calc(.73 * (1 - var(--hk)))}
+.fail{left:560px;top:250px;width:640px;text-align:center;font-size:18px;color:var(--sub)}
+/* 유리(Figma 1127:2431 Glass 효과: 서리 46, 굴절 0.8, 깊이 78, 분산 0.67, 빛 −45° 0.8). 그림자 없음.
+   --ga = 채움 투명도(주행 내비 0.41 → 홈 1, 캠핑 V3 0.78, V5 0.14, V4 단색). 굴절·분산은 display.js(Chrome)가 덧붙인다 */
+@property --ga{syntax:'<number>';inherits:true;initial-value:1}
+.glass{--ga:1;--gb:.76;background:linear-gradient(180deg,rgba(22,18,46,calc(.62 * var(--ga))),rgba(8,6,20,calc(var(--gb) * var(--ga))));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(23px);backdrop-filter:blur(23px) var(--lg,)}
+/* 빛 테두리: 왼쪽 위가 조금 더 밝다 */
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.2) 50%,rgba(255,255,255,.16));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* 주행 레이어(21_와이드_3D와 같음) */
+.dr .labs{left:0;top:0;width:1600px;height:700px;pointer-events:none}
+.dr .labs div{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.dr .labs .rp{height:30px;padding:0 13px;border-radius:15px;background:rgba(9,7,22,.74);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:16px;line-height:30px;color:var(--sub)}
+.dr .labs .rp.on{color:#FFFFFF;font-weight:600;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st) 70%,transparent)}
+.dr .labs .pl{font-size:15px;color:rgba(228,222,255,.66);text-shadow:0 1px 8px #000,0 0 2px #000}
+.dr .labs .pl.dest{font-size:17px;font-weight:600;color:#FFFFFF}
+.dr .glass *{position:absolute;white-space:nowrap}
+.dr .tbt{left:0;top:28px;width:280px;height:112px;border-radius:26px}
+.dr .tbt .ti{left:22px;top:28px;width:56px;height:56px;color:#F3F0FF}
+.dr .tbt .ti svg{width:56px;height:56px;display:block}
+.dr .tbt .td{left:92px;top:22px;font:600 38px/1 var(--en);letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#FFFFFF}
+.dr .tbt .td *{position:static}
+.dr .tbt .td small{font-size:.66em;margin-left:.22em}
+.dr .tbt .tn{left:92px;top:69px;font-size:19px;letter-spacing:-.01em;color:var(--sub)}
+.dr .dest{left:296px;top:28px;width:488px;height:112px;border-radius:26px}
+.dr .dest .pin{left:22px;top:26px;width:26px;height:26px;color:#B9AEFF}
+.dr .dest .pin svg{width:26px;height:26px;display:block}
+.dr .dest b{left:58px;top:22px;font-size:23px;font-weight:600;letter-spacing:-.02em}
+.dr .dest .eta{left:58px;top:60px;font-size:18px;color:var(--sub);font-variant-numeric:tabular-nums}
+.dr .dest .eta *{position:static}
+.dr .dest .eta strong{font-weight:600;color:#F3F0FF}
+.dr .dest .arr{right:24px;top:18px;text-align:right}
+.dr .dest .arr *{position:static;display:block}
+.dr .dest .arr span{font-size:15px;color:var(--sub)}
+.dr .dest .arr i{margin-top:2px;font:400 40px/1 var(--en);font-style:normal;letter-spacing:-.02em;transition:color .9s}
+.dr .dest .arr em{display:none;margin-top:4px;font-size:13px;font-style:normal;color:var(--dim)}
+.dr .en{left:0;top:156px;width:488px;height:290px;border-radius:26px}
+.dr .en .hd{left:26px;top:22px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.dr .chip{right:20px;top:18px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 11px;border-radius:17px;background:var(--stbg);color:var(--st);font-size:17px;font-weight:600;transition:color .9s,background-color .9s}
+.dr .chip *{position:static}.dr .chip svg{width:20px;height:20px;display:block}
+.dr .en .lab{left:26px;top:66px;font-size:16px;color:#F3F0FF}
+.dr .en .num{left:22px;top:92px;font:400 68px/1 var(--en);letter-spacing:-.03em;transition:color .9s}
+.dr .en .num small{position:static;font-size:.4em;margin-left:.06em;color:var(--sub)}
+.dr[data-st="warn"] .en .num{color:var(--st)}
+.dr .en .pl{left:26px;top:166px;font-size:14px;color:var(--dim)}
+.dr .en .pl strong{position:static;font-weight:600;color:var(--sub)}
+.dr .en .why{left:190px;top:96px;width:276px;white-space:normal;text-wrap:balance;font-size:17px;line-height:1.45;color:var(--sub);transition:color .9s}
+.dr[data-st="warn"] .en .why{color:#F3F0FF}
+.dr .en svg.bar{left:26px;top:186px;width:436px;height:80px;overflow:visible;font-family:var(--kr)}
+
+/* 홈(주행 중): 지도가 왼쪽 카드(330, 28, 734 × 540)로 줄고, 오른쪽에 미디어와 여행 에너지가 선다.
+   --hk = 0(내비, 지도 전체) → 1(홈). 내 차는 카드 가운데로 온다(NAV.shift). 물결은 카드 뒤로 지나간다 */
+.dr{--hk:0}
+.dr canvas,.dr .labs{clip-path:inset(calc(var(--hk) * 28px) calc(var(--hk) * 536px) calc(var(--hk) * 132px) calc(var(--hk) * 330px) round calc(var(--hk) * 36px))}
+.dr .veil{opacity:calc(1 - var(--hk))}
+.dr .wv{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 734 540' preserveAspectRatio='none'%3E%3Crect width='734' height='540' rx='36'/%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 120px,rgba(0,0,0,.75) 260px,rgba(0,0,0,.52) 400px,rgba(0,0,0,.32) 540px,rgba(0,0,0,.16) 680px,rgba(0,0,0,.06) 800px,transparent 900px),var(--hole);
+  mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 120px,rgba(0,0,0,.75) 260px,rgba(0,0,0,.52) 400px,rgba(0,0,0,.32) 540px,rgba(0,0,0,.16) 680px,rgba(0,0,0,.06) 800px,transparent 900px),var(--hole);
+  -webkit-mask-size:100% 100%,calc(var(--hk) * 734px) calc(var(--hk) * 540px);mask-size:100% 100%,calc(var(--hk) * 734px) calc(var(--hk) * 540px);
+  -webkit-mask-position:0 0,calc(697px - var(--hk) * 367px) calc(298px - var(--hk) * 270px);mask-position:0 0,calc(697px - var(--hk) * 367px) calc(298px - var(--hk) * 270px);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-out,source-over;mask-composite:subtract,add}
+.dr .mapring{left:330px;top:28px;width:734px;height:540px;border-radius:36px;pointer-events:none;opacity:var(--hk);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 24px 60px rgba(0,0,0,.45)}
+.dr .tbt{transform:translate(calc(var(--hk) * 350px),calc(var(--hk) * 20px))}
+.dr .en{transform:translate(calc(var(--hk) * 1080px),calc(var(--hk) * 112px))}
+.dr .sbox{opacity:calc(1 - var(--hk))}
+.dr .nvonly{opacity:clamp(0,calc(1 - var(--hk)*2),1)}
+.dr .hmonly{opacity:clamp(0,calc(var(--hk)*2 - 1),1)}
+.dr:not(.hmv) .hmonly,.dr.nvh .nvonly{visibility:hidden;pointer-events:none}
+.dr .eta2{left:794px;top:48px;width:250px;height:112px;border-radius:26px}
+.dr .eta2 b{left:22px;top:24px;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.dr .eta2 b span{position:static;font:600 26px/1 var(--en)}
+.dr .eta2 .es{display:flex;gap:16px;left:22px;top:66px;font-size:17px;color:var(--sub);font-variant-numeric:tabular-nums}
+.dr .eta2 .es span{position:static}
+/* 홈 미디어 카드: 카드를 누르면 미디어 시트, 버튼은 재생·곡 넘김 */
+.dr .hm{left:1080px;top:28px;width:488px;height:224px;border-radius:26px;cursor:pointer}
+.dr .hm .hart{left:24px;top:24px;width:128px;height:128px;border-radius:16px;object-fit:cover;background:rgba(255,255,255,.05)}
+.dr .hm .htt{left:172px;top:30px;font:600 28px/1 var(--en);letter-spacing:-.01em}
+.dr .hm .hts{left:172px;top:68px;font:400 18px/1 var(--en);color:var(--sub)}
+.dr .hm .hprog{left:172px;top:110px;width:292px;height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.dr .hm .hprog i{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:#F3F0FF}
+.dr .hm .h0,.dr .hm .h1{top:126px;font:400 14px/1 var(--en);color:var(--sub);font-variant-numeric:tabular-nums}
+.dr .hm .h0{left:172px}.dr .hm .h1{left:364px;width:100px;text-align:right}
+.dr .hm .hb{top:156px;width:64px;height:48px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background-color .2s,transform .12s}
+.dr .hm .hb svg{position:static;width:24px;height:24px;display:block}
+.dr .hm .hb.pp{background:#FFFFFF;color:#0A0912}
+.dr .hm .hb:not(.pp):hover{background:rgba(255,255,255,.12)}
+.dr .hm .hb:active{transform:scale(.94)}
+.dr .hm .hb:focus-visible{outline:3px solid #B9A4FF;outline-offset:2px}
+
+/* 캠핑 레이어(22_캠핑모드와 같음) */
+.cp canvas{left:-1400px;width:3000px}
+.cp .veil,.cp .wv{left:-1400px;top:-545px;transform:scale(1.94);transform-origin:0 0}
+.cp .tags{left:-1400px;top:0;width:3000px;height:700px;pointer-events:none;transition:opacity .5s ease-out}
+.cp[data-sc="v3"] .tags{opacity:0}
+.cp .tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border-radius:15px;background:rgba(9,7,22,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:16px;line-height:1;color:#F3F0FF;white-space:nowrap;will-change:transform;transition:color .5s}
+.cp .tag i{width:8px;height:8px;border-radius:50%;background:#FFC48A;transition:background-color .5s}
+.cp .tag.off{color:var(--dim)}
+.cp .tag.off i{background:rgba(255,255,255,.22)}
+.cp .glass .p{position:absolute;white-space:nowrap}
+.cp .place{left:784px;top:28px;width:280px;height:112px;border-radius:26px}
+.cp .place b{left:24px;top:22px;font:600 13px/1 var(--en);letter-spacing:.24em;color:var(--st);transition:color .9s}
+.cp .place span{left:24px;top:44px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.cp .place em{left:24px;top:76px;font-size:16px;font-style:normal;color:var(--sub)}
+.cp .hd{left:26px;top:22px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.cp .chip{right:20px;top:18px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 11px;border-radius:17px;background:var(--stbg);color:var(--st);font-size:17px;font-weight:600;transition:color .9s,background-color .9s}
+.cp .chip svg{width:20px;height:20px;display:block}
+.cp .note{right:24px;top:25px;font-size:14px;color:var(--dim)}
+.cp .foot{left:20px;top:192px;width:448px;min-height:56px;padding:6px 8px 6px 6px;border-radius:14px;display:flex;gap:10px;white-space:normal;font-size:16.5px;line-height:1.45;color:#F3F0FF;transition:background-color .6s ease-out}
+.cp .foot svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--st);transition:color .9s}
+.cp .foot.fresh{background:color-mix(in srgb,var(--st) 14%,transparent)}
+.cp .foot .t{transition:opacity .26s}
+.cp .foot.swap .t{opacity:0}
+/* 지금 전기를 쓰는 곳(V4·V5). 켜고 끄는 버튼은 넣지 않는다 */
+.cp .use,.cp .rc{left:1080px;top:28px;width:488px;height:262px;border-radius:26px;transition:opacity .4s ease-out,visibility .4s}
+.cp[data-sc="v3"] .use,.cp:not([data-sc="v3"]) .rc{opacity:0;visibility:hidden}
+.cp .use svg.share{left:26px;top:64px;width:436px;height:14px}
+.cp .use .row{left:26px;width:436px;height:30px;display:flex;align-items:center;gap:10px;font-size:18px}
+.cp .use .row svg{width:22px;height:22px;color:var(--sub)}
+.cp .use .row b{margin-left:auto;font:400 22px/1 var(--en);font-variant-numeric:tabular-nums}
+.cp .use .row.off{color:var(--dim)}
+.cp .use .row.off b{font:400 17px/1 var(--kr)}
+.cp .use .r1{top:94px}.cp .use .r2{top:132px}
+.cp .use .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.cp .hr{left:26px;top:180px;width:436px;height:1px;background:var(--line)}
+/* 다시 계산했어요(V3): 도착하면 같은 자리에 먼저 뜬다 */
+.cp .rc .rw{left:26px;width:436px;height:56px;display:flex;align-items:center;font-size:18px;color:var(--sub)}
+.cp .rc .rw b{margin-left:auto;display:flex;align-items:baseline;gap:10px;font:400 28px/1 var(--en);color:#F3F0FF;font-variant-numeric:tabular-nums}
+.cp .rc .rw b i{font-style:normal;color:var(--dim)}
+.cp .rc .rw b small{font:400 15px/1 var(--kr);color:var(--dim)}
+.cp .rc .r1{top:76px}.cp .rc .r2{top:136px}.cp .rc .r3{top:196px}
+.cp .rc{transition:opacity .4s ease-out,visibility .4s,background .6s ease-out}
+.cp .rc.fresh{background:linear-gradient(180deg,color-mix(in srgb,var(--st) 18%,rgba(22,18,46,calc(.62 * var(--ga)))),rgba(8,6,20,calc(var(--gb) * var(--ga))))}
+.cp .rc .r2,.cp .rc .r3{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+/* 여행 에너지 */
+.dr .card{--ga:calc(.41 + .59 * var(--hk))}
+.cp .card{--ga:.78;--gb:.78;transition:opacity .4s ease-out,visibility .4s,--ga .9s ease-in-out}
+.cp[data-sc="v5"] .card{--ga:.14}
+.cp[data-st="risk"] .card{background:rgba(123,118,150,.16)}
+.cp .en{left:1080px;top:306px;width:488px;height:262px;border-radius:26px}
+.cp .en .basis{left:26px;top:60px;font-size:15px;color:var(--sub)}
+.cp .en .basis strong{font-weight:600;color:#F3F0FF}
+.cp .en svg.bar{left:26px;top:132px;width:436px;height:110px;overflow:visible;font-family:var(--kr)}
+.cp .en .legend{left:26px;top:224px;display:flex;gap:16px;font-size:13px;color:var(--dim)}
+.cp .en .legend span{display:inline-flex;align-items:center;gap:6px}
+.cp .en .legend i{display:inline-block;width:16px;height:9px;border-radius:3px}
+
+/* ── 아래 독(940 × 95): 탭은 화면 전환만. 차량을 조작하는 버튼은 없다 ── */
+.dock{position:absolute;left:0;top:588px;width:940px;height:95px;border-radius:28px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 27px;
+  background:linear-gradient(180deg,rgba(14,14,26,.72),rgba(8,8,16,.8))}
+.dock button{width:92px;height:72px;border-radius:14px;display:grid;place-items:center;color:rgba(232,234,244,.82);transition:background-color .25s ease-out,color .25s ease-out,box-shadow .25s ease-out,transform .12s ease-out}
+.dock button svg{width:30px;height:30px;display:block}
+.dock button[aria-current="page"]{background:rgba(120,128,200,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#FFFFFF}
+.dock button:active{transform:scale(.94)}
+.dock button:focus-visible,.sheet button:focus-visible{outline:3px solid #B9A4FF;outline-offset:2px}
+
+/* ── 시트: 누른 탭 자리에서 센터 위쪽(330, 28, 1238 × 540)으로 커진다(Figma 탭 프로토타입과 같은 자리) ── */
+.sheet{position:absolute;z-index:15;overflow:hidden;border-radius:36px;
+  background:linear-gradient(180deg,rgba(26,22,50,.8),rgba(10,8,22,.88));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(30px) saturate(130%);backdrop-filter:blur(30px) saturate(130%)}
+.sheet[hidden]{display:none}
+.sheet .sc{position:absolute;left:0;top:0;width:1238px;height:540px}
+.sheet .sc > *{position:absolute;white-space:nowrap}
+.sheet svg{display:block}
+.sheet .st{left:32px;top:44px;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.sheet .x{left:1142px;top:29px;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background-color .2s,transform .12s}
+.sheet .x svg{width:26px;height:26px}
+.sheet button:active{transform:scale(.96)}
+.sheet .ph{font-size:15px;color:var(--dimS)}
+.sheet{--subS:rgba(228,222,255,.66);--dimS:rgba(228,222,255,.4);--tile:rgba(255,255,255,.05);--tileln:rgba(255,255,255,.08)}
+/* 미디어 */
+.sheet .art{left:32px;top:115px;width:320px;height:320px;border-radius:20px;object-fit:cover;background:var(--tile)}
+.sheet .tt{left:392px;top:122px;font:600 46px/1 var(--en);letter-spacing:-.01em}
+.sheet .ts{left:392px;top:176px;font:400 24px/1 var(--en);color:var(--subS)}
+.sheet .prog{left:392px;top:234px;width:813px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.sheet .prog i{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:#F3F0FF}
+.sheet .t0,.sheet .t1{top:254px;font:400 18px/1 var(--en);color:var(--subS);font-variant-numeric:tabular-nums}
+.sheet .t0{left:392px}.sheet .t1{left:1105px;width:100px;text-align:right}
+.sheet .mb{top:300px;width:150px;height:87px;border-radius:22px;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background-color .2s,transform .12s}
+.sheet .mb svg{width:34px;height:34px}
+.sheet .mb.pp{background:#FFFFFF;color:#0A0912}
+.sheet .mph{left:392px;top:410px}
+/* 전화 */
+.sheet .conn{left:32px;top:116px;display:flex;align-items:center;gap:10px;font-size:18px;color:var(--subS)}
+.sheet .conn svg{width:20px;height:20px}
+.sheet .ctile{left:32px;top:160px;width:560px;height:300px;border-radius:28px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tileln)}
+.sheet .ctile > *{position:absolute;white-space:nowrap}
+.sheet .ctile .av{left:30px;top:28px;width:87px;height:87px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.sheet .ctile .av svg{width:38px;height:38px}
+.sheet .ctile b{left:30px;top:132px;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.sheet .ctile .cs{left:30px;top:176px;font-size:17px;color:var(--subS);font-variant-numeric:tabular-nums}
+.sheet .ctile .cb{left:30px;top:214px;height:60px;padding:0 28px 0 22px;border-radius:30px;background:#C9B8FF;color:#140F26;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;transition:background-color .2s,transform .12s}
+.sheet .ctile .cb svg{width:24px;height:24px}
+.sheet .ctile .cb.end{background:#FF6B74;color:#FFFFFF}
+/* 차량: 상태만 보여 준다(11/30 규칙 1·2). 눌리지 않는다 */
+.sheet .vt{width:282px;height:145px;border-radius:22px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tileln)}
+.sheet .vt > *{position:absolute;white-space:nowrap}
+.sheet .vt svg{left:24px;top:24px;width:30px;height:30px}
+.sheet .vt b{left:24px;top:74px;font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.sheet .vt span{left:24px;top:106px;font-size:16px;color:var(--subS);line-height:1}
+.sheet .vt.on span{color:#CDBBFF}
+/* 전체 앱 */
+.sheet .tile{top:115px;width:182px;height:200px;border-radius:22px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tileln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:background-color .2s,transform .12s}
+.sheet .tile svg{width:34px;height:34px}
+.sheet .tile b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.sheet .tile span{font-size:15px;color:var(--subS);margin-top:-8px}
+.sheet .tile.dis{opacity:.42}
+.sheet .x:hover,.sheet .mb:not(.pp):hover,.sheet button.tile:hover{background:rgba(255,255,255,.12)}
+/* 내비(캠핑 중): 집으로 가는 길 */
+.sheet .nv{left:32px;top:115px;width:1174px;height:300px;border-radius:28px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tileln)}
+.sheet .nv > *{position:absolute;white-space:nowrap}
+.sheet .nv .nic{left:30px;top:30px;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.sheet .nv .nic svg{width:28px;height:28px}
+.sheet .nv > b{left:106px;top:32px;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.sheet .nv .nsub{left:106px;top:70px;font-size:18px;color:var(--subS);line-height:1}
+.sheet .nv dl{left:30px;top:140px;width:1114px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sheet .nv dl div{padding-top:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.sheet .nv dt{font-size:17px;color:var(--subS)}
+.sheet .nv dd{margin-top:12px;display:flex;align-items:baseline;gap:6px;font:400 56px/1 var(--en);letter-spacing:-.02em}
+.sheet .nv dd small{font:400 22px/1 var(--en);color:var(--subS)}
+.sheet .nv dd em{margin-left:6px;font:600 24px/1 var(--kr);font-style:normal}
+.sheet .nv .ret dd{color:var(--stS)}
+.sheet .nv .ret dt{display:flex;align-items:center;gap:8px}
+.sheet .nv .ret dt span{display:inline-flex;align-items:center;gap:5px;color:var(--stS);font-weight:600}
+.sheet .nv .ret dt svg{width:19px;height:19px}
+.sheet .nph{left:32px;top:440px}
+
+@media (prefers-reduced-motion:reduce){.disp *{transition:none!important;animation:none!important}}
+
+/* ── 페이지(화면 밖): 시연 조작과 설명 ── */
+.now{margin-top:16px;min-height:24px;font-size:15px;color:#D9DCE1}
+.now b{font-weight:600;color:#FFFFFF;margin-right:8px}
+.pres{margin-top:14px}
+.pres-note{font-size:13px;color:#8C929C;margin-bottom:12px;max-width:110ch}
+.grps{display:flex;flex-wrap:wrap;gap:12px}
+.grp{background:#14161A;border:1px solid #23262C;border-radius:14px;padding:12px 14px 14px}
+.grp h3{font-size:12px;font-weight:600;color:#8C929C;margin-bottom:9px}
+.grp div{display:flex;flex-wrap:wrap;gap:6px}
+.grp button{background:#22252B;color:#E6E8EC;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap;transition:background-color .16s ease-out,color .16s ease-out,transform .12s ease-out}
+.grp button:hover{background:#2C3037}
+.grp button:active{transform:scale(.97)}
+.grp button[aria-pressed="true"]{background:#E6E8EC;color:#0A0B0D}
+.grp button:disabled{opacity:.35;cursor:default}
+.grp button:disabled:active{transform:none}
+.grp button:focus-visible{outline:2px solid #6E9BFF;outline-offset:2px}
+.grp button.demo[aria-pressed="true"]{background:#EFC07A;color:#1A1205}
+.grp kbd{font:inherit;font-size:11px;opacity:.6;margin-left:7px}
+.notes{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;font-size:14px;color:#B4BAC4}
+.notes h2{font-size:13px;font-weight:600;color:#E6E8EC;margin-bottom:6px}
+.notes li{list-style:none;padding:5px 0;border-top:1px solid #1E2126}
+@media (max-width:900px){.page{padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head hide">
+    <h1>CAMPFLOW 전체 디스플레이 프로토타입</h1>
+    <p>클러스터(왼쪽 1400)와 센터(오른쪽 1600)가 이어진 와이드 화면 하나예요. 화면 아래 독을 눌러 보고, 시연 조작으로 주행에서 캠핑까지 넘어가 보세요. 클러스터는 보는 곳이라 눌리지 않아요.</p>
+  </header>
+
+  <div class="frame" id="frame">
+    <div class="disp" id="disp">
+      <div class="clz">
+        <div class="clw" id="clDw"><div id="clD"></div></div>
+        <div class="clw off" id="clCw"><div class="cc" id="clC" data-st="ok">
+          <img class="bg" data-t="ok" src="assets/wave_ok.jpg" alt="">
+          <img class="bg" data-t="warn" src="assets/wave_warn.jpg" alt="">
+          <img class="bg" data-t="risk" src="assets/wave_risk.jpg" alt="">
+          <div class="a clock"><span>−3°C</span><b id="clk">16:00</b></div>
+          <div class="a gear">P</div>
+          <div class="a hero" id="hero"><span class="n" id="heroN">12</span><span class="u">%</span><span class="x" id="heroX" hidden>부족</span></div>
+          <div class="a herol">귀가 후 예상</div>
+          <div class="a bat">
+            <div class="v"><svg viewBox="0 0 46 24" fill="none" preserveAspectRatio="none"><rect x="1.2" y="1.2" width="39" height="21.6" rx="6" stroke="currentColor" stroke-width="2.4"/><rect x="42.5" y="8" width="3" height="8" rx="1.5" fill="currentColor"/><rect id="cellC" x="5" y="5" width="20.2" height="14" rx="3" fill="currentColor"/></svg><span id="battC">65</span><small>%</small></div>
+            <div class="s">현재 배터리</div>
+          </div>
+          <div class="a rate" id="rateBox">
+            <svg class="ic" id="rateIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></svg>
+            <div class="v"><span id="rate">30</span><small id="rateU">%</small></div>
+            <div class="s" id="rateS"></div>
+          </div>
+          <div class="a msg" id="msg"></div>
+          <div class="a cf"><div class="pill"><span class="w" id="pillW"></span><span id="pillB"></span></div></div>
+        </div></div>
+      </div>
+
+      <div class="cen" id="cen">
+        <div class="ly dr" id="lyD" data-st="ok">
+          <canvas id="glD"></canvas>
+          <div class="veil"></div>
+          <img class="wv" data-t="ok" src="assets/wave_c_ok.jpg" alt=""><img class="wv" data-t="warn" src="assets/wave_c_warn.jpg" alt="">
+          <i class="dk" aria-hidden="true"></i>
+          <div class="labs" id="labs"></div>
+          <i class="mapring" aria-hidden="true"></i>
+          <p class="fail" id="failD" hidden>3D 지도를 불러오지 못했어요. 인터넷에 연결한 뒤 새로고침하세요.</p>
+          <div class="glass tbt card" aria-label="다음 길 안내">
+            <span class="ti" id="ti"></span>
+            <b class="td"><span id="td">1.2</span><small id="tu">km</small></b>
+            <span class="tn" id="tn">44번 국도 우회전</span>
+          </div>
+          <div class="glass dest card nvonly">
+            <span class="pin" id="pin"></span>
+            <b>홍천 숲속 오토캠핑장</b>
+            <span class="eta"><strong>16:00</strong> 도착, <span id="rem">40.0 km</span> 남음</span>
+            <div class="arr"><span>도착 예상 배터리</span><i data-k="arr">70%</i><em>출발 전 예상 70%</em></div>
+          </div>
+          <div class="glass en card">
+            <span class="hd">여행 에너지</span><span class="chip" data-k="chip"></span>
+            <span class="lab">귀가 후 예상</span>
+            <b class="num" data-k="ret"></b>
+            <p class="why" data-k="why"></p>
+            <svg class="bar" id="barD" viewBox="0 0 436 80" aria-label="여행 에너지 구간 막대"></svg>
+          </div>
+          <div class="glass eta2 card hmonly" aria-label="도착 예정"><b><span>16:00</span> 도착</b><span class="es"><span id="rem2">40.0 km</span><span>배터리 <span id="arr2">70%</span></span></span></div>
+          <div class="glass hm card hmonly" id="hm" aria-label="미디어">
+            <img class="hart" id="hArt" src="assets/art_1.png" alt="">
+            <b class="htt" id="hT"></b><span class="hts" id="hS"></span>
+            <div class="hprog"><i id="hP"></i></div><span class="h0" id="h0"></span><span class="h1" id="h1"></span>
+            <button type="button" class="hb" data-h="prev" style="left:172px" aria-label="이전 곡"></button>
+            <button type="button" class="hb pp" data-h="play" id="hPP" style="left:250px"></button>
+            <button type="button" class="hb" data-h="next" style="left:328px" aria-label="다음 곡"></button>
+          </div>
+        </div>
+
+        <div class="ly cp off" id="lyC" data-st="ok" data-sc="v3">
+          <canvas id="glC"></canvas>
+          <div class="veil"></div>
+          <img class="wv" data-t="ok" src="assets/wave_c_ok.jpg" alt=""><img class="wv" data-t="warn" src="assets/wave_c_warn.jpg" alt=""><img class="wv" data-t="risk" src="assets/wave_c_risk.jpg" alt="">
+          <i class="dk" aria-hidden="true"></i>
+          <div class="tags"><div class="tag" id="tagCar"><i></i><span>차량 히터</span></div><div class="tag" id="tagTent"><i></i><span id="tagTentT">온풍기 (V2L)</span></div></div>
+          <p class="fail" id="failC" hidden>3D 장면을 불러오지 못했어요. 인터넷에 연결한 뒤 새로고침하세요.</p>
+          <div class="glass place card"><b class="p">CAMPING</b><span class="p">홍천 숲속 오토캠핑장</span><em class="p">2박 3일 중 1일차</em></div>
+
+          <div class="glass rc card" id="rcFoot" aria-label="다시 계산">
+            <span class="p hd">다시 계산했어요</span>
+            <div class="p rw r1"><span>캠핑장 도착</span><b><i>70 →</i>65%</b></div>
+            <div class="p rw r2"><span>캠핑에 쓸 수 있는 양</span><b><i>35 →</i>30%</b></div>
+            <div class="p rw r3"><span>귀가 후 예상</span><b><i>17 →</i>12%</b></div>
+          </div>
+
+          <div class="glass use card">
+            <span class="p hd">지금 전기를 쓰는 곳</span>
+            <svg class="p share" id="share" viewBox="0 0 436 14"></svg>
+            <div class="p row r1"><i class="sw" style="background:#B9AEFF"></i><span id="icHeat"></span><span>차량 히터</span><b id="pHeat">62%</b></div>
+            <div class="p row r2" id="rowFan"><i class="sw" style="background:rgba(228,222,255,.42)"></i><span id="icFan"></span><span>온풍기 (V2L)</span><b id="pFan">38%</b></div>
+            <i class="p hr"></i>
+            <div class="p foot" id="foot"><span id="footIc"></span><span class="t" id="footT"></span></div>
+          </div>
+
+          <div class="glass en card">
+            <span class="p hd">여행 에너지</span><span class="p chip" id="chipC"></span>
+            <svg class="p bar" id="barC" viewBox="0 0 436 110" aria-label="여행 에너지 구간 막대"></svg>
+          </div>
+        </div>
+
+        <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false"><div class="sc" id="sheetC"></div></div>
+        <nav class="glass dock" id="dock" aria-label="화면 탭"></nav>
+      </div>
+    </div>
+  </div>
+
+  <p class="now hide" id="now" aria-live="polite"></p>
+  <section class="pres hide" aria-label="시연 조작">
+    <p class="pres-note">아래 버튼은 차량 화면이 아니에요. 실제로 일어나는 일(캠핑장 도착, 고속 주행, 장비를 켜고 끄는 행동)을 흉내 내요. 차량 화면에서 누를 수 있는 곳은 아래 독과 열린 시트뿐이에요.</p>
+    <div class="grps" id="ctl">
+      <div class="grp"><h3>여정</h3><div><button type="button" data-p="drive">D 주행 시작<kbd>D</kbd></button><button type="button" data-p="camp">P 캠핑장 도착<kbd>P</kbd></button></div></div>
+      <div class="grp"><h3>주행 중 실제 상황</h3><div><button type="button" data-p="v1">예상대로 달림 V1<kbd>1</kbd></button><button type="button" data-p="v2">고속 주행 V2<kbd>2</kbd></button></div></div>
+      <div class="grp"><h3>캠핑 중 실제 상황</h3><div><button type="button" data-p="v4">22:00 히터와 온풍기 켬 V4<kbd>4</kbd></button><button type="button" data-p="v5">온풍기 끄고 히터 낮춤 V5<kbd>5</kbd></button></div></div>
+      <div class="grp"><h3>보기</h3><div><button type="button" data-p="demo" class="demo">처음부터 자동 재생</button><button type="button" data-p="full">전체 화면<kbd>F</kbd></button></div></div>
+    </div>
+  </section>
+
+  <div class="notes hide">
+    <ul><h2>흐름</h2><li>주행 V1 정상 ↔ V2 주의(고속 주행). 40 km를 다 달리면 저절로 도착해요</li><li>P 캠핑장 도착: 차가 서고 P단이 되면 캠핑 화면이 밀고 들어오며 커져요(0.9초). 클러스터 속도 자리에 귀가 후 예상이 들어와요</li><li>V3: 도착 배터리로 다시 계산(17 → 12%). 위 오른쪽 카드에 8초 동안 요약이 밝게 떠요</li><li>V4 위험 → 사용자가 실제로 온풍기를 끄면 V5 정상. 화면에는 끄는 버튼이 없어요</li></ul>
+    <ul><h2>누르는 곳</h2><li>독: 홈, 내비, 미디어, 전화, 차량, 전체 앱. 누른 탭 자리에서 시트가 커지며 열려요(0.35초)</li><li>주행 중 내비 = 큰 지도, 홈 = 왼쪽 작은 지도 + 오른쪽 음악, 여행 에너지(0.5초). 캠핑 중 홈 = 캠핑 화면. 내비는 캠핑 중에 "집으로 가는 길"을 보여 줘요</li><li>차량 시트는 상태만 보여 줘요(11/30 규칙 1, 2). 미디어 재생, 멈춤, 전화 걸기, 끊기만 눌려요</li><li>곡명과 연락처 "엄마"는 자리 표시예요</li></ul>
+    <ul><h2>숫자(기준 시나리오)</h2><li>V1 88 km/h, 80%, 귀가 후 17% / V2 121 km/h, 75%, 9% 주의</li><li>V3 도착 65%(예상 70%), 캠핑에 쓸 수 있는 양 35 → 30%, 귀가 후 12%</li><li>V4 22:00 59%, 시간당 2.0%, 12% 부족 / V5 22:10 시간당 1.0%, 10% 정상</li><li>시연이라 배터리, 주행 가능 거리는 실제보다 5배 빨리 줄어요</li><li>주소 끝 <code>#raw</code> = 화면만. 지명과 길 이름은 가상이에요</li></ul>
+  </div>
+</div>
+<script src="cluster_v3.js"></script>
+<script src="models3d.js"></script>
+<script src="nav3d.js"></script>
+<script src="camp3d.js"></script>
+<script src="display.js"></script>
+</body>
+</html>

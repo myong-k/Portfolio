@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CAMPFLOW phone prototype</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&display=swap">
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="phone.css">
+<style>:root{--sw:74;--sh:74}</style>
+</head>
+<body>
+<!-- Frame = Figma "Work / CAMPFLOW" Trip Planning block, x 100–840, y 80–820 (1rem = 10 Figma px).
+     Before trip: M1 캠핑 계획 + M2 에너지 예상. Pressing 다음 on M1 recalculates M2 and draws the link line. -->
+<div class="stage">
+  <svg class="flowlink" viewBox="0 0 740 740" aria-hidden="true">
+    <defs><linearGradient id="fl-g" x1="323" y1="0" x2="414" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6793FD"/><stop offset="1" stop-color="#FD98C3"/></linearGradient></defs>
+    <path id="fl-plan" pathLength="1" stroke-width="1.9" d="M323 593 C360 593 377 592.3 414 592.3"/>
+  </svg>
+  <div class="phw" style="--x:3.2;--y:4.608;--ps:.85462"><div class="phone" data-app="plan"></div></div>
+  <div class="phw" style="--x:42.967;--y:4.608;--ps:.85462;--d:.15s"><div class="phone" data-app="forecast"></div></div>
+</div>
+<script src="phone.js"></script>
+<script src="stage.js"></script>
+</body>
+</html>

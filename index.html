@@ -1,218 +1,138 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MIN K. — Visual &amp; Conceptual Designer</title>
-  <meta name="description" content="하나의 틀에 갇히지 않고 디자인의 경계를 넓혀가는 디자이너 강민경의 포트폴리오.">
-  <link rel="stylesheet" href="css/style.css?v=b1e0c1b6">
-  <script>try{if(sessionStorage.getItem("mk-fade")){sessionStorage.removeItem("mk-fade");document.documentElement.classList.add("is-entering")}}catch(e){}</script>
-  <script src="js/main.js?v=e828b094" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* --vw: page width without the scrollbar, the base of the --t unit (site.css) */(function(d){var r=d.documentElement,f=function(){r.style.setProperty('--vw',r.clientWidth+'px')};f();if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener('resize',f)})(document)</script>
+<title>MIN K. — Visual &amp; Conceptual Designer</title>
+<meta name="description" content="하나의 틀에 갇히지 않고 디자인의 경계를 넓혀가는 디자이너 강민경의 포트폴리오.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Archivo-Variable-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/uplus/hero.jpg">
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(!sessionStorage.getItem('mk-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}</script>
+<script src="js/site.js" defer></script>
+<script src="js/home.js" defer></script>
 </head>
-<body class="main">
-  <header class="site-header wrap grid">
-    <a class="logo" href="index.html">MIN K.</a>
-    <nav class="gnb" aria-label="주요 메뉴">
-      <a href="index.html#projects">PROJECTS</a>
-      <a href="index.html#about">ABOUT</a>
+<body data-page="home" data-root="">
+<header class="gnb isHomeLogo" style="--logo-p:1;--logo-o:0">
+  <span class="gnbBand" aria-hidden="true"></span>
+  <a class="gnbLogo isHidden" href="./" aria-label="MIN K. Home">MIN K.</a>
+  <div class="gnbPills"><button type="button" class="gnbPillToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbPanel"><span class="gnbPillMenu">Menu</span></button></div>
+  <div id="gnbPanel" class="gnbPanel" role="dialog" aria-label="Menu" inert>
+    <p class="gnbPanelLabel" aria-hidden="true">Menu</p>
+    <button type="button" class="gnbPanelClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
+    <nav class="gnbPanelNav" aria-label="Primary navigation">
+      <a href="./">Home</a><a href="about/">About</a><a href="work/">Work</a>
+      <button type="button" class="gnbPanelInquiry" aria-haspopup="dialog" data-inquiry>Contact<span class="gnbArrow" aria-hidden="true"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></span></button>
     </nav>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="stage" aria-hidden="true">
-        <div class="shape s-hero-tr" data-depth="1.6"><div class="shape__in"><img decoding="async" class="shape__frame" src="assets/main/shape-hero-tr-frame.svg" alt=""><img decoding="async" class="shape__dot" src="assets/main/shape-hero-tr-dot.svg" alt=""></div></div>
-        <div class="shape s-hero-l" data-depth="2.6"><div class="shape__in"><img decoding="async" class="shape__frame" src="assets/main/shape-hero-l-frame.svg" alt=""><img decoding="async" class="shape__dot" src="assets/main/shape-hero-l-dot.svg" alt=""></div></div>
-        <div class="shape s-hero-r" data-depth="2"><div class="shape__in"><img decoding="async" class="shape__dot" src="assets/main/shape-hero-r-dot.svg" alt=""><img decoding="async" class="shape__frame" src="assets/main/shape-hero-r-frame.svg" alt=""></div></div>
-        <div class="shape s-hero-tl" data-depth="3.2"><div class="shape__in"><img decoding="async" class="shape__frame" src="assets/main/shape-hero-tl-frame.svg" alt=""><img decoding="async" class="shape__dot" src="assets/main/shape-hero-tl-dot.svg" alt=""></div></div>
-      </div>
-      <div class="wrap grid hero__inner">
-        <h1 class="hero__title"><span>VISUAL&amp;</span><span>CONCEPTUAL</span><span>DESIGNER</span></h1>
-        <p class="hero__sub">끊임없는 도전과 실험을 통해 디자인의 경계를 넓혀가는 디자이너 강민경</p>
-      </div>
-      <button class="scroll-cue" type="button" data-scroll-to="about" aria-label="ABOUT 섹션으로 이동">
-        <img decoding="async" src="assets/main/scroll-arrow.svg" alt="">
-        <img decoding="async" src="assets/main/scroll-arrow-2.svg" alt="">
-      </button>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about wrap" id="about">
-      <div class="grid about__head">
-        <p class="about__role">DESIGNER</p>
-        <p class="about__name">KANG MIN KYUNG</p>
-        <div class="contact">
-          <p class="contact__title">contact</p>
-          <div class="contact__item">
-            <span class="contact__key"><img decoding="async" class="dot" src="assets/main/dot-6.svg" alt="">email</span>
-            <a href="mailto:kangmk3220@naver.com">kangmk3220@naver.com</a>
-          </div>
-          <div class="contact__item">
-            <span class="contact__key"><img decoding="async" class="dot" src="assets/main/dot-6.svg" alt="">instagram</span>
-            <a href="https://www.instagram.com/fllo3wer/" target="_blank" rel="noopener">@fllo3wer</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid statement">
-        <div class="shape s-about" aria-hidden="true"><div class="shape__in"><img decoding="async" src="assets/main/shape-about.svg" alt=""></div></div>
-        <p class="statement__who"><img decoding="async" class="dot" src="assets/main/dot-6-dim.svg" alt="">WHO AM I?</p>
-        <h2 class="statement__title">BEYOND THE FRAME.</h2>
-        <p class="statement__text">하나의 틀에 갇히지 않고, 익숙한 방식에 끊임없이 질문하며 새로운 가능성을 탐구합니다. 다양한 관점에서 아이디어를 해석하고, 저만의 시각 언어로 발전시켜 새로운 가치를 만들어내고자 합니다.</p>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="projects wrap" id="projects">
-      <div class="grid">
-        <h2 class="section-title">PROJECTS</h2>
-      </div>
-      <div class="grid projects__body">
-        <div class="info">
-          <p class="label">TYPE</p>
-          <p class="list-sm">Web App<br>Mobile App<br>Poster Design<br>Editorial Design</p>
-        </div>
-        <div class="info">
-          <p class="label">DISCIPLINE</p>
-          <p class="list-sm">UI Design<br>UX Research<br>Visual Direction<br>Web Development</p>
-        </div>
-        <ol class="plist">
-          <li><div class="plist__row" data-preview="assets/main/card-feeld.jpg"><span class="plist__num">01</span><span class="plist__name">FEELD</span><span class="plist__cat">Visual Director</span></div></li>
-          <li><a class="plist__row" href="uplus.html" data-preview="assets/main/card-uplus.jpg"><span class="plist__num">02</span><span class="plist__name">U+ ONE RENEWAL</span><span class="plist__cat">UXUI Redesign</span></a></li>
-          <li><a class="plist__row" href="diptyque.html" data-preview="assets/main/card-diptyque.jpg"><span class="plist__num">03</span><span class="plist__name">DIPTYQUE:MEMORY</span><span class="plist__cat">Editorial Design</span></a></li>
-          <li><a class="plist__row" href="storytelling.html" data-preview="assets/main/card-story.jpg"><span class="plist__num">04</span><span class="plist__name">10 STORYTELLING</span><span class="plist__cat">Poster Design</span></a></li>
-          <li><div class="plist__row" data-preview="assets/main/card-epilog.jpg"><span class="plist__num">05</span><span class="plist__name">EPI:LOG</span><span class="plist__cat">App UI Design</span></div></li>
-          <li><div class="plist__row"><span class="plist__num">06</span><span class="plist__name">CAMPFLOW</span><span class="plist__cat">Cluster Design</span></div></li>
-          <li><div class="plist__row"><span class="plist__num">07</span><span class="plist__name">NUDAKE</span><span class="plist__cat">Brand Campaign</span></div></li>
-          <li><a class="plist__row" href="nordly.html" data-preview="assets/nordly/hero.jpg"><span class="plist__num">08</span><span class="plist__name">NORDLY</span><span class="plist__cat">Web Design</span></a></li>
-          <li><div class="plist__row"><span class="plist__num">09</span><span class="plist__name">SHAPE TYPOGRAPHY</span><span class="plist__cat">Typography</span></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- AWARDS -->
-    <section class="awards wrap" id="awards">
-      <div class="grid">
-        <h2 class="section-title">AWARDS</h2>
-        <ul class="alist">
-          <li class="alist__row alist__row--1"><span class="alist__line" aria-hidden="true"></span><p class="alist__name">UXUI DESIGN</p><p class="alist__desc">제32회 커뮤니케이션 디자인 국제 어워드 입선 수상</p></li>
-          <li class="alist__row alist__row--2"><span class="alist__line" aria-hidden="true"></span><p class="alist__name">VISUAL DIRECT &amp; DESIGN</p><p class="alist__desc">계원예술대학교 졸업작품 최우수작</p></li>
-          <li class="alist__row alist__row--3"><span class="alist__line" aria-hidden="true"></span><p class="alist__name">POSTER DESIGN</p><p class="alist__desc">한·중대학생 국제학생교류전</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SELECT PROJECTS -->
-    <section class="work wrap" id="work">
-      <div class="grid">
-        <h2 class="section-title">SELECT PROJECTS</h2>
-        <div class="chips" role="group" aria-label="프로젝트 분류">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">ALL</button>
-          <button class="chip" type="button" data-filter="uiux" aria-pressed="false">UI/UX</button>
-          <button class="chip" type="button" data-filter="web" aria-pressed="false">WEB</button>
-        </div>
-
-        <div class="cards">
-          <article class="card card--feeld" data-category="visual">
-            <div class="card__media">
-              <img decoding="async" loading="lazy" class="cover" src="assets/main/card-feeld.jpg" width="882" height="812" alt="어두운 전시 공간에 FEELD 로고가 뜬 미디어 월">
-            </div>
-            <div class="card__cap">
-              <img decoding="async" class="dot" src="assets/main/dot-13-blue.svg" alt="">
-              <h3 class="card__title">FEELD <span class="card__note">계원예술대학교 졸업작품 최우수작</span></h3>
-              <p class="card__desc">Team Project / Visual Director &amp; Design</p>
-            </div>
-          </article>
-
-          <article class="card card--epilog" data-category="uiux">
-            <div class="card__media">
-              <img decoding="async" loading="lazy" class="cover" src="assets/main/card-epilog.jpg" width="882" height="812" alt="[Epi:Log] 로고">
-            </div>
-            <div class="card__cap">
-              <img decoding="async" class="dot" src="assets/main/dot-13-blue.svg" alt="">
-              <h3 class="card__title">EPI:LOG <span class="card__note">커뮤니케이션 디자인 국제 어워드 입선 수상</span></h3>
-              <p class="card__desc">Digital content design</p>
-            </div>
-          </article>
-
-          <a class="card card--story" href="storytelling.html" data-category="poster">
-            <div class="card__media">
-              <img decoding="async" class="cover" src="assets/main/card-story.jpg" alt="햇빛 드는 콘크리트 벽에 걸린 OUT OF ALIGNMENT 포스터 목업">
-              <span class="card__view" aria-hidden="true">VIEW</span>
-            </div>
-            <div class="card__cap">
-              <img decoding="async" class="dot" src="assets/main/dot-13.svg" alt="">
-              <h3 class="card__title">10 STORYTELLING</h3>
-              <p class="card__desc">Design for a variety of poster</p>
-            </div>
-          </a>
-
-          <a class="card card--diptyque" href="diptyque.html" data-category="web">
-            <div class="card__media">
-              <img decoding="async" class="cover" src="assets/main/card-diptyque.jpg" alt="창가 타일 위 노트북에 띄운 SCENT AS A MEMORY 웹 화면">
-              <span class="card__view" aria-hidden="true">VIEW</span>
-            </div>
-            <div class="card__cap">
-              <img decoding="async" class="dot" src="assets/main/dot-13.svg" alt="">
-              <h3 class="card__title">DIPTYQUE : MEMORY</h3>
-              <p class="card__desc">Editorial Web Design · Fragrance</p>
-            </div>
-          </a>
-
-          <a class="card card--uplus" href="uplus.html" data-category="uiux">
-            <div class="card__media">
-              <img decoding="async" class="cover" src="assets/main/uplus-bg.jpg" alt="">
-              <p class="uplus__title">Visible Connection</p>
-              <img decoding="async" class="uplus__icon" src="assets/main/uplus-icon.png" alt="U+ one 앱 아이콘">
-              <span class="card__view" aria-hidden="true">VIEW</span>
-            </div>
-            <div class="card__cap">
-              <img decoding="async" class="dot" src="assets/main/dot-13.svg" alt="">
-              <h3 class="card__title">U+ ONE</h3>
-              <p class="card__desc">U+one application uiux re-design</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONNECT -->
-    <section class="connect" id="contact">
-      <div class="stage" aria-hidden="true">
-        <div class="shape s-connect-square"><div class="shape__in"><img decoding="async" src="assets/main/shape-connect-square.svg" alt=""></div></div>
-        <div class="shape s-connect-circle"><div class="shape__in"><img decoding="async" src="assets/main/shape-connect-circle.svg" alt=""></div></div>
-      </div>
-      <h2 class="connect__title">
-        <button class="connect__copy" type="button" data-copy="kangmk3220@naver.com" aria-describedby="connect-hint">CONNECT WITH MIN K.</button>
-      </h2>
-      <p class="connect__hint" id="connect-hint">CLICK TO COPY EMAIL</p>
-    </section>
-  </main>
-
-  <div class="plist-preview" aria-hidden="true"><img decoding="async" alt=""></div>
-  <p class="toast" role="status" aria-live="polite"></p>
-
-  <footer class="site-footer">
-    <div class="wrap grid">
-      <div class="foot-col foot-col--copy">
-        <p>© 2026 MIN K.</p>
-        <p>ALL RIGHTS RESERVED.</p>
-      </div>
-      <nav class="foot-col foot-col--nav" aria-label="푸터 메뉴">
-        <a href="index.html">MAIN</a>
-        <a href="index.html#projects">PROJECTS</a>
-        <a href="index.html#about">ABOUT</a>
+  </div>
+  <button type="button" class="gnbMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbSheet">Menu</button>
+  <button type="button" class="gnbSheetClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
+  <div id="gnbSheet" class="gnbSheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="gnbSheetMain">
+      <p class="gnbSheetLabel" aria-hidden="true">Menu</p>
+      <nav class="gnbSheetNav" aria-label="Menu navigation">
+        <a href="./">Home</a><a href="about/">About</a><a href="work/">Work</a>
+        <button type="button" data-inquiry>Contact<svg class="gnbSheetArrow" viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></button>
       </nav>
-      <div class="foot-col foot-col--sns">
-        <a href="mailto:kangmk3220@naver.com">MAIL</a>
-        <a href="https://www.instagram.com/fllo3wer/" target="_blank" rel="noopener">INSTAGRAM</a>
-      </div>
-      <button class="to-top" type="button" data-scroll-top aria-label="맨 위로">
-        <img decoding="async" src="assets/common/top-arrow.svg" alt="">
-        <img decoding="async" src="assets/common/top-arrow-hover.svg" alt="">
-      </button>
     </div>
-  </footer>
+    <a class="gnbSheetMarquee" href="https://www.instagram.com/fllo3wer/" target="_blank" rel="noopener" aria-label="Latest on Instagram"><span class="gnbSheetMarqueeTrack" aria-hidden="true"><span class="gnbSheetMarqueeItem">Latest on Instagram<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8l7-7M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span><span class="gnbSheetMarqueeItem">Latest on Instagram<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8l7-7M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span><span class="gnbSheetMarqueeItem">Latest on Instagram<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8l7-7M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span><span class="gnbSheetMarqueeItem">Latest on Instagram<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8l7-7M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span><span class="gnbSheetMarqueeItem">Latest on Instagram<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8l7-7M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span><span class="gnbSheetMarqueeItem">Latest on Instagram<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8l7-7M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span><span class="gnbSheetMarqueeItem">Latest on Instagram<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8l7-7M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span><span class="gnbSheetMarqueeItem">Latest on Instagram<svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8l7-7M2 1h6v6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></span></a>
+  </div>
+</header>
+<span class="topBleed" aria-hidden="true"></span>
+<div class="siteLayer">
+<main class="home" data-gnb="dark" data-gnb-start="dark">
+  <div class="siteIntro" aria-hidden="true"><div class="siteIntroWm"><svg class="wm" viewBox="0 0 1100 70" aria-hidden="true"><text x="0" y="68" font-size="93.5" letter-spacing="-2.65">BEYOND THE FRAME.</text></svg></div></div>
+  <section class="homeKv" data-gnb="dark">
+    <img src="assets/uplus/hero.jpg" alt="" class="isActive" fetchpriority="high" decoding="async">
+    <img src="assets/feeld/hero.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/nudake/hero.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/diptyque/kv-chair-tall.jpg" alt="" style="object-position:50% 0%" loading="lazy" decoding="async">
+    <img src="assets/campflow/ev-road.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/montserrat/poster-ground.jpg" alt="" loading="lazy" decoding="async">
+    <h1 class="homeKvWordmark" aria-label="MIN K. — BEYOND THE FRAME."><svg class="wm" viewBox="0 0 1100 70" aria-hidden="true"><text x="0" y="68" font-size="93.5" letter-spacing="-2.65">BEYOND THE FRAME.</text></svg></h1>
+    <div class="homeIntro">
+      <p lang="ko"><span>끊임없는 도전과 실험을 통해 디자인의 경계를 넓혀가는 디자이너 강민경입니다. </span><span>하나의 틀에 갇히지 않고, 익숙한 방식에 끊임없이 질문하며 새로운 가능성을 </span><span>탐구합니다. 다양한 관점에서 아이디어를 해석하고, 저만의 시각 언어로 발전</span><span>시켜 새로운 가치를 만들어내고자 합니다.</span></p>
+      <a class="homePill" href="about/">About me</a>
+    </div>
+  </section>
+  <section class="homeCapabilities" aria-label="Capabilities">
+    <a class="homeViewAll" href="work/"><span class="homeViewAllMask"><span class="homeViewAllInner"><span>View all works</span><span class="homeViewAllSwap" aria-hidden="true"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></span></span></span></a>
+    <ul>
+      <li><a href="work/?category=uiux">
+        <span class="homeCapabilitiesMedia"><img src="assets/main/uplus-bg.jpg" alt="" loading="lazy" decoding="async"><span class="homeCapabilitiesTint" style="background-image:linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12)), linear-gradient(rgba(92, 18, 44, 0.29), rgba(92, 18, 44, 0.29))"></span><span class="homeCapabilitiesLabel">UX/UI</span><span class="viewRing" aria-hidden="true">View</span></span>
+      </a></li>
+      <li><a href="work/?category=web">
+        <span class="homeCapabilitiesMedia"><img src="assets/main/card-diptyque-chair.jpg" alt="" loading="lazy" decoding="async"><span class="homeCapabilitiesTint" style="background-image:linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))"></span><span class="homeCapabilitiesLabel">Web</span><span class="viewRing" aria-hidden="true">View</span></span>
+      </a></li>
+      <li><a href="work/?category=visual">
+        <span class="homeCapabilitiesMedia"><img src="assets/story/billboard.jpg" alt="" loading="lazy" decoding="async"><span class="homeCapabilitiesTint" style="background-image:linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))"></span><span class="homeCapabilitiesLabel">Visual</span><span class="viewRing" aria-hidden="true">View</span></span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="homeLatest">
+    <h2 class="homeLatestHead"><span class="homeLatestLine"><span>Selected works</span></span></h2>
+    <div class="homeLatestGrid">
+      <a class="homeLatestCard" href="work/feeld/"><span class="homeLatestThumb"><img src="assets/main/card-feeld.jpg" alt="어두운 전시 공간에 FEELD 로고가 뜬 미디어 월" loading="lazy" decoding="async"><span class="homeLatestBadge">Visual</span><span class="viewRing" aria-hidden="true">View</span></span>
+        <span class="homeLatestDate">Team Project, 2026</span>
+        <span class="homeLatestTitle">FEELD</span></a>
+      <a class="homeLatestCard" href="work/diptyque/"><span class="homeLatestThumb"><img src="assets/main/card-diptyque-chair.jpg" alt="의자 위 노트북에 띄운 SCENT AS A MEMORY 웹 화면" loading="lazy" decoding="async"><span class="homeLatestBadge">Web</span><span class="viewRing" aria-hidden="true">View</span></span>
+        <span class="homeLatestDate">Editorial Design, 2026</span>
+        <span class="homeLatestTitle">DIPTYQUE : MEMORY</span></a>
+      <div class="homeLatestCard isStatic"><span class="homeLatestThumb isComing"><img src="assets/main/card-nudake.jpg" alt="빨간 옷을 입은 사람이 NUDAKE 크리스마스 카드 봉투를 열어보는 모습" loading="lazy" decoding="async"><span class="coverShade" style="opacity:0.08" aria-hidden="true"></span><img class="coverLogo" src="assets/main/nudake-logo.svg" alt="" aria-hidden="true" style="width:50.997%;top:0.855cqw"><span class="homeLatestBadge">Visual</span><span class="workCover" aria-hidden="true">Coming Soon.</span></span>
+        <span class="homeLatestDate">Brand Campaign, 2026</span>
+        <span class="homeLatestTitle">NUDAKE : Brand campaign</span></div>
+      <div class="homeLatestCard isStatic"><span class="homeLatestThumb isComing"><img src="assets/main/card-uplus.jpg" alt="Visible Connection — U+ one 앱 리디자인" loading="lazy" decoding="async"><span class="homeLatestBadge">UI/UX</span><span class="workCover" aria-hidden="true">Coming Soon.</span></span>
+        <span class="homeLatestDate">UXUI Redesign, 2025</span>
+        <span class="homeLatestTitle">U+ ONE, Visible Connection</span></div>
+    </div>
+  </section>
+</main>
+</div>
+<footer class="siteFooter is-light">
+  <div class="siteFooterMain" data-gnb="light">
+    <div class="siteFooterPc">
+      <div class="siteFooterMid">
+        <p class="siteFooterSide isL">BEYOND THE FRAME.</p>
+        <p class="siteFooterSide isR">© 2026 MIN K. All rights reserved.</p>
+        <div class="siteFooterContact">
+          <p class="siteFooterContactLabel">Contact Me</p>
+          <a class="siteFooterContactMail" href="mailto:kangmk3220@naver.com">kangmk3220@naver.com</a>
+        </div>
+        <p class="siteFooterBig" aria-hidden="true">MIN K.</p>
+      </div>
+      <div class="siteFooterBottom">
+        <p class="siteFooterDesc" lang="ko"><span>하나의 틀에 갇히지 않고, 익숙한 방식에 끊임없이 질문하며 새로운 가능성을 탐구합니다. 다양한 관점에서 아이디어를 해석하고, 저만의 시각 언어로</span> <span>발전시켜 새로운 가치를 만들어내고자 합니다. 끊임없는 도전과 실험을 통해 디자인의 경계를 넓혀가는 디자이너 강민경입니다.</span></p>
+        <button type="button" class="siteFooterPolicy" data-scroll-top>Back to top</button>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="inq" id="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle" inert>
+  <p class="inqSide" aria-hidden="true">Contact<span class="inqSideCount">MIN K.</span></p>
+  <ol class="inqSteps" aria-label="Links">
+    <li><a href="mailto:kangmk3220@naver.com">Mail</a></li>
+    <li><a href="https://www.instagram.com/fllo3wer/" target="_blank" rel="noopener">Instagram</a></li>
+  </ol>
+  <div class="inqScroll">
+    <p class="inqMoLabel" aria-hidden="true">Contact</p>
+    <div class="inqCard" tabindex="-1">
+      <button type="button" class="inqClose" aria-label="Close" data-inquiry-close><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M2 2l11 11M13 2L2 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <h2 id="contactTitle" class="inqTitle">Connect with MIN K.</h2>
+      <p class="inqLede">Click to copy email</p>
+      <div class="inqField">
+        <span class="inqLabel">Email</span>
+        <button type="button" class="inqValue" data-copy="kangmk3220@naver.com"><span>kangmk3220@naver.com</span><small>Copy</small></button>
+      </div>
+      <div class="inqField">
+        <span class="inqLabel">Instagram</span>
+        <a class="inqValue" href="https://www.instagram.com/fllo3wer/" target="_blank" rel="noopener"><span>@fllo3wer</span><small>Open</small></a>
+      </div>
+      <div class="inqActions"><button type="button" class="inqNext" data-copy="kangmk3220@naver.com" data-copy-label="Copy email">Copy email</button></div>
+    </div>
+  </div>
+</div>
 </body>
 </html>

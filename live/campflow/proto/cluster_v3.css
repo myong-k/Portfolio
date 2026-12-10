@@ -1,0 +1,46 @@
+/* 클러스터 v3 (1400 × 700): 사용자 시안(빛의 물결, refs/ref_클러스터_주행*.png) 그대로.
+   배경 = 시안에서 글자를 지운 그림(assets/wave_ok.jpg, wave_warn.jpg). 글자·숫자는 그 자리에 다시 얹어 값이 바뀌게 한다.
+   위계: 속도 204px > 배터리·길 안내 48–52px > 아래 귀가 후 예상 한 줄. 주의 = 물결·숫자 주황(#F88330) + △ */
+.cl3{position:absolute;left:0;top:0;width:1400px;height:700px;transform-origin:0 0;overflow:hidden;background:#000;color:#F5F3FA;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;
+  --en:"Montserrat","Pretendard Variable",sans-serif;--sub:rgba(236,233,246,.72);--dim:rgba(236,233,246,.34);--st:#F88330}
+.cl3 .bg{position:absolute;left:0;top:0;width:1401px;height:700.5px;transition:opacity .9s ease-in-out}
+.cl3 .bg.wn{opacity:0}
+.cl3[data-st="warn"] .bg.wn{opacity:1}
+.cl3 .a{position:absolute;white-space:nowrap;line-height:1}
+.cl3 svg{display:block}
+
+.cl3 .clock{right:46px;top:39.7px;display:flex;gap:25px;align-items:baseline;font:400 30px/1 var(--en)}
+.cl3 .clock span{color:var(--sub)}
+.cl3 .clock b{font-weight:600}
+
+.cl3 .gear{left:581px;top:253px;width:236px;height:21px}
+.cl3 .gear b{position:absolute;left:0;width:236px;top:-4.1px;text-align:center;font:400 29px/1 var(--en)}
+.cl3 .gear svg{position:absolute;top:0;width:25px;height:21px;color:rgba(255,255,255,.32);transition:color .2s}
+.cl3 .gear .sl{left:0}.cl3 .gear .sr{right:0}
+.cl3 .gear svg.on{color:#FFFFFF}
+
+.cl3 .spd{left:449px;width:500px;top:287.2px;text-align:center;font:400 204px/1 var(--en);letter-spacing:-.01em}
+.cl3 .kmh{left:500px;width:400px;top:490.5px;text-align:center;font:400 29px/1 var(--en);color:#F5F3FA}
+
+.cl3 .bat{left:347.3px;top:427.4px}
+.cl3 .bat .v{display:flex;align-items:center;font:400 48px/1 var(--en);letter-spacing:-.04em}
+.cl3 .bat .v svg{width:46.5px;height:22px;margin-right:13.5px;position:relative;top:1px}
+.cl3 .bat .v small{font-size:.44em;margin-left:0;align-self:flex-end;position:relative;bottom:3px}
+.cl3 .bat .s{position:absolute;left:0;top:57.1px;font-size:20px;color:#F5F3FA}
+
+.cl3 .tbt{left:901.7px;top:432.6px}
+.cl3 .tbt .v{position:absolute;left:72px;top:-2.6px;display:flex;align-items:baseline;font:400 51.5px/1 var(--en);letter-spacing:-.01em}
+.cl3 .tbt .v small{font-size:.42em;margin-left:9px}
+.cl3 .tbt .s{position:absolute;left:69px;top:58.9px;font-size:18px;letter-spacing:-.02em;color:#F5F3FA}
+
+.cl3 .cf{left:0;width:1400px;top:616px;display:flex;justify-content:center}
+.cl3 .pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:24px;background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+  font-size:22px;color:var(--sub);transition:background-color .6s ease-out,box-shadow .6s ease-out}
+.cl3 .pill .w{display:none;align-items:center;margin-right:-3px;color:var(--st)}
+.cl3 .pill .w svg{width:33px;height:33px}
+.cl3 .pill em{font-style:normal;font-weight:600;color:#FFFFFF;transition:color .6s ease-out}
+.cl3[data-st="warn"] .pill{background:rgba(255,225,230,.1)}
+.cl3[data-st="warn"] .pill .w{display:inline-flex}
+.cl3[data-st="warn"] .pill em{color:var(--st)}
+@media (prefers-reduced-motion:reduce){.cl3 .bg,.cl3 .pill,.cl3 .pill em{transition:none}}

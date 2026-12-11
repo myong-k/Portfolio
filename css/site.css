@@ -393,11 +393,12 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .aboutPage { container-type: inline-size; background: var(--bg); color: #fff; }
 .aboutPage :where(h1, h2, p, ul) { margin: 0; padding: 0; font-weight: 400; list-style: none; }
 .aboutBoard { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: calc(731 * var(--t)); padding: calc(120 * var(--t)) calc(85 * var(--t)) calc(16 * var(--t)); }
-.aboutIntro { position: absolute; left: calc(73 * var(--t)); top: 0; width: calc(1150 * var(--t)); padding-top: calc(223.25 * var(--t)); white-space: nowrap; }
+.aboutIntro { position: absolute; left: calc(73 * var(--t)); top: 0; width: calc(1150 * var(--t)); padding-top: calc(226.75 * var(--t)); white-space: nowrap; }
 .aboutIntro, .aboutIntro > * { font-size: calc(30 * var(--t)); line-height: 1.55; letter-spacing: calc(-0.6 * var(--t)); }
 .aboutIntroName { font-weight: 800; font-stretch: 125%; }
-.aboutIntroLine { display: block; overflow: clip; }
-.aboutIntroLine > span { display: inline-block; }
+/* Fixed line box: Archivo and the Korean face have different ascents, which would otherwise stretch each line past 1.55. */
+.aboutIntroLine { display: block; height: 1.55em; overflow: clip; }
+.aboutIntroLine > span { display: inline-block; vertical-align: top; }
 /* Opening (dfy.co.kr/about key visual): Figma "Wordmark" BEYOND THE FRAME. (Archivo Medium, width 112.5,
    106.5px, -2.65 tracking, #2478FF). Words rise one by one from below the line, slide off to the right,
    then the intro lines rise. Outer span moves sideways, inner span rises. */
@@ -413,7 +414,8 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 @keyframes aboutWordOut { to { transform: translateX(calc(100vw + var(--i) * 25vw)); } }
 @keyframes aboutLineIn { from { transform: translateY(105%); } }
 @keyframes aboutIntroIn { from { opacity: 0; transform: translateY(24px); } }
-.aboutIntro [lang="ko"] { font-weight: 600; word-break: normal; }
+/* Figma sets the Korean intro in Apple SD Gothic Neo SemiBold; other systems fall back to Pretendard 600. */
+.aboutIntro [lang="ko"] { font-family: "Apple SD Gothic Neo", var(--font-ko); font-weight: 600; word-break: normal; }
 .aboutBoardCols { position: relative; display: flex; align-items: flex-start; }
 .aboutCol { display: flex; flex-direction: column; align-items: flex-start; gap: calc(12 * var(--t)); width: calc(314 * var(--t)); text-transform: uppercase; }
 .aboutCol.isContact { margin-right: calc(90 * var(--t)); }
@@ -426,6 +428,7 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .aboutRowVal { white-space: nowrap; }
 .aboutRowVal[lang="ko"] { font-weight: 400; letter-spacing: 0; }
 .aboutRowVal a { color: inherit; text-decoration: none; }
+.aboutRowVal a[href^="mailto:"] { font-stretch: 100%; } /* Figma: email row is Archivo width 100 */
 .aboutRowVal a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .aboutRowVal svg { display: inline-block; width: calc(9 * var(--t)); height: calc(9 * var(--t)); margin-left: calc(4 * var(--t)); }
 .aboutPill {

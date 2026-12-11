@@ -555,7 +555,7 @@ html.intro-on .siteIntro { display: block; }
 .homeViewAll:hover .homeViewAllSwap svg + svg, .homeViewAll:focus-visible .homeViewAllSwap svg + svg { transform: none; transition: transform 0.65s cubic-bezier(0.33, 1, 0.68, 1) 0.07s; }
 
 /* Selected projects: 2 x 2 grid (Figma 700 x 628 thumbs, 16 / 80 gaps) */
-.homeLatest { overflow-anchor: none; padding: calc(201 * var(--p)) calc(12 * var(--t)) calc(221 * var(--p)); }
+.homeLatest { overflow-anchor: none; padding: calc(201 * var(--p)) calc(12 * var(--t)) calc(200 * var(--p)); }
 .home .homeLatestHead { margin: 0 0 calc(152 * var(--p)); color: #fff; font-size: calc(72 * var(--t)); font-weight: 400 !important; line-height: 1.4; letter-spacing: calc(-2.88 * var(--t)); text-transform: uppercase; white-space: nowrap; }
 .homeLatestLine { display: block; overflow: hidden; padding-bottom: 0.15em; margin-bottom: -0.15em; }
 .homeLatestLine > span { display: inline-block; }

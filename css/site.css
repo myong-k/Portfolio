@@ -345,7 +345,7 @@ html.isInquiryOpen { overflow: hidden; }
 .wdFacts > div { display: grid; grid-template-columns: calc(117 * var(--p)) minmax(0, 1fr); column-gap: calc(20 * var(--p)); min-height: 60px; padding: calc(20 * var(--t)) 0; border-top: 1px solid #2e2e2e; }
 .wdFacts dt { padding-top: calc(1 * var(--t)); font-size: calc(12 * var(--t)); text-transform: uppercase; opacity: 0.4; }
 .wdFacts dd, .wdFacts dt { line-height: 1.35; letter-spacing: -0.02em; }
-.wdFacts dd { font-size: calc(14 * var(--t)); }
+.wdFacts dd { font-size: calc(14 * var(--t)); white-space: pre-line; }
 .wdFacts > div:last-child { min-height: calc(40 * var(--t)); padding-bottom: 0; }
 .wdIntro p { font-size: calc(14 * var(--t)); line-height: 1.4; letter-spacing: -0.01em; white-space: pre-line; }
 .wdIntro p + p { margin-top: calc(28 * var(--t)); }

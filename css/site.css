@@ -883,6 +883,8 @@ html.intro-on .siteIntro { display: block; }
      and sets the copy in Pretendard Medium */
   .workDetailPage.isFigma :is(.wdCopy p, .wdIntro p)[lang="ko"] { word-break: normal; }
   .workDetailPage.isFigma .wdCopy h2 { white-space: pre-line; }
+  /* detail.overviewGap: Figma space above and below the overview (U+ ONE: 40). */
+  .workDetailPage.isFigma .wdOverview { margin-top: calc(var(--ovg, 0) * var(--p)); margin-bottom: calc(var(--ovg, 0) * var(--p)); }
   .workDetailPage.isFigma .wdCopy p[lang="ko"] { font-weight: 500; }
   /* --ls: per-block letter-spacing (em) so a paragraph wraps where the Figma text (Apple SD Gothic Neo) does. */
   .workDetailPage.isFigma .wdCopy p { letter-spacing: var(--ls, -0.01em); }

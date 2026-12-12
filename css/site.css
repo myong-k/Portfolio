@@ -112,8 +112,8 @@ body[data-page="work"] .gnb::before {
    spread over a 784 box that ends 42 from the right edge. */
 .gnbNav { position: absolute; right: calc(42 * var(--t)); top: calc(33 * var(--t)); display: flex; align-items: flex-start; justify-content: space-between; width: calc(784 * var(--t)); }
 .gnbNav a, .gnbNav button, .gnbRole {
-  display: block; height: calc(20 * var(--t)); margin: 0; padding: 0; border: 0; background: none; color: inherit;
-  font: 400 calc(20 * var(--t)) / 1 var(--font-hv); font-stretch: 100%;
+  display: block; height: calc(18 * var(--t)); margin: 0; padding: 0; border: 0; background: none; color: inherit;
+  font: 400 calc(18 * var(--t)) / 1 var(--font-hv); font-stretch: 100%;
   letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
   cursor: pointer; transition: opacity 0.3s ease;
 }
@@ -191,38 +191,28 @@ img.coverLogo { position: absolute; left: 50%; z-index: 1; display: block; heigh
    -------------------------------------------------------------------------- */
 .siteFooter { overflow: hidden; font-family: var(--font-en); }
 /* --f: 1px of the Figma 1440 frame, scaled to the footer width, so the footer keeps the Figma proportions on every screen. */
-.siteFooterMain { container-type: inline-size; background: #fff; color: #111; }
-/* Figma "최종" footer (Work 504:11236 white, Home 504:11202 #111). 840 tall; tops are Figma px from the footer top. */
-.siteFooterPc { --f: calc(100cqw / 1440); position: relative; display: block; height: calc(840 * var(--f)); }
-.siteFooter.is-connectDark .siteFooterMain { background: var(--bg); color: #fff; }
+.siteFooterMain { container-type: inline-size; background: var(--bg); color: #fff; }
+/* Figma "최종" Home footer (504:11202), on every page (user request 2026-12-13): #111, 767 tall. "Get in Touch" 73 at 48,201,
+   MIN K. 300 at 29,246, captions on one line at y 705 (left edge 46, right edge 1282), arrow circle at 1318,669. */
+.siteFooterPc { --f: calc(100cqw / 1440); position: relative; display: block; height: calc(767 * var(--f)); }
 .siteFooterConnect {
-  position: absolute; left: calc(63 * var(--f)); top: calc(218 * var(--f));
+  position: absolute; left: calc(48 * var(--f)); top: calc(201.22 * var(--f));
   margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
   font: 700 calc(73 * var(--f)) / 1.35 var(--font-hv); font-stretch: 100%;
-  letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; transition: opacity 0.3s ease;
+  letter-spacing: -0.02em; white-space: nowrap; transition: opacity 0.3s ease;
 }
 .siteFooterConnect:hover { opacity: 0.6; }
-.siteFooterBig { position: absolute; left: calc(44 * var(--f)); top: calc(268.55 * var(--f)); margin: 0; color: currentColor; font-size: calc(326.892 * var(--f)); font-weight: 900; font-stretch: 125%; line-height: 1.35; letter-spacing: calc(-6.5378 * var(--f)); white-space: nowrap; pointer-events: none; }
+.siteFooterBig { position: absolute; left: calc(29 * var(--f)); top: calc(245.55 * var(--f)); margin: 0; color: currentColor; font-size: calc(300 * var(--f)); font-weight: 900; font-stretch: 125%; line-height: 1.35; letter-spacing: calc(-6 * var(--f)); white-space: nowrap; pointer-events: none; }
 .siteFooterTop {
-  position: absolute; left: calc(696 * var(--f)); top: calc(685 * var(--f));
+  position: absolute; left: calc(1318 * var(--f)); top: calc(669 * var(--f));
   width: calc(48 * var(--f)); height: calc(48 * var(--f)); margin: 0; padding: 0;
-  border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer;
+  border: max(0.667px, calc(0.667 * var(--f))) solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.siteFooterTop svg { position: absolute; left: calc(9.33 * var(--f)); top: calc(10 * var(--f)); width: calc(30 * var(--f)); height: calc(30 * var(--f)); }
-.siteFooterTop:hover { background: #111; color: #fff; border-color: #111; }
-.siteFooter.is-connectDark .siteFooterTop:hover { background: #fff; color: #111; border-color: #fff; }
-.siteFooterCaps { position: absolute; left: 0; right: 0; top: calc(758 * var(--f)); display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--f)); margin: 0; font: 400 calc(14 * var(--f)) / 1 var(--font-hv); font-stretch: 100%; text-transform: uppercase; white-space: nowrap; }
+.siteFooterTop svg { position: absolute; left: calc(8.667 * var(--f)); top: calc(8.667 * var(--f)); width: calc(30 * var(--f)); height: calc(30 * var(--f)); }
+.siteFooterTop:hover { background: #fff; color: #111; border-color: #fff; }
+.siteFooterCaps { position: absolute; left: calc(46 * var(--f)); right: calc(158 * var(--f)); top: calc(705 * var(--f)); display: flex; justify-content: space-between; align-items: flex-end; margin: 0; font: 400 calc(14 * var(--f)) / 1 var(--font-hv); font-stretch: 100%; text-transform: uppercase; white-space: nowrap; }
 .siteFooterCaps span { display: block; }
-/* Figma Work footer (536:5492): 858 tall, "Get in Touch" 73 at 48,217, MIN K. 300 at 29,268, arrow at 1315,750,
-   captions on one line at y 719 (left edge 46, right edge 1282). */
-.siteFooter.is-touch .siteFooterPc { height: calc(858 * var(--f)); }
-.siteFooter.is-touch .siteFooterConnect { left: calc(48 * var(--f)); top: calc(217.22 * var(--f)); text-transform: none; }
-.siteFooter.is-touch .siteFooterBig { left: calc(29 * var(--f)); top: calc(267.55 * var(--f)); font-size: calc(300 * var(--f)); letter-spacing: calc(-6 * var(--f)); }
-.siteFooter.is-touch .siteFooterTop { left: calc(1315 * var(--f)); top: calc(750 * var(--f)); }
-/* Home footer (Figma 504:11202): the arrow sits level with the captions. */
-@media (min-width: 701px) { body[data-page="home"] .siteFooter.is-touch .siteFooterTop { top: calc(702 * var(--f)); } }
-.siteFooter.is-touch .siteFooterCaps { left: calc(46 * var(--f)); right: calc(158 * var(--f)); top: calc(719 * var(--f)); flex-direction: row; justify-content: space-between; align-items: flex-end; }
 
 /* --------------------------------------------------------------------------
    Contact dialog
@@ -442,24 +432,26 @@ html.isIntro:not(.isIntroOut) :is(.homeKvLine > span, .homeKvLede, .homeKvDown) 
 .homeInfoPair { display: flex; justify-content: space-between; width: calc(305 * var(--p)); }
 .homeInfoCol { display: flex; flex-direction: column; align-items: flex-start; gap: calc(15 * var(--p)); width: calc(77 * var(--p)); }
 .homeInfoCol.isEmail { width: calc(196 * var(--p)); }
-.home .homeInfoCol > *, .homeInfoFile { margin: 0; color: #e7e7e7; font: 300 calc(18 * var(--p)) / 0.9 var(--font-ko); letter-spacing: calc(-0.36 * var(--p)); text-decoration: none; white-space: nowrap; }
+.home .homeInfoCol > *, .homeInfoFile { margin: 0; color: #fff; font: 300 calc(18 * var(--p)) / 0.9 var(--font-ko); letter-spacing: calc(-0.36 * var(--p)); text-decoration: none; white-space: nowrap; }
+.home .homeInfoCol > p { color: #a9a9a9; }
+.home .homeInfoCol > .homeInfoFile { color: #e7e7e7; }
 .homeInfoCol > a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .homeInfoFile { display: flex; align-items: center; gap: calc(2 * var(--p)); border-bottom: 0.5px solid #fff; font-weight: 400; }
 .homeInfoFile svg { flex: none; width: calc(16 * var(--p)); height: calc(16 * var(--p)); transform: rotate(180deg); }
 a.homeInfoFile:hover { color: #fff; }
 
-/* BEYOND THE FRAME (Figma 536:5436): 517 tall, the word at 611 / 144 (Archivo 112.5, 69), the intro at 960 / 313 (437 wide). */
-.homeBeyond { position: relative; height: calc(517 * var(--p)); }
+/* BEYOND THE FRAME (Figma 536:5436): 546 tall, the word at 611 / 144 (Archivo 112.5, 69), the intro at 960 / 263 (437 wide). */
+.homeBeyond { position: relative; height: calc(546 * var(--p)); }
 .home .homeBeyondWord { position: absolute; left: calc(611 * var(--p)); top: calc(144 * var(--p)); color: #fbfbfb; font: 400 calc(69 * var(--p)) / 0.9 var(--font-en); font-stretch: 112.5%; letter-spacing: calc(-3.45 * var(--p)); white-space: nowrap; }
-.home .homeBeyondText { position: absolute; left: calc(960 * var(--p)); top: calc(313 * var(--p)); width: calc(437 * var(--p)); color: #fff; font-size: calc(16 * var(--p)); font-weight: 400; line-height: 1.55; letter-spacing: calc(-0.32 * var(--p)); word-break: normal; }
+.home .homeBeyondText { position: absolute; left: calc(960 * var(--p)); top: calc(263 * var(--p)); width: calc(437 * var(--p)); color: #fff; font-size: calc(16 * var(--p)); font-weight: 400; line-height: 1.55; letter-spacing: calc(-0.32 * var(--p)); word-break: normal; }
 
-/* Awards (Figma 492:4313): 352 tall, AWARDS (Helvetica Bold 63) at 42, the list at 614 (784 wide), a rule over each row. */
+/* Awards (Figma 492:4313): 352 tall, AWARDS (Helvetica Bold 63) at 42, the list at 614 (784 wide), a rule under each row. */
 .homeAwards { display: flex; align-items: flex-start; justify-content: space-between; height: calc(352 * var(--p)); padding: 0 calc(42 * var(--p)); }
 .homeAwards > * { margin: 0; padding: 0; list-style: none; }
 .home .homeAwardsTitle { flex: none; padding: 0 0 calc(12 * var(--p)); color: #fff; font: 700 calc(63 * var(--p)) / normal var(--font-hv); letter-spacing: calc(-1.26 * var(--p)); text-transform: uppercase; white-space: nowrap; }
 .homeAwardsList { flex: none; width: calc(784 * var(--p)); }
 .homeAwardsList li { transition: opacity 0.3s cubic-bezier(0.42, 0, 0.58, 1); }
-.homeAwardsList li { border-top: 1px solid #d4d4d4; }
+.homeAwardsList li { border-bottom: 1px solid #d4d4d4; }
 .homeAwardRow { display: flex; align-items: flex-start; gap: calc(2 * var(--p)); padding: calc(12 * var(--p)) 0; color: inherit; text-decoration: none; }
 .home .homeAwardTitle, .home .homeAwardDesc { margin: 0; font-size: calc(17 * var(--p)); }
 .home .homeAwardTitle { flex: none; width: calc(449 * var(--p)); color: #fff; font-weight: 600; line-height: calc(30.308 * var(--p)); letter-spacing: calc(0.34 * var(--p)); text-transform: uppercase; transition: color 0.3s cubic-bezier(0, 0, 0.58, 1), translate 0.45s cubic-bezier(0, 0, 0.58, 1); }
@@ -576,14 +568,10 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   /* footer */
   .siteFooterPc { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: auto; min-height: 100vh; min-height: 100lvh; padding: 120px 8px 24px; }
   .siteFooterConnect { position: static; font-size: calc((100vw - 16px) * 0.085); }
-  .siteFooterBig { position: static; margin-top: 8px; font-size: calc((100vw - 16px) / 4.06); line-height: 1; letter-spacing: -0.02em; }
+  .siteFooterBig { position: static; margin-top: 8px; font-size: calc((100vw - 16px) / 4.3); line-height: 1; letter-spacing: -0.02em; }
   .siteFooterTop { position: relative; left: auto; top: auto; align-self: center; flex: none; width: 48px; height: 48px; margin-top: 64px; }
-  .siteFooterTop svg { left: 9.33px; top: 10px; width: 30px; height: 30px; }
-  .siteFooterCaps { position: static; align-self: stretch; margin-top: 16px; gap: 8px; font-size: 13px; }
-  .siteFooter.is-touch .siteFooterPc { height: auto; }
-  .siteFooter.is-touch .siteFooterTop { left: auto; top: auto; }
-  .siteFooter.is-touch .siteFooterCaps { flex-direction: column; align-items: center; }
-  .siteFooter.is-touch .siteFooterBig { font-size: calc((100vw - 16px) / 4.3); letter-spacing: -0.02em; }
+  .siteFooterTop svg { left: 8.667px; top: 8.667px; width: 30px; height: 30px; }
+  .siteFooterCaps { position: static; align-self: stretch; flex-direction: column; align-items: center; margin-top: 16px; gap: 8px; font-size: 13px; }
   .gnbRole { display: none; }
 
   /* contact */

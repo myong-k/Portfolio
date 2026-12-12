@@ -43,5 +43,5 @@
   document.addEventListener('mk:introend', sync);
 
   /* ------------------------------------------------------------------ reveals */
-  ['.homeAbout', '.homeAwards', '.homeProjects', '.homeViewAll', '.homeCapabilities ul'].forEach((s) => reveal(home.querySelector(s)));
+  ['.homeInfo', '.homeBeyond', '.homeProjects', '.homeAwards'].forEach((s) => reveal(home.querySelector(s)));
 })();

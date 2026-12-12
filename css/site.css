@@ -221,7 +221,7 @@ img.coverLogo { position: absolute; left: 50%; z-index: 1; display: block; heigh
 .siteFooter.is-touch .siteFooterBig { left: calc(29 * var(--f)); top: calc(267.55 * var(--f)); font-size: calc(300 * var(--f)); letter-spacing: calc(-6 * var(--f)); }
 .siteFooter.is-touch .siteFooterTop { left: calc(1315 * var(--f)); top: calc(750 * var(--f)); }
 /* Home footer (Figma 504:11202): the arrow sits level with the captions. */
-body[data-page="home"] .siteFooter.is-touch .siteFooterTop { top: calc(702 * var(--f)); }
+@media (min-width: 701px) { body[data-page="home"] .siteFooter.is-touch .siteFooterTop { top: calc(702 * var(--f)); } }
 .siteFooter.is-touch .siteFooterCaps { left: calc(46 * var(--f)); right: calc(158 * var(--f)); top: calc(719 * var(--f)); flex-direction: row; justify-content: space-between; align-items: flex-end; }
 
 /* --------------------------------------------------------------------------

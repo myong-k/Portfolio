@@ -300,7 +300,8 @@ html.isInquiryOpen { overflow: hidden; }
 @media (min-width: 701px) { .workDetailPage.isCopyHv .wdOverview.isMeta .wdPill { margin-top: calc(38 * var(--p)); } }
 .wdCopy p { font-size: calc(14 * var(--t)); line-height: 1.4; letter-spacing: -0.01em; white-space: pre-line; }
 
-.wdNext { position: relative; padding: 0 0 calc(120 * var(--p)); color: #fff; }
+/* detail.nextBelow (--nb): space under the next-project card when Figma's is not 120 (EPI:LOG 492:6707: 240). */
+.wdNext { position: relative; padding: 0 0 calc(var(--nb, 120) * var(--p)); color: #fff; }
 .wdNextLink { position: absolute; inset: 0; z-index: 2; display: block; }
 .wdNext .wdHead { display: none; }
 .wdNext .wdKv { width: 44.444%; margin: 0 auto; border-radius: calc(8 * var(--t)); transform-origin: 50% 0; transition: transform 0.4s ease; }

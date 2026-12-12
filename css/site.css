@@ -453,17 +453,17 @@ a.homeInfoFile:hover { color: #fff; }
 .home .homeBeyondWord { position: absolute; left: calc(611 * var(--p)); top: calc(144 * var(--p)); color: #fbfbfb; font: 400 calc(69 * var(--p)) / 0.9 var(--font-en); font-stretch: 112.5%; letter-spacing: calc(-3.45 * var(--p)); white-space: nowrap; }
 .home .homeBeyondText { position: absolute; left: calc(960 * var(--p)); top: calc(313 * var(--p)); width: calc(437 * var(--p)); color: #fff; font-size: calc(16 * var(--p)); font-weight: 400; line-height: 1.55; letter-spacing: calc(-0.32 * var(--p)); word-break: normal; }
 
-/* Awards (Figma 492:4313): 352 tall, AWARDS (Helvetica Bold 63) at 42, the list at 614 (784 wide), rules between rows. */
+/* Awards (Figma 492:4313): 352 tall, AWARDS (Helvetica Bold 63) at 42, the list at 614 (784 wide), a rule over each row. */
 .homeAwards { display: flex; align-items: flex-start; justify-content: space-between; height: calc(352 * var(--p)); padding: 0 calc(42 * var(--p)); }
 .homeAwards > * { margin: 0; padding: 0; list-style: none; }
-.home .homeAwardsTitle { flex: none; padding: calc(12 * var(--p)) 0; color: #fff; font: 700 calc(63 * var(--p)) / normal var(--font-hv); letter-spacing: calc(-1.26 * var(--p)); text-transform: uppercase; white-space: nowrap; }
+.home .homeAwardsTitle { flex: none; padding: 0 0 calc(12 * var(--p)); color: #fff; font: 700 calc(63 * var(--p)) / normal var(--font-hv); letter-spacing: calc(-1.26 * var(--p)); text-transform: uppercase; white-space: nowrap; }
 .homeAwardsList { flex: none; width: calc(784 * var(--p)); }
 .homeAwardsList li { transition: opacity 0.3s cubic-bezier(0.42, 0, 0.58, 1); }
-.homeAwardsList li:not(:last-child) { border-bottom: 1px solid #d4d4d4; }
+.homeAwardsList li { border-top: 1px solid #d4d4d4; }
 .homeAwardRow { display: flex; align-items: flex-start; gap: calc(2 * var(--p)); padding: calc(12 * var(--p)) 0; color: inherit; text-decoration: none; }
 .home .homeAwardTitle, .home .homeAwardDesc { margin: 0; font-size: calc(17 * var(--p)); }
 .home .homeAwardTitle { flex: none; width: calc(449 * var(--p)); color: #fff; font-weight: 600; line-height: calc(30.308 * var(--p)); letter-spacing: calc(0.34 * var(--p)); text-transform: uppercase; transition: color 0.3s cubic-bezier(0, 0, 0.58, 1), translate 0.45s cubic-bezier(0, 0, 0.58, 1); }
-.home .homeAwardDesc { padding: calc(3 * var(--p)) 0; color: rgba(255, 255, 255, 0.5); font-weight: 400; line-height: calc(24.308 * var(--p)); letter-spacing: calc(-0.34 * var(--p)); transition: color 0.3s cubic-bezier(0, 0, 0.58, 1); }
+.home .homeAwardDesc { padding: calc(3 * var(--p)) 0; color: rgba(255, 255, 255, 0.5); font-weight: 400; line-height: calc(25 * var(--p)); letter-spacing: calc(-0.34 * var(--p)); transition: color 0.3s cubic-bezier(0, 0, 0.58, 1); }
 a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* Projects: title at 154, Type / Discipline columns at 42 / 271, numbered list at 614 (784 wide) from 270. */

@@ -510,7 +510,7 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .workCard:hover .workThumb:not(.isComing):has(> .viewRing) > :is(img, video) { transform: scale(calc(var(--zoom, 1) * 1.05)); }
   .homeLatestCard:hover .homeLatestThumb:has(> .viewRing) > img:not(.coverLogo) { transform: scale(1.05); transition-delay: 0s; }
 }
-.homeViewAll { position: relative; display: flex; align-items: center; width: max-content; height: calc(35.2 * var(--p)); margin: 0; padding: 0; color: #fff; font-size: calc(32 * var(--p)); font-weight: 400; line-height: 1.1; letter-spacing: calc(-1.28 * var(--p)); text-transform: uppercase; text-decoration: none; }
+.homeViewAll { position: relative; display: flex; align-items: center; width: max-content; height: calc(35.2 * var(--p)); margin: 0; padding: 0; color: #fff; font-family: var(--font-hv); font-stretch: normal; font-size: calc(32 * var(--p)); font-weight: 400; line-height: 1.1; letter-spacing: calc(-1.28 * var(--p)); text-transform: uppercase; text-decoration: none; } /* Figma 492:4315: Helvetica 32 / 1.1, -4% */
 .homeViewAllInner, .homeViewAllMask { display: flex; align-items: center; }
 .homeViewAllInner > span { display: block; text-box-trim: trim-both; text-box-edge: cap alphabetic; }
 .homeViewAllArrow { display: none; }

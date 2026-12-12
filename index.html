@@ -22,9 +22,9 @@
 function end(){if(done)return;done=true;r.classList.remove('isIntro','isIntroOut');box.remove();d.dispatchEvent(new Event('mk:introend'))}
 setTimeout(end,6000);
 function run(){if(done)return;if(!box.animate)return end();
-text.animate([{opacity:1,transform:'translateY(110%)'},{opacity:1,transform:'none'}],{duration:1000,easing:'cubic-bezier(0.16, 1, 0.3, 1)',fill:'both'});
-var out=box.animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:900,delay:1700,easing:'cubic-bezier(0.76, 0, 0.24, 1)',fill:'forwards'});
-setTimeout(function(){r.classList.add('isIntroOut')},1750);out.onfinish=end}
+text.animate([{opacity:1,transform:'translateY(110%)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(0.16, 1, 0.3, 1)',fill:'both'});
+var out=box.animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:700,delay:1000,easing:'cubic-bezier(0.76, 0, 0.24, 1)',fill:'forwards'});
+setTimeout(function(){r.classList.add('isIntroOut')},1050);out.onfinish=end}
 if(d.fonts&&d.fonts.load)Promise.race([d.fonts.load('900 100px Archivo'),new Promise(function(f){setTimeout(f,1500)})]).then(run,run);else run()})(document)</script>
 <header class="gnb isTop">
   <span class="gnbBand" aria-hidden="true"></span>

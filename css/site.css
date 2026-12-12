@@ -133,11 +133,6 @@ body[data-page="work"] .gnb::before {
 .workTab { display: inline-flex; }
 .workTab button { -webkit-appearance: none; appearance: none; display: block; align-content: center; width: calc(66 * var(--t)); height: calc(25 * var(--t)); margin: 0; padding: 0; border: 1px solid #fff; border-radius: 999px; background: none; color: #fff; font: 400 calc(12 * var(--t)) / 1 var(--font-hv); letter-spacing: -0.02em; text-align: center; text-transform: uppercase; text-box-trim: trim-both; text-box-edge: cap alphabetic; white-space: nowrap; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
 .workTab button:hover, .workTab.isActive button { background: #fff; color: #111; }
-.workTabsDesc { display: flex; flex-direction: column; align-items: center; width: calc(1234 * var(--t)); max-width: 100%; text-align: center; color: rgba(255, 255, 255, 0.4); transition: opacity 0.3s ease; }
-.workTabsDesc.isHidden { opacity: 0; pointer-events: none; }
-.workTabsDesc p { margin: 0; font-size: calc(14 * var(--t)); line-height: 1.35; letter-spacing: -0.01em; white-space: pre-line; animation: workDescIn 0.3s ease; }
-.workTabsDesc .isMo { display: none; }
-@keyframes workDescIn { 0% { opacity: 0; } to { opacity: 1; } }
 
 
 .workGrid { width: 100%; align-items: start; }
@@ -583,12 +578,6 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   /* work */
   .work { padding: var(--gnb-h) 8px 118px; }
   .workTabs { height: auto; min-height: 0; margin-bottom: 0; padding: 116px 0 100px; gap: 12px; }
-  .workTabsDesc { margin-top: 16px; }
-  .workTabsDesc { width: 280px; max-width: 100%; }
-  .workTabsDesc.isHidden { display: none; }
-  .workTabsDesc p { font-size: 14px; line-height: 1.35; letter-spacing: 0; word-break: keep-all; }
-  .workTabsDesc .isPc { display: none; }
-  .workTabsDesc .isMo { display: inline; }
   .workGrid2 { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 80px; }
   .workGrid2 .workColumn { display: contents; }
   .workGrid2 .workCard { order: var(--i); margin-bottom: 0; }
@@ -718,7 +707,6 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .workTabsDesc p { animation: none; }
   .homeViewAllInner, .homeCapabilities ul > li { transform: none !important; opacity: 1 !important; transition: none !important; }
   .homeKvLine > span, .homeKvLede { animation: none; }
 }

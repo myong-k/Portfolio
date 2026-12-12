@@ -12,7 +12,6 @@
   );
   const tabs = root.querySelector('.workTabs');
   const tabButtons = [...tabs.querySelectorAll('[data-filter]')];
-  const desc = tabs.querySelector('.workTabsDesc');
 
   let filter = 'All';
 
@@ -42,18 +41,6 @@
       button.parentElement.classList.toggle('isActive', on);
       button.setAttribute('aria-selected', String(on));
     });
-    const info = filters[filter];
-    desc.classList.toggle('isHidden', !info);
-    desc.setAttribute('aria-hidden', String(!info));
-    if (info && desc.dataset.key !== filter) {
-      // A new <p> restarts the fade in.
-      const p = document.createElement('p');
-      const pc = Object.assign(document.createElement('span'), { className: 'isPc', textContent: info.en });
-      const mo = Object.assign(document.createElement('span'), { className: 'isMo', textContent: info.mo });
-      p.append(pc, mo);
-      desc.replaceChildren(p);
-      desc.dataset.key = filter;
-    }
   }
 
   function readUrl() {

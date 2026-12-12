@@ -1,4 +1,4 @@
-/* Shared behaviour: header state, menu, contact dialog, footer mark. */
+/* Shared behaviour: header state, menu, contact dialog. */
 (() => {
   const doc = document.documentElement;
   const isMobile = () => matchMedia('(max-width:700px)').matches;
@@ -27,6 +27,7 @@
   const menuButton = gnb.querySelector('.gnbMenuButton');
   let open = false;
   let dark = null;
+  const isHome = document.body.dataset.page === 'home';
   let frame = 0;
 
   function update() {
@@ -53,6 +54,8 @@
     gnb.classList.toggle('isLight', !dark);
     gnb.classList.toggle('isLeaving', v < 1);
     gnb.classList.toggle('isGone', v === 0);
+    // Home: hidden over the top of the key visual, shown once the page is scrolled a little.
+    gnb.classList.toggle('isTop', isHome && scrollY < 40 && !open);
     if (v === 0) gnb.setAttribute('aria-hidden', 'true');
     else gnb.removeAttribute('aria-hidden');
     if (v === 0 && open) setOpen(false);
@@ -151,12 +154,6 @@
       label.textContent = original;
       button.classList.remove('isDone');
     }, 1600);
-  }
-
-  /* ----------------------------------------------------------- footer mark */
-  const mark = document.querySelector('.siteFooterMark');
-  if (mark) {
-    new IntersectionObserver(([entry]) => mark.classList.toggle('isPlaying', entry.isIntersecting && !reduced())).observe(mark);
   }
 
   /* ------------------------------------------------ VIEW ring (follows pointer) */

@@ -83,10 +83,12 @@ button { font-stretch: inherit; }
   font-family: var(--font-en);
   --gnb-bg: transparent; --gnb-fg: #fff; --gnb-logo: #fff;
   background: var(--gnb-bg); color: var(--gnb-fg);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Home: the menu bar stays hidden until the page is scrolled a little (site.js .isTop). */
+.gnb.isTop:not(:focus-within) { opacity: 0; transform: translate3d(0, -100%, 0); pointer-events: none; }
 .gnb.isLight { --gnb-bg: #fff; --gnb-fg: #323232; --gnb-logo: #171010; }
-.gnb.isLeaving { transform: translate3d(0, calc((1 - var(--gnb-p, 1)) * -20 * var(--t)), 0); opacity: var(--gnb-o, 1); }
+.gnb.isLeaving { transform: translate3d(0, calc((1 - var(--gnb-p, 1)) * -20 * var(--t)), 0); opacity: var(--gnb-o, 1); transition: background-color 0.25s ease, color 0.25s ease; }
 .gnb.isGone { pointer-events: none; }
 .gnbBand { display: none; }
 body[data-page="work"] .gnb::before {
@@ -192,48 +194,9 @@ img.coverLogo { position: absolute; left: 50%; z-index: 1; display: block; heigh
 .siteFooter { overflow: hidden; font-family: var(--font-en); }
 /* --f: 1px of the Figma 1440 frame, scaled to the footer width, so the footer keeps the Figma proportions on every screen. */
 .siteFooterMain { container-type: inline-size; background: #fff; color: #111; }
-.siteFooterPc { --f: calc(100cqw / 1440); }
-.siteFooter.is-dark .siteFooterMain { background: var(--bg); color: #fff; }
-.siteFooterPc { position: relative; display: block; height: 100vh; color: #111; }
-.siteFooterMid { position: absolute; inset: 0 0 calc(50 * var(--f)); }
-.siteFooterSide { position: absolute; top: 50%; margin: 0; transform: translateY(calc(-50% - 0.0375em + 1 * var(--f))); font-size: calc(14 * var(--f)); line-height: 1; text-transform: uppercase; white-space: nowrap; }
-.siteFooterSide.isL { left: calc(150 * var(--f)); }
-.siteFooterSide.isR { right: calc(165 * var(--f)); }
-.siteFooterMark { position: absolute; left: 50%; top: 50%; display: block; width: calc(260 * var(--f)); height: calc(260 * var(--f)); transform: translate(-50%, -50%); pointer-events: none; }
-.siteFooterBottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; padding: 0 calc(25 * var(--f)) calc(12 * var(--f)); }
-.siteFooterDesc { max-width: calc(1180 * var(--f)); margin: 0 0 calc(12 * var(--f)); text-align: center; font-size: calc(13 * var(--f)); line-height: calc(18 * var(--f)); letter-spacing: -0.01em; }
-.siteFooterPolicy {
-  display: block; height: calc(18 * var(--f)); padding: calc(3 * var(--f)) calc(6 * var(--f)) 0;
-  border: 1px solid #000; border-radius: 60px; background: none; color: #000;
-  font: 400 calc(12 * var(--f)) / 1.35 var(--font-en); font-stretch: 112.5%;
-  letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none;
-  text-box-trim: trim-both; text-box-edge: cap alphabetic; white-space: nowrap; cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-.siteFooterPolicy:hover { background: #000; color: #fff; }
-.siteFooterDesc span { display: block; }
-/* Contact footers (Work: light, About: dark). Positions are Figma px from the centre line of the 850px "Mid" frame. */
-.siteFooter.is-dark .siteFooterPc { color: #fff; }
-.siteFooter:not(.is-mark) .siteFooterPc { height: calc(850 * var(--f)); }
-.siteFooter:not(.is-mark) .siteFooterMid { inset: 0; }
-.siteFooter:not(.is-mark) .siteFooterSide.isL { left: calc(70 * var(--f)); }
-.siteFooter:not(.is-mark) .siteFooterSide.isR { right: calc(70 * var(--f)); }
-.siteFooterContact { position: absolute; left: calc(50% - 650 * var(--f)); top: calc(50% - 237 * var(--f)); display: flex; flex-direction: column; align-items: flex-start; }
-.siteFooterContactLabel, .siteFooterContactMail { margin: 0; font-size: calc(73 * var(--f)); font-weight: 700; font-stretch: 100%; line-height: 1.35; letter-spacing: calc(-1.46 * var(--f)); white-space: nowrap; text-decoration: none; }
-.siteFooterContactLabel { color: rgba(0, 0, 0, 0.44); }
-.siteFooterContactMail { margin-top: calc(-16.55 * var(--f)); color: inherit; }
-.siteFooterContactMail:hover { opacity: 0.7; }
-.siteFooterBig { position: absolute; color: #000; left: calc(50% - 676 * var(--f)); top: calc(50% - 55.45 * var(--f)); margin: 0; font-size: calc(326.892 * var(--f)); font-weight: 900; font-stretch: 125%; line-height: 1.35; letter-spacing: calc(-6.5378 * var(--f)); white-space: nowrap; pointer-events: none; }
-.siteFooter.is-dark .siteFooterContactLabel { color: rgba(190, 190, 190, 0.44); }
-.siteFooter.is-dark .siteFooterBig { color: #fff; }
-/* Figma About footer paints the two side captions #111 on #111, so they are not shown there. */
-.siteFooter.is-dark .siteFooterPolicy { border-color: #fff; color: #fff; }
-.siteFooter.is-dark .siteFooterPolicy:hover { background: #fff; color: #111; }
-
-/* Connect footer (Figma "최종" Work 504:11236, white; Home 504:11202, #111). 840 tall; tops are Figma px from the footer top. */
-.siteFooter.is-connect .siteFooterPc { height: calc(840 * var(--f)); }
+/* Figma "최종" footer (Work 504:11236 white, Home 504:11202 #111). 840 tall; tops are Figma px from the footer top. */
+.siteFooterPc { --f: calc(100cqw / 1440); position: relative; display: block; height: calc(840 * var(--f)); }
 .siteFooter.is-connectDark .siteFooterMain { background: var(--bg); color: #fff; }
-.siteFooter.is-connectDark .siteFooterPc { color: #fff; }
 .siteFooterConnect {
   position: absolute; left: calc(63 * var(--f)); top: calc(218 * var(--f));
   margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
@@ -241,7 +204,7 @@ img.coverLogo { position: absolute; left: 50%; z-index: 1; display: block; heigh
   letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; transition: opacity 0.3s ease;
 }
 .siteFooterConnect:hover { opacity: 0.6; }
-.siteFooter.is-connect .siteFooterBig { left: calc(44 * var(--f)); top: calc(268.55 * var(--f)); color: currentColor; }
+.siteFooterBig { position: absolute; left: calc(44 * var(--f)); top: calc(268.55 * var(--f)); margin: 0; color: currentColor; font-size: calc(326.892 * var(--f)); font-weight: 900; font-stretch: 125%; line-height: 1.35; letter-spacing: calc(-6.5378 * var(--f)); white-space: nowrap; pointer-events: none; }
 .siteFooterTop {
   position: absolute; left: calc(696 * var(--f)); top: calc(685 * var(--f));
   width: calc(48 * var(--f)); height: calc(48 * var(--f)); margin: 0; padding: 0;
@@ -253,27 +216,6 @@ img.coverLogo { position: absolute; left: 50%; z-index: 1; display: block; heigh
 .siteFooter.is-connectDark .siteFooterTop:hover { background: #fff; color: #111; border-color: #fff; }
 .siteFooterCaps { position: absolute; left: 0; right: 0; top: calc(758 * var(--f)); display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--f)); margin: 0; font: 400 calc(14 * var(--f)) / 1 var(--font-hv); font-stretch: 100%; text-transform: uppercase; white-space: nowrap; }
 .siteFooterCaps span { display: block; }
-
-/* Footer mark: frame and dot, the two shapes of the MIN K. identity. */
-.mark { position: absolute; inset: 0; }
-.markFrame { position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; margin: -23% 0 0 -23%; background: #111; }
-.markDot { position: absolute; left: 50%; top: 50%; width: 15%; height: 15%; margin: -7.5% 0 0 -7.5%; border-radius: 50%; background: #111; }
-.siteFooterMark.isPlaying .markFrame { animation: markFrame 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-.siteFooterMark.isPlaying .markDot { animation: markDot 6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-@keyframes markFrame {
-  0%, 8% { transform: none; border-radius: 0; }
-  25%, 33% { transform: rotate(90deg) scale(0.62, 1.18); border-radius: 0; }
-  50%, 58% { transform: rotate(180deg) scale(1); border-radius: 50%; }
-  75%, 83% { transform: rotate(270deg) scale(1.18, 0.62); border-radius: 0; }
-  100% { transform: rotate(360deg); border-radius: 0; }
-}
-@keyframes markDot {
-  0%, 8% { transform: translate(260%, -260%); }
-  25%, 33% { transform: translate(260%, 260%); }
-  50%, 58% { transform: translate(-320%, 0) scale(1.6); }
-  75%, 83% { transform: translate(-260%, -260%); }
-  100% { transform: translate(260%, -260%); }
-}
 
 /* --------------------------------------------------------------------------
    Contact dialog
@@ -353,6 +295,9 @@ html.isInquiryOpen { overflow: hidden; }
 .wdCopy h2[lang="ko"] { font-weight: 450; }
 /* detail.copyHv (DIPTYQUE 492:5351): Latin copy headings in Helvetica 24 / 1.2, -3%, as in Figma, so they fit the 540.5 column. */
 .workDetailPage.isCopyHv .wdCopy h2:not([lang="ko"]) { font-family: var(--font-hv); font-stretch: normal; font-weight: 400; }
+/* Figma "About pill" (EPI:LOG 492:5741): WEBSITE in Helvetica 12, -2%, 79 x 25, 38 under the intro. */
+.workDetailPage.isCopyHv .wdOverview.isMeta .wdPill { font-family: var(--font-hv); font-stretch: normal; letter-spacing: -0.02em; }
+@media (min-width: 701px) { .workDetailPage.isCopyHv .wdOverview.isMeta .wdPill { margin-top: calc(38 * var(--p)); } }
 .wdCopy p { font-size: calc(14 * var(--t)); line-height: 1.4; letter-spacing: -0.01em; white-space: pre-line; }
 
 .wdNext { position: relative; padding: 0 0 calc(120 * var(--p)); color: #fff; }
@@ -456,7 +401,7 @@ span.wdPill:hover { background: none; color: #fff; }
 .homeKv { position: relative; height: calc(900 * var(--p)); overflow: hidden; background: var(--bg); }
 .homeKv > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .homeKv > img.isActive { opacity: 1; }
-.homeKv::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.2); pointer-events: none; }
+.homeKv::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.4); pointer-events: none; } /* 40% (Figma 20%): user asked for darker photos so the title reads */
 .homeKv::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: calc(270 * var(--p)); background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0)); pointer-events: none; }
 /* Title lines at Figma x (--x), tops 171 / 280 / 389; the lede ends at x 1052, top 512. */
 .home .homeKvTitle { position: absolute; inset: 0; z-index: 2; margin: 0; pointer-events: none; }
@@ -650,25 +595,9 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .workBadges span { height: 18px; padding: 0 6px; font-size: 11px; }
 
   /* footer */
-  .siteFooterPc { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100lvh; }
-  .siteFooterMid { position: static; flex: 1 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; }
-  .siteFooterSide { position: static; transform: none; font-size: 13px; line-height: 1.35; letter-spacing: -0.02em; text-align: center; }
-  .siteFooterMark { position: relative; left: auto; top: auto; width: 260px; height: 260px; transform: none; }
-  .siteFooterBottom { position: static; align-items: flex-start; padding: 0 8px 20px; }
-  .siteFooterDesc { width: 369px; max-width: 100%; margin: 0 0 10px; text-align: left; font-size: 13px; line-height: 18px; }
-  .siteFooterPolicy { height: 18px; padding: 3px 6px 0; font-size: 12px; }
-  .siteFooterDesc span { display: inline; }
-  .siteFooter:not(.is-mark) .siteFooterPc { height: auto; }
-  .siteFooter:not(.is-mark) .siteFooterMid { align-items: flex-start; justify-content: center; gap: 0; height: auto; padding: 120px 8px 60px; }
-  .siteFooter:not(.is-mark) .siteFooterSide { order: 2; margin-top: 4px; text-align: left; }
-  .siteFooter:not(.is-mark) .siteFooterSide.isL { margin-top: 40px; }
-  .siteFooterContact { position: static; order: 1; }
-  .siteFooterContactLabel, .siteFooterContactMail { font-size: calc((100vw - 16px) * 0.085); letter-spacing: -0.02em; }
-  .siteFooterContactMail { margin-top: -0.2em; }
-  .siteFooterBig { position: static; order: 3; margin-top: 24px; font-size: calc((100vw - 16px) / 4.02); line-height: 1; letter-spacing: -0.02em; }
-  .siteFooter.is-connect .siteFooterPc { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: auto; min-height: 100vh; min-height: 100lvh; padding: 120px 8px 24px; }
+  .siteFooterPc { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: auto; min-height: 100vh; min-height: 100lvh; padding: 120px 8px 24px; }
   .siteFooterConnect { position: static; font-size: calc((100vw - 16px) * 0.085); }
-  .siteFooter.is-connect .siteFooterBig { order: 0; margin-top: 8px; font-size: calc((100vw - 16px) / 4.06); }
+  .siteFooterBig { position: static; margin-top: 8px; font-size: calc((100vw - 16px) / 4.06); line-height: 1; letter-spacing: -0.02em; }
   .siteFooterTop { position: relative; left: auto; top: auto; align-self: center; flex: none; width: 48px; height: 48px; margin-top: 64px; }
   .siteFooterTop svg { left: 9.33px; top: 10px; width: 30px; height: 30px; }
   .siteFooterCaps { position: static; align-self: stretch; margin-top: 16px; gap: 8px; font-size: 13px; }
@@ -781,7 +710,6 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .workTabsDesc p { animation: none; }
-  .siteFooterMark.isPlaying .markFrame, .siteFooterMark.isPlaying .markDot { animation: none; }
   .homeViewAllInner, .homeCapabilities ul > li { transform: none !important; opacity: 1 !important; transition: none !important; }
   .homeKvLine > span, .homeKvLede { animation: none; }
 }
@@ -816,9 +744,9 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .cfLive.is-center { border-radius: 0 calc(44.1 * var(--p)) calc(44.1 * var(--p)) 0; --bw: calc(2.2 * var(--p));
   box-shadow: calc(27.2 * var(--p)) calc(20.6 * var(--p)) calc(101 * var(--p)) rgba(16, 5, 43, .6); }
 .cfLive.is-center::after { padding-left: 0; }
-/* Figma "캠핑 V3": 23.26 radius; the flipped, darkened copy under it (179 tall) becomes a reflection */
-.cfLive.is-camp { border-radius: calc(23.26 * var(--p)); --bw: calc(2.18 * var(--p));
-  -webkit-box-reflect: below calc(4 * var(--p)) linear-gradient(transparent 42%, rgba(255, 255, 255, .35)); }
+/* Figma "캠핑 V3" (492:5087): 22.8 radius; the flipped, darkened copy 40 under it (175.5 of 303.6 tall) becomes a reflection */
+.cfLive.is-camp { border-radius: calc(22.8 * var(--p)); --bw: calc(2.18 * var(--p));
+  -webkit-box-reflect: below calc(40 * var(--p)) linear-gradient(transparent 42.2%, rgba(255, 255, 255, .35)); }
 
 /* Reveal once on entering the viewport (showing site data-rv: up / slide-l, 18rem at 1920) */
 .cfJs [data-cfrv] { transition: opacity .6s var(--ease), transform .7s var(--ease); }

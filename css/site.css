@@ -415,9 +415,8 @@ span.wdPill:hover { background: none; color: #fff; }
 .siteIntro { display: none; }
 html.isIntro { overflow: hidden; }
 html.isIntro .siteIntro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: #111; color: #fff; }
-.siteIntroMark { display: flex; margin: 0; white-space: pre; font: 900 min(calc(120 * var(--t)), calc((100vw - 48px) / 4.2)) / 1.35 var(--font-en); font-stretch: 125%; letter-spacing: -0.02em; }
-.siteIntroMark > span { display: inline-block; opacity: 0; will-change: transform; }
-.siteIntroDot { transform-origin: 50% 80%; }
+.siteIntroMark { display: flex; margin: 0; overflow: clip; white-space: pre; font: 900 min(calc(120 * var(--t)), calc((100vw - 48px) / 4.2)) / 1.35 var(--font-en); font-stretch: 125%; letter-spacing: -0.02em; }
+.siteIntroText { display: inline-block; opacity: 0; will-change: transform; }
 html.isIntro:not(.isIntroOut) :is(.homeKvLine > span, .homeKvLede) { animation-play-state: paused; }
 @keyframes homeFadeIn { from { opacity: 0; } }
 

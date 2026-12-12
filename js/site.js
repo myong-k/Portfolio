@@ -25,12 +25,9 @@
   if (!gnb) return;
   const isHome = document.body.dataset.page === 'home';
   const logo = gnb.querySelector('.gnbLogo');
-  const pill = gnb.querySelector('.gnbPillToggle');
-  const panel = gnb.querySelector('.gnbPanel');
   const sheet = gnb.querySelector('.gnbSheet');
   const menuButton = gnb.querySelector('.gnbMenuButton');
   let open = false;
-  let openedByKeyboard = false;
   let dark = null;
   let frame = 0;
 
@@ -75,47 +72,29 @@
     if (open === next) return;
     open = next;
     gnb.classList.toggle('isOpen', open);
-    panel.classList.toggle('isOpen', open);
     sheet.classList.toggle('isOpen', open);
-    panel.inert = !open;
     sheet.inert = !open;
-    pill.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-expanded', String(open));
     doc.classList.toggle('isMenuOpen', open && isMobile());
-    if (open && openedByKeyboard && !isMobile()) {
-      requestAnimationFrame(() => panel.querySelector('.gnbPanelNav a')?.focus());
-    }
   }
 
-  pill.addEventListener('click', (e) => {
-    openedByKeyboard = e.detail === 0;
-    setOpen(!open);
-  });
   menuButton.addEventListener('click', () => setOpen(true));
   gnb.querySelector('.gnbSheetClose').addEventListener('click', () => setOpen(false));
-  gnb.querySelector('.gnbPanelClose').addEventListener('click', () => {
-    setOpen(false);
-    setTimeout(() => pill.focus({ preventScroll: true }), 50);
-  });
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !open) return;
     setOpen(false);
-    setTimeout(() => (isMobile() ? menuButton : pill).focus(), 50);
-  });
-  addEventListener('pointerdown', (e) => {
-    if (!open || isMobile()) return;
-    if (panel.contains(e.target) || pill.contains(e.target)) return;
-    setOpen(false);
+    setTimeout(() => menuButton.focus(), 50);
   });
   sheet.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 
   update();
   new ResizeObserver(schedule).observe(document.body);
-  addEventListener('scroll', () => {
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', () => {
     schedule();
+    // The menu sheet exists only in the narrow layout; wider screens show the text menu.
     if (open && !isMobile()) setOpen(false);
-  }, { passive: true });
-  addEventListener('resize', schedule);
+  });
 
   /* -------------------------------------------------------- contact dialog */
   const inq = document.getElementById('contact');

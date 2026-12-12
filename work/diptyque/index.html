@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* --vw: page width without the scrollbar, the base of the --t unit (site.css) */(function(d){var r=d.documentElement,f=function(){r.style.setProperty('--vw',r.clientWidth+'px')};f();if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener('resize',f)})(document)</script>
 <title>DIPTYQUE : MEMORY — MIN K.</title>
-<meta name="description" content="「SCENT AS A MEMORY」를 중심으로 딥디크의 향을 하나의 기억으로 확장해 표현한 웹 쇼잉입니다. 브랜드와 향수에 대한 소개에서 시작해 세 가지 향을 각각 바다, 무화과, 숲의 이미지와 연결하여 시각화했습니다.">
+<meta name="description" content="「SCENT AS A MEMORY」를 중심으로 딥디크의 향을 하나의 기억으로 확장해 표현한 웹 쇼잉입니다. 브랜드와 향수에 대한 소개에서 시작해 세 가지 향을 각각 바다, 무화과, 숲의 이미지와 연결하여 시각화했습니다. 여백과 큰 타이포그래피를 중심으로 구성하고, 향수 이미지와 감각적인 사진을 교차 배치해
+향이 특정한 장소와 순간의 기억으로 이어지는 경험을 보여주었습니다.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/Archivo-Variable-latin.woff2" crossorigin>
@@ -18,15 +19,11 @@
 <header class="gnb" style="--logo-p:1;--logo-o:1">
   <span class="gnbBand" aria-hidden="true"></span>
   <a class="gnbLogo" href="../../" aria-label="MIN K. Home">MIN K.</a>
-  <div class="gnbPills"><button type="button" class="gnbPillToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbPanel"><span class="gnbPillMenu">Menu</span></button></div>
-  <div id="gnbPanel" class="gnbPanel" role="dialog" aria-label="Menu" inert>
-    <p class="gnbPanelLabel" aria-hidden="true">Menu</p>
-    <button type="button" class="gnbPanelClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
-    <nav class="gnbPanelNav" aria-label="Primary navigation">
-      <a href="../../">Home</a><a href="../../about/">About</a><a href="../../work/">Work</a>
-      <button type="button" class="gnbPanelInquiry" aria-haspopup="dialog" data-inquiry>Contact<span class="gnbArrow" aria-hidden="true"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></span></button>
-    </nav>
-  </div>
+  <nav class="gnbNav" aria-label="Primary navigation">
+    <a href="../../about/">About</a>
+    <a href="../../work/">Work</a>
+    <button type="button" aria-haspopup="dialog" data-inquiry>Contact</button>
+  </nav>
   <button type="button" class="gnbMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbSheet">Menu</button>
   <button type="button" class="gnbSheetClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
   <div id="gnbSheet" class="gnbSheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
@@ -42,63 +39,65 @@
 </header>
 <span class="topBleed" aria-hidden="true"></span>
 <div class="siteLayer">
-<main class="workDetailPage isFigma" data-gnb="dark" data-gnb-start="dark">
-  <div class="wdTop">
-    <header class="wdHead">
-      <p class="wdCategory">Web</p>
-      <h1>DIPTYQUE : MEMORY</h1>
+<main class="workDetailPage isFigma hasSide" style="--side:42;--ovb:144;--kvb:0;--mg:135;--mw:350" data-gnb="dark" data-gnb-start="dark">
+  <div class="wdTop isTitled">
+    <header class="wdTitle">
+      <div class="wdTitleRow"><h1 class="wdTitleName">DIPTYQUE : MEMORY</h1><p class="wdTitleYear">© 2026</p></div>
+      <p class="wdTitleLabel">03 / WEB</p>
     </header>
     <div class="wdKv"><img src="../../assets/diptyque/kv-chair.jpg" alt="의자 위 노트북에 띄운 SCENT AS A MEMORY 웹 화면" fetchpriority="high"></div>
   </div>
-  <section class="wdOverview">
-    <dl class="wdFacts">
-      <div><dt>Project</dt><dd>Scent as a Memory</dd></div>
-      <div><dt>Category</dt><dd>Web</dd></div>
-      <div><dt>Type</dt><dd>Website, Editorial Design, Visual / Brand</dd></div>
-      <div><dt>Discipline</dt><dd>UI Design, Visual Storytelling, Web Design</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
-    </dl>
+  <section class="wdOverview isMeta" style="--ovb:144">
+    
     <div class="wdIntro">
-      <p lang="ko">「SCENT AS A MEMORY」를 중심으로 딥디크의 향을 하나의 기억으로 확장해 표현한 웹 쇼잉입니다. 브랜드와 향수에 대한 소개에서 시작해 세 가지 향을 각각 바다, 무화과, 숲의 이미지와 연결하여 시각화했습니다.</p>
-      <p lang="ko">여백과 큰 타이포그래피를 중심으로 구성하고, 향수 이미지와 감각적인 사진을 교차 배치해 향이 특정한 장소와 순간의 기억으로 이어지는 경험을 보여주었습니다.</p>
+      <p lang="ko">「SCENT AS A MEMORY」를 중심으로 딥디크의 향을 하나의 기억으로 확장해 표현한 웹 쇼잉입니다. 브랜드와 향수에 대한 소개에서 시작해 세 가지 향을 각각 바다, 무화과, 숲의 이미지와 연결하여 시각화했습니다. 여백과 큰 타이포그래피를 중심으로 구성하고, 향수 이미지와 감각적인 사진을 교차 배치해
+향이 특정한 장소와 순간의 기억으로 이어지는 경험을 보여주었습니다.</p>
       
     </div>
+    <dl class="wdMeta isSf">
+      <div><dt>Type</dt><dd>Website
+Editorial Design
+Visual / Brand</dd></div>
+      <div><dt>Discipline</dt><dd>UI Design
+Visual Storytelling
+Web Design</dd></div>
+    </dl>
   </section>
-  <div class="workDetailPair isEven"><div class="workDetailPairItem"><img src="../../assets/diptyque/laptop-sun.jpg" alt="햇살 드는 받침대 위 노트북에 띄운 PHILOSYKOS 페이지" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/tree.jpg" alt="햇살 드는 큰 나무 아래 두 사람" loading="lazy" decoding="async"></div></div>
+  <div class="workDetailPair isEven" style="--ar:672 / 877.5"><div class="workDetailPairItem"><img src="../../assets/diptyque/laptop-sun.jpg" alt="햇살 드는 받침대 위 노트북에 띄운 PHILOSYKOS 페이지" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/tree.jpg" alt="햇살 드는 큰 나무 아래 두 사람" loading="lazy" decoding="async"></div></div>
   <section class="wdCopy">
     <h2>Three Memories: Memories of Summer</h2>
     <p lang="ko">1961년 파리에서 세 명의 예술가가 만든 창작 공간으로 시작한 딥디크는, 오늘날 기억과 장소, 자연을 고유한 향과 감각적인 경험으로 바꾸어 내는 메종으로 알려져 있습니다. 어떤 기억은 익숙한 향을 통해 되살아나, 한때 머물렀던 장소와 잊었다고 생각한 감정으로 우리를 다시 데려갑니다.</p>
   </section>
-  <div class="workDetailPair isTriple isEven"><div class="workDetailPairItem"><img src="../../assets/diptyque/bottle-doson.jpg" alt="Do Son 향수병" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/bottle-philosykos.jpg" alt="Philosykos 향수병" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/bottle-tamdao.jpg" alt="Tam Dao 향수병" loading="lazy" decoding="async"></div></div>
+  <div class="workDetailPair isTriple isEven" style="--ar:444 / 580"><div class="workDetailPairItem"><img src="../../assets/diptyque/bottle-doson.jpg" alt="Do Son 향수병" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/bottle-philosykos.jpg" alt="Philosykos 향수병" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/bottle-tamdao.jpg" alt="Tam Dao 향수병" loading="lazy" decoding="async"></div></div>
   <section class="wdCopy">
     <h2>Do Son: Flowers Touched by 
 the Sea Breeze</h2>
     <p lang="ko">도손(Do Son)은 딥디크의 창립자 중 한 명인 이브 쿠에슬랑의 어린 시절 기억에서 영감을 받은 향수입니다. 하롱베이 근처, 베트남 북부의 해변 휴양지 도손에서 보낸 여름날들을 떠올리게 합니다. 도손은 단순히 꽃의 향을 담는 데 그치지 않고, 꽃향기와 햇살의 온기, 바다의 청량함이 하나로 어우러진 잊을 수 없는 순간을 감각적인 기억으로 되살려 냅니다.</p>
   </section>
-  <div class="workDetailWide hasScreen" data-w="2832"><img src="../../assets/diptyque/laptop-sofa.jpg" alt="소파 위에 펼친 노트북" loading="lazy" decoding="async"><div class="wdScreen" style="--m:matrix3d(1.0834101,0.039474426,0,-0.000054217643,-0.062293776,1.2789081,0,0.000012589787,0,0,1,0,849,193,0,1)"><div class="wdScreenView wdAuto" data-base="1128" data-stops="0,760,1890,2652"><img src="../../assets/diptyque/web-scroll.jpg" alt="노트북 화면에서 스크롤되는 DIPTYQUE : MEMORY 웹 페이지" loading="lazy" decoding="async"></div></div></div>
-  <div class="workDetailPair isEven"><div class="workDetailPairItem"><img src="../../assets/diptyque/water.jpg" alt="쏟아지는 물줄기를 받는 손" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/curtain.jpg" alt="바다를 향한 창가에 날리는 흰 천" loading="lazy" decoding="async"></div></div>
+  <div class="workDetailWide hasScreen" data-w="2712"><img src="../../assets/diptyque/laptop-sofa.jpg" alt="소파 위에 펼친 노트북" loading="lazy" decoding="async"><div class="wdScreen" style="--m:matrix3d(1.0378081,0.03946098,0,-0.000054270788,-0.059358011,1.2796565,0,0.000013279496,0,0,1,0,813,193,0,1)"><div class="wdScreenView wdAuto" data-base="1128" data-stops="0,760,1890,2652"><img src="../../assets/diptyque/web-scroll.jpg" alt="노트북 화면에서 스크롤되는 DIPTYQUE : MEMORY 웹 페이지" loading="lazy" decoding="async"></div></div></div>
+  <div class="workDetailPair isEven" style="--ar:672 / 877.5"><div class="workDetailPairItem"><img src="../../assets/diptyque/water.jpg" alt="쏟아지는 물줄기를 받는 손" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/curtain.jpg" alt="바다를 향한 창가에 날리는 흰 천" loading="lazy" decoding="async"></div></div>
   <section class="wdCopy">
     <h2>Philosykos: Fig Trees Bathed in Sunlight</h2>
     <p lang="ko">필로시코스(Philosykos)는 그리스 전원 풍경 속 무화과나무의 아름다움에서 영감을 받은 향수입니다. 무성한 초록빛 잎 사이로 따스한 지중해의 햇살이 스며드는 펠리온산의 무화과나무 숲에서 보낸 어느 여름날의 기억을 떠올리게 합니다.</p>
   </section>
-  <div class="workDetailPair isEven"><div class="workDetailPairItem"><img src="../../assets/diptyque/grass.jpg" alt="풀밭에 누워 햇빛에 손을 뻗은 사람" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/flowers.jpg" alt="역광 속의 노란 꽃" loading="lazy" decoding="async"></div></div>
+  <div class="workDetailPair isEven" style="--ar:672 / 877.5"><div class="workDetailPairItem"><img src="../../assets/diptyque/grass.jpg" alt="풀밭에 누워 햇빛에 손을 뻗은 사람" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/diptyque/flowers.jpg" alt="역광 속의 노란 꽃" loading="lazy" decoding="async"></div></div>
   <div class="wdPhones" aria-hidden="true"><span class="wdPhone"><span class="wdPhoneScreen wdAuto" data-base="390" data-stops="0,630,1260,1890"><img src="../../assets/diptyque/mobile-a.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="wdPhone"><span class="wdPhoneScreen wdAuto" data-base="390" data-stops="0,405,877" data-delay="1.6"><img src="../../assets/diptyque/mobile-b.jpg" alt="" loading="lazy" decoding="async"></span></span></div>
   <div class="workDetailWide" style="--r:calc(0 * var(--t))"><img src="../../assets/diptyque/spread-philosykos.jpg" alt="Within Fig Leaves — Philosykos 페이지 구성" loading="lazy" decoding="async"></div>
   <div class="workDetailWide" style="--r:calc(0 * var(--t))"><img src="../../assets/diptyque/spread-tamdao.jpg" alt="Cedarwood Whispering Through the Forest — Tam Dao 페이지 구성" loading="lazy" decoding="async"></div>
-  <div class="workDetailWide"><img src="../../assets/diptyque/tablet-screen.jpg" alt="두 손으로 든 태블릿에 띄운 DIPTYQUE : MEMORY 첫 화면" loading="lazy" decoding="async"></div>
+  <div class="workDetailWide" style="--mb:160"><img src="../../assets/diptyque/tablet-screen.jpg" alt="두 손으로 든 태블릿에 띄운 DIPTYQUE : MEMORY 첫 화면" loading="lazy" decoding="async"></div>
   <section class="wdNext" aria-label="Next project">
     <a class="wdNextLink" href="../../work/campflow/" aria-label="Next project: CAMPFLOW : A FLOWING JOURNEY"></a>
-    <div class="wdTop">
-      <header class="wdHead" aria-hidden="true">
-        <p class="wdCategory">UX/UI</p>
-        <p class="wdHeadline">CAMPFLOW : A FLOWING JOURNEY</p>
-      </header>
-      <div class="wdKv">
+    <div class="wdTop isTitled">
+    <header class="wdTitle" aria-hidden="true">
+      <div class="wdTitleRow"><p class="wdTitleName">CAMPFLOW</p><p class="wdTitleYear">© 2026</p></div>
+      <p class="wdTitleLabel">06 / UXUI</p>
+    </header>
+    <div class="wdKv">
         <img src="../../assets/campflow/hero.jpg" alt="" loading="lazy" decoding="async">
         <span class="wdNextShade"></span>
         <span class="wdNextLabel"><small>Next project</small><strong>CAMPFLOW</strong></span>
       </div>
-    </div>
+  </div>
   </section>
 </main>
 </div>

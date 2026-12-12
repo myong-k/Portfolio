@@ -40,6 +40,8 @@
   /* "acumin-pro-wide" is used when the page owner adds their own Adobe Fonts kit. Archivo at 112.5% width (Archivo SemiExpanded) is the bundled match. */
   --font-en: "acumin-pro-wide", "Acumin Pro Wide", "Archivo", "Pretendard Variable", Pretendard, Arial, Helvetica, sans-serif;
   --font-ko: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  /* Figma "최종" GNB, Work and its footer (2026-12-12) set their text in Helvetica. */
+  --font-hv: Helvetica, "Helvetica Neue", Arial, sans-serif;
   --bg: #111;
   --cream: #fffef5;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -95,7 +97,7 @@ body[data-page="work"] .gnb::before {
 }
 
 .gnbLogo {
-  position: absolute; left: calc(12 * var(--t)); top: calc(12 * var(--t));
+  position: absolute; left: calc(42 * var(--t)); top: calc(32 * var(--t));
   display: block; height: calc(23 * var(--t));
   color: var(--gnb-logo); text-decoration: none; white-space: nowrap;
   font: 800 calc(32.4 * var(--t)) / calc(23 * var(--t)) var(--font-en);
@@ -108,54 +110,15 @@ body[data-page="work"] .gnb::before {
 .gnb.isHomeLogo .gnbLogo { transition: opacity 0.3s ease; }
 
 
-.gnbPills { position: absolute; right: calc(12 * var(--t)); top: calc(13 * var(--t)); width: calc(66 * var(--t)); height: calc(25 * var(--t)); }
-.gnbPillToggle {
-  position: absolute; right: 0; top: 0;
-  width: calc(66 * var(--t)); height: calc(25 * var(--t)); padding: 0;
-  border: 1px solid var(--gnb-fg); border-radius: 999px;
-  background: none; color: inherit;
-  font: 400 calc(12 * var(--t)) / 1 var(--font-en); font-stretch: 112.5%;
-  letter-spacing: calc(-0.24 * var(--t)); text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+/* Figma GNB (492:8960 Default): ABOUT, WORK, CONTACT in Helvetica 20, 92 apart, 42 from the right edge. */
+.gnbNav { position: absolute; right: calc(42 * var(--t)); top: calc(33 * var(--t)); display: flex; align-items: flex-start; gap: calc(92 * var(--t)); }
+.gnbNav a, .gnbNav button {
+  display: block; height: calc(20 * var(--t)); margin: 0; padding: 0; border: 0; background: none; color: inherit;
+  font: 400 calc(20 * var(--t)) / 1 var(--font-hv); font-stretch: 100%;
+  letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  cursor: pointer; transition: opacity 0.3s ease;
 }
-.gnbPillToggle:hover { background: #fff; color: #111; }
-.gnb.isLight .gnbPillToggle:hover { background: #323232; color: #fff; }
-.gnbPillMenu { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; text-box-trim: trim-both; text-box-edge: cap alphabetic; }
-.gnb.isOpen .gnbPills { visibility: hidden; }
-
-.gnbPanel {
-  --m: min(var(--t), 100vw / 1440);
-  position: absolute; right: calc(12 * var(--t)); top: calc(12 * var(--m)); z-index: 2;
-  width: calc(min(100%, 2560px) * 318 / 1440);
-  padding: calc(12 * var(--m));
-  border: 1px solid rgba(255, 255, 255, 0.2); border-radius: calc(12 * var(--m));
-  background: rgba(0, 0, 0, 0.3);
-  -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
-  color: #fff;
-  opacity: 0; visibility: hidden; transform: scale(0.97); transform-origin: 100% 0;
-  transition: opacity 0.25s ease, transform 0.3s var(--ease), visibility 0s 0.3s;
-}
-.gnbPanel.isOpen { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.3s var(--ease); }
-.gnbPanelLabel { position: relative; top: calc(-2.2 * var(--m)); margin: 0; font-size: calc(10 * var(--m)); line-height: 1.4; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.6); text-transform: uppercase; }
-.gnbPanelClose { position: absolute; right: calc(8.5 * var(--m)); top: calc(8 * var(--m)); width: calc(18 * var(--m)); height: calc(18 * var(--m)); padding: 0; border: 0; background: none; color: #fff; opacity: 0.4; cursor: pointer; transition: opacity 0.2s ease; }
-.gnbPanelClose:hover { opacity: 0.7; }
-.gnbPanelClose svg { display: block; width: 100%; height: 100%; }
-.gnbPanelNav { display: flex; flex-direction: column; align-items: flex-start; gap: calc(2 * var(--m)); margin-top: calc(28 * var(--m)); }
-.gnbPanelNav a, .gnbPanelNav button {
-  display: inline-flex; align-items: center; white-space: nowrap;
-  margin: 0; padding: 0; border: 0; background: none; color: #fff;
-  font: 400 calc(20 * var(--m)) / 1.4 var(--font-en); font-stretch: 112.5%;
-  letter-spacing: -0.04em; text-transform: uppercase; text-decoration: none;
-  cursor: pointer; transition: color 0.3s ease;
-}
-.gnbPanelNav > * { position: relative; top: calc(-3.5 * var(--m)); }
-.gnbPanelNav:has(> :hover) > :not(:hover) { color: rgba(255, 255, 255, 0.4); }
-.gnbArrow { position: relative; top: calc(2 * var(--m)); display: inline-block; overflow: hidden; width: calc(23 * var(--m)); height: calc(17 * var(--m)); margin: 0 calc(-4 * var(--m)) 0 calc(5 * var(--m)); }
-.gnbArrow svg { position: absolute; left: calc(2 * var(--m)); top: 0; display: block; width: calc(17 * var(--m)); height: calc(17 * var(--m)); }
-.gnbArrow svg + svg { transform: translateX(calc(-19 * var(--m))); }
-.gnbPanelInquiry:hover .gnbArrow svg:first-child, .gnbPanelInquiry:focus-visible .gnbArrow svg:first-child { transform: translateX(calc(21 * var(--m))); transition: transform 0.38s cubic-bezier(0.61, 1, 0.88, 1); }
-.gnbPanelInquiry:hover .gnbArrow svg + svg, .gnbPanelInquiry:focus-visible .gnbArrow svg + svg { transform: none; transition: transform 0.65s cubic-bezier(0.33, 1, 0.68, 1) 0.07s; }
+.gnbNav:has(> :hover) > :not(:hover) { opacity: 0.4; }
 .gnbMenuButton, .gnbSheet, .gnbSheetClose { display: none; }
 
 /* --------------------------------------------------------------------------
@@ -386,6 +349,48 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .wdNext.isLeaving .wdKv > img { transition: none; transform: none; }
 .wdNext.isLeaving .wdNextShade, .wdNext.isLeaving .wdNextLabel { opacity: 0; }
 .wdNext.isLeaving.isShown .wdHead { opacity: 1; transition: opacity 0.4s ease 0.35s; }
+/* detail.head (Figma "최종" Work / 10 STORYTELLING 492:7146): title row 117 from the top, rule at 129.94, hero 1356 x 815 at 195,
+   47 below it the overview (100 / 130 / 173 padding): intro 551 left, Type and Discipline columns (93, 114 apart) right. */
+/* head.kvBelow, head.metaGap, head.metaWidth (DIPTYQUE 492:5351: 0, 135, 350) override 47, 114, 368. */
+.wdTop.isTitled { padding: calc(117 * var(--p)) calc(42 * var(--p)) calc(var(--kvb, 47) * var(--p)); }
+.wdTitle { position: relative; display: flex; flex-direction: column; gap: calc(25 * var(--p)); }
+.wdTitle::after { content: ''; position: absolute; left: calc(1 * var(--p)); right: 0; top: calc(129.94 * var(--p)); height: 1px; background: #fbfbfb; }
+.wdTitleRow { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(20 * var(--p)); padding: calc(10 * var(--p)); }
+.wdTitleName { min-width: 0; font: 400 calc(86.3 * var(--p)) / 1.1935 "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-en); font-stretch: normal; letter-spacing: -0.02em; color: #fbfbfb; }
+.wdTitleYear, .wdTitleLabel { font: 400 calc(17.855 * var(--p)) / 1.176 var(--font-ko); white-space: nowrap; }
+.wdTitleYear { color: #f1f0ea; }
+.wdTitleLabel { color: #fbfbfb; }
+.wdTop.isTitled .wdKv { width: auto; aspect-ratio: 1356 / 815; margin: calc(26 * var(--p)) 0 0; }
+.workDetailPage .wdOverview.isMeta { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(40 * var(--p)); width: auto; margin: 0; padding: calc(100 * var(--p)) calc(130 * var(--p)) calc(var(--ovb, 173) * var(--p)); }
+.wdOverview.isMeta .wdIntro { width: calc(551 * var(--p)); }
+.workDetailPage .wdOverview.isMeta .wdIntro p { font-weight: 400; line-height: 1.5; letter-spacing: -0.01em; }
+.wdMeta { display: flex; gap: calc(var(--mg, 114) * var(--p)); width: calc(var(--mw, 368) * var(--p)); flex: none; }
+.wdMeta > div { display: flex; flex-direction: column; gap: calc(29 * var(--p)); }
+.wdMeta > div:first-child { width: calc(93 * var(--p)); flex: none; }
+.wdMeta dt { font: 500 calc(15 * var(--p)) / 1 "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-en); font-stretch: normal; letter-spacing: -0.02em; text-transform: uppercase; color: rgba(251, 251, 251, 0.8); }
+.wdMeta dd { font: 400 calc(14 * var(--p)) / 1.35 Helvetica, Arial, sans-serif; letter-spacing: -0.02em; white-space: pre-line; }
+/* head.sf (MONTSERRAT 492:5575): values in SF Pro Display 15 / 1.3, #fbfbfb. */
+.wdMeta.isSf dd { font: 400 calc(15 * var(--p)) / 1.3 "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-en); font-stretch: normal; color: #fbfbfb; }
+/* detail.side (MONTSERRAT 492:5575: 42): blocks are 1440 - 2 x side wide; copy keeps 117.5 inside them. */
+@media (min-width: 701px) {
+  .workDetailPage.hasSide :is(.workDetailWide, .workDetailPair) { width: auto; margin-left: calc(var(--side) * var(--p)); margin-right: calc(var(--side) * var(--p)); }
+  .workDetailPage.hasSide .wdCopy { width: calc((1440 - 2 * var(--side) - 235) * var(--p)); }
+}
+/* head.y / head.img (--ty / --ti): Figma y of the title row and the hero in the inner key visual frame.
+   10 STORYTELLING -10 / 185 (the defaults), NUDAKE 492:5233 -13 / 193. The key visual frame is 1047 tall from 127. */
+.wdTop.isTitled { padding-top: calc((127 + var(--ty, -10)) * var(--p)); padding-bottom: calc((var(--kvb, 232 - var(--ti, 185))) * var(--p)); }
+.wdTitle::after { top: calc((119.94 - var(--ty, -10)) * var(--p)); }
+.wdTop.isTitled .wdKv { margin-top: calc((var(--ti, 185) - var(--ty, -10) - 169) * var(--p)); }
+/* head.introWidth (--iw): width of the Figma intro text when narrower than its 551 frame (NUDAKE 529). */
+.wdOverview.isMeta .wdIntro p { max-width: calc(var(--iw, 551) * var(--p)); }
+/* Next-project preview of such a page: the title stays hidden until the preview grows into the hero. */
+.wdNext .wdTop.isTitled { padding: 0; }
+.wdNext .wdTitle { display: none; }
+.wdNext .wdTop.isTitled .wdKv { width: 44.444%; aspect-ratio: 3 / 2; margin: 0 auto; }
+.wdNext.isLeaving .wdTop.isTitled { padding: calc(117 * var(--p)) calc(42 * var(--p)) 0; }
+.wdNext.isLeaving .wdTitle { display: flex; opacity: 0; }
+.wdNext.isLeaving.isShown .wdTitle { opacity: 1; transition: opacity 0.4s ease 0.35s; }
+.wdNext.isLeaving .wdTop.isTitled .wdKv { width: auto; aspect-ratio: 1356 / 815; margin: calc(26 * var(--p)) 0 0; }
 
 /* --------------------------------------------------------------------------
    About (Figma "About": intro board, frame graphic, awards)
@@ -614,7 +619,7 @@ html.intro-on .siteIntro { display: block; }
   .gnbBand { display: block; position: absolute; left: 0; right: 0; top: 0; z-index: -1; height: 100px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0)); pointer-events: none; }
   .gnb.isLight .gnbBand { display: none; }
   .gnbLogo { left: 10px; top: calc(13.4px + env(safe-area-inset-top, 0px)); height: 17.4px; font-size: 24.5px; line-height: 17.4px; transform: none; opacity: 1; pointer-events: auto; }
-  .gnbPanel, .gnbPills { display: none; }
+  .gnbNav { display: none; }
   .gnbMenuButton { display: block; align-content: center; text-align: center; position: absolute; right: 8px; top: calc(9px + env(safe-area-inset-top, 0px)); width: 66px; height: 25px; margin: 0; padding: 0; border: 1px solid; border-radius: 60px; background: none; color: inherit; font: 400 12px/14px var(--font-en); font-stretch: 112.5%; text-box-trim: trim-both; text-box-edge: cap alphabetic; letter-spacing: -0.24px; text-transform: uppercase; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .gnb.isOpen { --gnb-bg: transparent; --gnb-fg: #fff; --gnb-logo: #fff; }
   .gnb.isOpen .gnbMenuButton { visibility: hidden; }
@@ -708,6 +713,23 @@ html.intro-on .siteIntro { display: block; }
   .wdNext .wdKv { width: calc(300 / 393 * 100%); margin: 0 auto; border-radius: 6px; }
   .wdNext.isLeaving .wdKv { width: calc(100% - 16px); margin: 40px 8px 0; border-radius: 6px; }
   .wdNextLabel strong { font-size: 20px; }
+  .wdTop.isTitled { padding: calc(var(--gnb-h) + 32px) 8px 0; }
+  .wdTitle { gap: 16px; }
+  .wdTitle::after { left: 0; top: auto; bottom: 24px; }
+  .wdTitleRow { gap: 12px; padding: 0 0 12px; }
+  .wdTitleName { font-size: 36px; line-height: 1.15; letter-spacing: -0.72px; }
+  .wdTitleYear, .wdTitleLabel { font-size: 14px; }
+  .wdTop.isTitled .wdKv { margin: 24px 0 0; border-radius: 6px; }
+  .workDetailPage .wdOverview.isMeta { flex-direction: column; gap: 40px; padding: 60px 8px 40px; }
+  .wdOverview.isMeta .wdIntro, .wdMeta { width: auto; }
+  .wdMeta { gap: 40px; }
+  .wdMeta > div { gap: 16px; }
+  .wdMeta > div:first-child { width: auto; min-width: 100px; }
+  .wdMeta dt { font-size: 12px; }
+  .wdMeta dd { font-size: 14px; }
+  .wdNext .wdTop.isTitled .wdKv { width: calc(300 / 393 * 100%); border-radius: 6px; }
+  .wdNext.isLeaving .wdTop.isTitled { padding: calc(var(--gnb-h) + 32px) 8px 0; }
+  .wdNext.isLeaving .wdTop.isTitled .wdKv { width: auto; margin: 24px 0 0; }
 
   /* about */
   .aboutBoard { height: auto; padding: calc(var(--gnb-h) + 80px) 8px 0; }
@@ -777,8 +799,8 @@ html.intro-on .siteIntro { display: block; }
 @media (min-width: 2561px) {
   .siteLayer { overflow-x: clip; }
   .siteLayer > main { max-width: 2560px; margin-left: auto; margin-right: auto; }
-  .gnbLogo { left: calc(50% - 1280px + 12 * var(--t)); }
-  .gnbPanel, .gnbPills { right: calc(50% - 1280px + 12 * var(--t)); }
+  .gnbLogo { left: calc(50% - 1280px + 42 * var(--t)); }
+  .gnbNav { right: calc(50% - 1280px + 42 * var(--t)); }
   .siteFooterMain { padding-left: calc(50% - 1280px); padding-right: calc(50% - 1280px); }
   .homeKv { margin-left: calc(50% - 50vw); width: 100vw; }
 }
@@ -904,4 +926,19 @@ html.intro-on .siteIntro { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cfJs .cfShapeIcon > * { transition: none !important; }
+}
+
+/* Blocks with side (data: --sx, Figma px from the page edge; CAMPFLOW 492:4520 uses 42, a 1356 column).
+   Copy keeps its 117.5 inner padding, so its text spans 1440 - 2 * side - 235.
+   Wide blocks with ar crop their image to the Figma frame (object-position from pos). */
+.workDetailWide.isCrop { aspect-ratio: var(--ar); }
+.workDetailWide.isCrop img { height: 100%; object-fit: cover; }
+@media (min-width: 701px) {
+  .workDetailPage [style*="--sx:"]:is(.workDetailWide, .workDetailPair, .cfStage) { margin-left: calc(var(--sx) * var(--t)); margin-right: calc(var(--sx) * var(--t)); }
+  .workDetailPage [style*="--sx:"]:is(.workDetailWide, .cfStage) { width: calc(100% - var(--sx) * 2 * var(--t)); }
+  .workDetailPage .wdCopy[style*="--sx:"] { width: calc((1440 - var(--sx) * 2 - 235) * var(--p)); }
+  /* head.below: space under the overview when it is not 173 (CAMPFLOW 144). */
+  .workDetailPage .wdOverview.isMeta[style*="--ovb:"] { padding-bottom: calc(var(--ovb) * var(--p)); }
+  /* Figma meta columns hug their text: a long value (CAMPFLOW "Automotive HMI") stays on one line. */
+  .workDetailPage .wdMeta dd { white-space: pre; }
 }

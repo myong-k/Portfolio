@@ -18,15 +18,11 @@
 <header class="gnb" style="--logo-p:1;--logo-o:1">
   <span class="gnbBand" aria-hidden="true"></span>
   <a class="gnbLogo" href="../" aria-label="MIN K. Home">MIN K.</a>
-  <div class="gnbPills"><button type="button" class="gnbPillToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbPanel"><span class="gnbPillMenu">Menu</span></button></div>
-  <div id="gnbPanel" class="gnbPanel" role="dialog" aria-label="Menu" inert>
-    <p class="gnbPanelLabel" aria-hidden="true">Menu</p>
-    <button type="button" class="gnbPanelClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
-    <nav class="gnbPanelNav" aria-label="Primary navigation">
-      <a href="../">Home</a><a href="../about/">About</a><a href="../work/">Work</a>
-      <button type="button" class="gnbPanelInquiry" aria-haspopup="dialog" data-inquiry>Contact<span class="gnbArrow" aria-hidden="true"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></span></button>
-    </nav>
-  </div>
+  <nav class="gnbNav" aria-label="Primary navigation">
+    <a href="../about/" aria-current="page">About</a>
+    <a href="../work/">Work</a>
+    <button type="button" aria-haspopup="dialog" data-inquiry>Contact</button>
+  </nav>
   <button type="button" class="gnbMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbSheet">Menu</button>
   <button type="button" class="gnbSheetClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
   <div id="gnbSheet" class="gnbSheet" role="dialog" aria-modal="true" aria-label="Menu" inert>

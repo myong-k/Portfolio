@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Archivo-Variable-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="../assets/main/card-feeld.jpg">
-<link rel="preload" as="image" href="../assets/main/card-nudake.jpg">
+<link rel="preload" as="image" href="../assets/work/feeld.jpg">
+<link rel="preload" as="image" href="../assets/work/nudake.jpg">
 <link rel="stylesheet" href="../css/site.css">
 <script src="../js/site.js" defer></script>
 <script src="../js/work.js" defer></script>
@@ -19,15 +19,11 @@
 <header class="gnb" style="--logo-p:1;--logo-o:1">
   <span class="gnbBand" aria-hidden="true"></span>
   <a class="gnbLogo" href="../" aria-label="MIN K. Home">MIN K.</a>
-  <div class="gnbPills"><button type="button" class="gnbPillToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbPanel"><span class="gnbPillMenu">Menu</span></button></div>
-  <div id="gnbPanel" class="gnbPanel" role="dialog" aria-label="Menu" inert>
-    <p class="gnbPanelLabel" aria-hidden="true">Menu</p>
-    <button type="button" class="gnbPanelClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
-    <nav class="gnbPanelNav" aria-label="Primary navigation">
-      <a href="../">Home</a><a href="../about/">About</a><a href="../work/">Work</a>
-      <button type="button" class="gnbPanelInquiry" aria-haspopup="dialog" data-inquiry>Contact<span class="gnbArrow" aria-hidden="true"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></span></button>
-    </nav>
-  </div>
+  <nav class="gnbNav" aria-label="Primary navigation">
+    <a href="../about/">About</a>
+    <a href="../work/" aria-current="page">Work</a>
+    <button type="button" aria-haspopup="dialog" data-inquiry>Contact</button>
+  </nav>
   <button type="button" class="gnbMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbSheet">Menu</button>
   <button type="button" class="gnbSheetClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
   <div id="gnbSheet" class="gnbSheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
@@ -46,16 +42,16 @@
 <main class="work" data-gnb="dark" data-gnb-start="dark">
   <h1 class="srOnly">Work</h1>
   <section class="workTabs">
-    <p class="workTitle" aria-hidden="true">Works</p>
+    <p class="workTitle" aria-hidden="true">Projects</p>
     <div class="workTabsLine" role="tablist" aria-label="Work filter">
-      <span class="workTab isActive"><button type="button" role="tab" aria-selected="true" data-filter="All">All<span class="workTabComma" aria-hidden="true">,</span></button></span><span class="workTab"><button type="button" role="tab" aria-selected="false" data-filter="UI/UX">UX/UI<span class="workTabComma" aria-hidden="true">,</span></button></span><span class="workTab"><button type="button" role="tab" aria-selected="false" data-filter="Web">Web<span class="workTabComma" aria-hidden="true">,</span></button></span><span class="workTab"><button type="button" role="tab" aria-selected="false" data-filter="Visual">Visual</button></span>
+      <span class="workTab isActive"><button type="button" role="tab" aria-selected="true" data-filter="All">All</button></span><span class="workTab"><button type="button" role="tab" aria-selected="false" data-filter="UI/UX">UXUI</button></span><span class="workTab"><button type="button" role="tab" aria-selected="false" data-filter="Web">Web</button></span><span class="workTab"><button type="button" role="tab" aria-selected="false" data-filter="Visual">Visual</button></span>
     </div>
     <div class="workTabsDesc isHidden" aria-hidden="true"></div>
   </section>
   <section class="workGrid workGrid2" aria-live="polite">
     <div class="workColumn"><a class="workCard" id="feeld" style="--i:0" data-slug="feeld" data-cats="Visual" href="../work/feeld/">
-    <div class="workThumb" style="aspect-ratio:100 / 92.06">
-      <img src="../assets/main/card-feeld.jpg" alt="어두운 전시 공간에 FEELD 로고가 뜬 미디어 월" loading="eager" decoding="async">
+    <div class="workThumb">
+      <img src="../assets/work/feeld.jpg" alt="어두운 전시 공간에 FEELD 로고가 뜬 미디어 월" loading="eager" decoding="async">
       <span class="viewRing" aria-hidden="true">View</span>
     </div>
     <div class="workMeta">
@@ -65,8 +61,8 @@
     </div>
   </a>
 <a class="workCard" id="diptyque" style="--i:2" data-slug="diptyque" data-cats="Web" href="../work/diptyque/">
-    <div class="workThumb" style="aspect-ratio:100 / 91.86">
-      <img src="../assets/main/card-diptyque-chair.jpg" alt="의자 위 노트북에 띄운 SCENT AS A MEMORY 웹 화면" loading="eager" decoding="async" style="object-position:50% 39%">
+    <div class="workThumb">
+      <img src="../assets/work/diptyque.jpg" alt="의자 위 노트북에 띄운 SCENT AS A MEMORY 웹 화면" loading="eager" decoding="async">
       <span class="viewRing" aria-hidden="true">View</span>
     </div>
     <div class="workMeta">
@@ -76,8 +72,8 @@
     </div>
   </a>
 <a class="workCard" id="epilog" style="--i:4" data-slug="epilog" data-cats="UI/UX" href="../work/epilog/">
-    <div class="workThumb" style="aspect-ratio:100 / 92.06">
-      <img src="../assets/main/card-epilog.jpg" alt="[Epi:Log] 로고" loading="lazy" decoding="async">
+    <div class="workThumb">
+      <img src="../assets/work/epilog.jpg" alt="[Epi:Log] 로고" loading="lazy" decoding="async">
       <span class="viewRing" aria-hidden="true">View</span>
     </div>
     <div class="workMeta">
@@ -87,8 +83,8 @@
     </div>
   </a>
 <a class="workCard" id="storytelling" style="--i:6" data-slug="storytelling" data-cats="Visual" href="../work/storytelling/">
-    <div class="workThumb" style="aspect-ratio:100 / 92.06">
-      <img src="../assets/story/billboard.jpg" alt="건물 외벽 빌보드에 걸린 OUT OF ALIGNMENT 포스터" loading="lazy" decoding="async">
+    <div class="workThumb">
+      <img src="../assets/work/storytelling.jpg" alt="건물 외벽 빌보드에 걸린 OUT OF ALIGNMENT 포스터" loading="lazy" decoding="async">
       <span class="viewRing" aria-hidden="true">View</span>
     </div>
     <div class="workMeta">
@@ -98,9 +94,9 @@
     </div>
   </a></div>
 <div class="workColumn"><div class="workCard isStatic" id="nudake" style="--i:1" data-slug="nudake" data-cats="Visual">
-    <div class="workThumb isComing" style="aspect-ratio:100 / 92.06">
-      <img src="../assets/main/card-nudake.jpg" alt="빨간 옷을 입은 사람이 NUDAKE 크리스마스 카드 봉투를 열어보는 모습" loading="eager" decoding="async"><span class="coverShade" style="opacity:0.08" aria-hidden="true"></span><img class="coverLogo" src="../assets/main/nudake-logo.svg" alt="" aria-hidden="true" style="width:50.997%;top:0.855cqw">
-      <span class="workCover" aria-hidden="true">Coming Soon.</span>
+    <div class="workThumb isComing">
+      <img src="../assets/work/nudake.jpg" alt="빨간 옷을 입은 사람이 NUDAKE 크리스마스 카드 봉투를 열어보는 모습" loading="eager" decoding="async">
+      <span class="workCover isWork" aria-hidden="true">Coming soon.<br>Details will be available soon.</span>
     </div>
     <div class="workMeta">
       <strong>NUDAKE, 2026</strong>
@@ -109,19 +105,19 @@
     </div>
   </div>
 <a class="workCard" id="campflow" style="--i:3" data-slug="campflow" data-cats="UI/UX" href="../work/campflow/">
-    <div class="workThumb" style="aspect-ratio:100 / 92.02">
-      <img src="../assets/campflow/card.jpg" alt="CAMPFLOW 로고와 A Flowing Journey 문구, 어두운 배경의 전기 SUV" loading="eager" decoding="async">
+    <div class="workThumb">
+      <img src="../assets/work/campflow.jpg" alt="CAMPFLOW 로고와 A Flowing Journey 문구, 어두운 배경의 전기 SUV" loading="eager" decoding="async">
       <span class="viewRing" aria-hidden="true">View</span>
     </div>
     <div class="workMeta">
       <strong>CAMPFLOW, 2026</strong>
-      <span>Automotive HMI, Mobility UX, Cluster Design</span>
-      <div class="workBadges"><span>UI/UX</span></div>
+      <span>In Progress</span>
+      <div class="workBadges"><span>Coming Soon</span><span>UI/UX</span></div>
     </div>
   </a>
 <a class="workCard" id="uplus" style="--i:5" data-slug="uplus" data-cats="UI/UX" href="../work/uplus/">
-    <div class="workThumb" style="aspect-ratio:100 / 92.06">
-      <img src="../assets/main/card-uplus.jpg" alt="Visible Connection — U+ one 앱 리디자인" loading="lazy" decoding="async">
+    <div class="workThumb">
+      <img src="../assets/work/uplus.jpg" alt="Visible Connection — U+ one 앱 리디자인" loading="lazy" decoding="async">
       <span class="viewRing" aria-hidden="true">View</span>
     </div>
     <div class="workMeta">
@@ -131,21 +127,21 @@
     </div>
   </a>
 <a class="workCard" id="shape-typography" style="--i:7" data-slug="shape-typography" data-cats="Visual" href="../work/shape-typography/">
-    <div class="workThumb" style="aspect-ratio:100 / 92.06">
-      <img src="../assets/main/card-shape.jpg" alt="셔터 앞에 붙은 SHAPE TYPOGRAPHY 포스터" loading="lazy" decoding="async">
+    <div class="workThumb">
+      <img src="../assets/work/shape.jpg" alt="셔터 앞에 붙은 SHAPE TYPOGRAPHY 포스터" loading="lazy" decoding="async">
       <span class="viewRing" aria-hidden="true">View</span>
     </div>
     <div class="workMeta">
       <strong>SHAPE TYPOGRAPHY, 2026</strong>
-      <span>Typography</span>
-      <div class="workBadges"><span>Visual</span></div>
+      <span>In Progress</span>
+      <div class="workBadges"><span>Coming Soon</span><span>Visual</span></div>
     </div>
   </a></div>
   </section>
   <script type="application/json" id="workFilters">{"UI/UX":{"slug":"uiux","en":"UX Research, UI Design, App Redesign, Cluster Design","mo":"UX Research, UI Design,\nApp Redesign, Cluster Design"},"Web":{"slug":"web","en":"Web Design, Editorial Design, Web Development","mo":"Web Design, Editorial Design,\nWeb Development"},"Visual":{"slug":"visual","en":"Visual Direction, Poster Design, Brand Campaign, Typography","mo":"Visual Direction, Poster Design,\nBrand Campaign, Typography"}}</script>
 </main>
 </div>
-<footer class="siteFooter is-light">
+<footer class="siteFooter is-connect">
   <div class="siteFooterMain" data-gnb="light">
     <div class="siteFooterPc">
       <div class="siteFooterMid">

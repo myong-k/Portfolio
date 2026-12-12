@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* --vw: page width without the scrollbar, the base of the --t unit (site.css) */(function(d){var r=d.documentElement,f=function(){r.style.setProperty('--vw',r.clientWidth+'px')};f();if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener('resize',f)})(document)</script>
 <title>U+ ONE — MIN K.</title>
-<meta name="description" content="하나의 계정 안에서 연결되는 혜택, U+ One. U+ One 은 LG유플러스에서 제공하는 통합 멤버십, 혜택 플랫폼 입니다. 단순 통신 관리 앱이 아니라, 생활 전반의 혜택을 한 곳에 모아둔 서비스입니다. 본 프로젝트는 U+ One 의 다양한 서비스를 개별적인 기능이 아닌, 하나의 
-연결된 흐름으로 경험할 수 있도록 재구성하는 것을 목표로 하였습니다.">
+<meta name="description" content="하나의 계정 안에서 연결되는 혜택, U+ One. U+ One 은 LG유플러스에서 제공하는 통합 멤버십, 혜택 플랫폼 입니다. 단순 통신 관리 앱이 아니라, 생활 전반의 혜택을 한 곳에 모아둔 서비스입니다. 본 프로젝트는 U+ One 의 다양한 서비스를 개별적인 기능이 아닌, 하나의 연결된 흐름으로 경험할 수 있도록 재구성하는 것을 목표로 하였습니다.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/Archivo-Variable-latin.woff2" crossorigin>
@@ -19,15 +18,11 @@
 <header class="gnb" style="--logo-p:1;--logo-o:1">
   <span class="gnbBand" aria-hidden="true"></span>
   <a class="gnbLogo" href="../../" aria-label="MIN K. Home">MIN K.</a>
-  <div class="gnbPills"><button type="button" class="gnbPillToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbPanel"><span class="gnbPillMenu">Menu</span></button></div>
-  <div id="gnbPanel" class="gnbPanel" role="dialog" aria-label="Menu" inert>
-    <p class="gnbPanelLabel" aria-hidden="true">Menu</p>
-    <button type="button" class="gnbPanelClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
-    <nav class="gnbPanelNav" aria-label="Primary navigation">
-      <a href="../../">Home</a><a href="../../about/">About</a><a href="../../work/">Work</a>
-      <button type="button" class="gnbPanelInquiry" aria-haspopup="dialog" data-inquiry>Contact<span class="gnbArrow" aria-hidden="true"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></span></button>
-    </nav>
-  </div>
+  <nav class="gnbNav" aria-label="Primary navigation">
+    <a href="../../about/">About</a>
+    <a href="../../work/">Work</a>
+    <button type="button" aria-haspopup="dialog" data-inquiry>Contact</button>
+  </nav>
   <button type="button" class="gnbMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbSheet">Menu</button>
   <button type="button" class="gnbSheetClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
   <div id="gnbSheet" class="gnbSheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
@@ -43,27 +38,27 @@
 </header>
 <span class="topBleed" aria-hidden="true"></span>
 <div class="siteLayer">
-<main class="workDetailPage isFigma" style="--ovg:40" data-gnb="dark" data-gnb-start="dark">
-  <div class="wdTop">
-    <header class="wdHead">
-      <p class="wdCategory">UX/UI</p>
-      <h1>U+ ONE, Visible Connection</h1>
+<main class="workDetailPage isFigma hasSide" style="--side:42;--ovb:187" data-gnb="dark" data-gnb-start="dark">
+  <div class="wdTop isTitled" style="--ty:-13;--ti:193">
+    <header class="wdTitle">
+      <div class="wdTitleRow"><h1 class="wdTitleName">U+ ONE</h1><p class="wdTitleYear">© 2026</p></div>
+      <p class="wdTitleLabel">02 /</p>
     </header>
     <div class="wdKv"><img src="../../assets/uplus-one/hero.jpg" alt="분홍빛이 도는 건물 로비를 흐릿하게 지나가는 사람들" fetchpriority="high"></div>
   </div>
-  <section class="wdOverview">
-    <dl class="wdFacts">
-      <div><dt>Project</dt><dd>U+ ONE App</dd></div>
-      <div><dt>Category</dt><dd>UI/UX</dd></div>
-      <div><dt>Type</dt><dd>Web Showing, App Renewal</dd></div>
-      <div><dt>Discipline</dt><dd>UXUI Design, Visual Storytelling, Web Design</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
-    </dl>
+  <section class="wdOverview isMeta" style="--ovb:187">
+    
     <div class="wdIntro">
-      <p lang="ko">하나의 계정 안에서 연결되는 혜택, U+ One. U+ One 은 LG유플러스에서 제공하는 통합 멤버십, 혜택 플랫폼 입니다. 단순 통신 관리 앱이 아니라, 생활 전반의 혜택을 한 곳에 모아둔 서비스입니다. 본 프로젝트는 U+ One 의 다양한 서비스를 개별적인 기능이 아닌, 하나의 
-연결된 흐름으로 경험할 수 있도록 재구성하는 것을 목표로 하였습니다.</p>
+      <p lang="ko">하나의 계정 안에서 연결되는 혜택, U+ One. U+ One 은 LG유플러스에서 제공하는 통합 멤버십, 혜택 플랫폼 입니다. 단순 통신 관리 앱이 아니라, 생활 전반의 혜택을 한 곳에 모아둔 서비스입니다. 본 프로젝트는 U+ One 의 다양한 서비스를 개별적인 기능이 아닌, 하나의 연결된 흐름으로 경험할 수 있도록 재구성하는 것을 목표로 하였습니다.</p>
       
     </div>
+    <dl class="wdMeta">
+      <div><dt>Type</dt><dd>Web Showing
+App Renewal</dd></div>
+      <div><dt>Discipline</dt><dd>UXUI Design
+Visual Storytelling
+Web Design</dd></div>
+    </dl>
   </section>
   <section class="wdCopy">
     <h2>From Separate Services 
@@ -110,17 +105,17 @@ to One Experience</h2>
   <div class="workDetailWide" style="--r:calc(0 * var(--t))"><img src="../../assets/uplus-one/gui.jpg" alt="빛의 궤적이 흐르는 고가도로 위 “기능이 아닌 관계를 보여주는 GUI” 문구와 U+ one 로고" loading="lazy" decoding="async"></div>
   <section class="wdNext" aria-label="Next project">
     <a class="wdNextLink" href="../../work/diptyque/" aria-label="Next project: DIPTYQUE : MEMORY"></a>
-    <div class="wdTop">
-      <header class="wdHead" aria-hidden="true">
-        <p class="wdCategory">Web</p>
-        <p class="wdHeadline">DIPTYQUE : MEMORY</p>
-      </header>
-      <div class="wdKv">
+    <div class="wdTop isTitled">
+    <header class="wdTitle" aria-hidden="true">
+      <div class="wdTitleRow"><p class="wdTitleName">DIPTYQUE : MEMORY</p><p class="wdTitleYear">© 2026</p></div>
+      <p class="wdTitleLabel">03 / WEB</p>
+    </header>
+    <div class="wdKv">
         <img src="../../assets/diptyque/kv-chair.jpg" alt="" loading="lazy" decoding="async">
         <span class="wdNextShade"></span>
         <span class="wdNextLabel"><small>Next project</small><strong>DIPTYQUE : MEMORY</strong></span>
       </div>
-    </div>
+  </div>
   </section>
 </main>
 </div>

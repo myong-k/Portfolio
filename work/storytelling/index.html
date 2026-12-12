@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/Archivo-Variable-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="../../assets/storytelling/hero.jpg">
+<link rel="preload" as="image" href="../../assets/storytelling/kv.jpg">
 <link rel="stylesheet" href="../../css/site.css">
 <script src="../../js/site.js" defer></script>
 <script src="../../js/detail.js" defer></script>
@@ -18,15 +18,11 @@
 <header class="gnb" style="--logo-p:1;--logo-o:1">
   <span class="gnbBand" aria-hidden="true"></span>
   <a class="gnbLogo" href="../../" aria-label="MIN K. Home">MIN K.</a>
-  <div class="gnbPills"><button type="button" class="gnbPillToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbPanel"><span class="gnbPillMenu">Menu</span></button></div>
-  <div id="gnbPanel" class="gnbPanel" role="dialog" aria-label="Menu" inert>
-    <p class="gnbPanelLabel" aria-hidden="true">Menu</p>
-    <button type="button" class="gnbPanelClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
-    <nav class="gnbPanelNav" aria-label="Primary navigation">
-      <a href="../../">Home</a><a href="../../about/">About</a><a href="../../work/">Work</a>
-      <button type="button" class="gnbPanelInquiry" aria-haspopup="dialog" data-inquiry>Contact<span class="gnbArrow" aria-hidden="true"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></span></button>
-    </nav>
-  </div>
+  <nav class="gnbNav" aria-label="Primary navigation">
+    <a href="../../about/">About</a>
+    <a href="../../work/">Work</a>
+    <button type="button" aria-haspopup="dialog" data-inquiry>Contact</button>
+  </nav>
   <button type="button" class="gnbMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbSheet">Menu</button>
   <button type="button" class="gnbSheetClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
   <div id="gnbSheet" class="gnbSheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
@@ -43,26 +39,26 @@
 <span class="topBleed" aria-hidden="true"></span>
 <div class="siteLayer">
 <main class="workDetailPage isFigma" data-gnb="dark" data-gnb-start="dark">
-  <div class="wdTop">
-    <header class="wdHead">
-      <p class="wdCategory">Visual</p>
-      <h1>10 STORYTELLING, Out of My Frame</h1>
+  <div class="wdTop isTitled">
+    <header class="wdTitle">
+      <div class="wdTitleRow"><h1 class="wdTitleName">10 STORYTELLING</h1><p class="wdTitleYear">© 2026</p></div>
+      <p class="wdTitleLabel">04 / VISUAL</p>
     </header>
-    <div class="wdKv"><img src="../../assets/storytelling/hero.jpg" alt="콘크리트 벽에 걸린 OUT OF ALIGNMENT 포스터 목업" fetchpriority="high"></div>
+    <div class="wdKv"><img src="../../assets/storytelling/kv.jpg" alt="건물 외벽에 걸린 OUT OF ALIGNMENT (03) 대형 포스터" fetchpriority="high"></div>
   </div>
-  <section class="wdOverview">
-    <dl class="wdFacts">
-      <div><dt>Project</dt><dd>10 Posters</dd></div>
-      <div><dt>Category</dt><dd>Visual</dd></div>
-      <div><dt>Type</dt><dd>Web Showing</dd></div>
-      <div><dt>Discipline</dt><dd>Poster Design, Visual Storytelling, Web Design</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
-    </dl>
+  <section class="wdOverview isMeta">
+    
     <div class="wdIntro">
       <p lang="ko">본 프로젝트는 하나의 틀에 갇히지 않고 새로운 가능성을 향해 나아가는 디자인의 태도를 탐구하는 데서 출발했습니다. 누구나 자신만의 기준과 규칙을 가지고 있지만, 때로는 익숙한 방식과 스스로 만들어낸 강박이 새로운 시도를 제한하기도 합니다.</p>
       <p lang="ko">이에 저는 기존의 틀뿐만 아니라 제 안에 자리 잡은 고정관념과 디자인적 습관을 깨는 것을 주제로 총 10개의 포스터를 제작했습니다.</p>
       
     </div>
+    <dl class="wdMeta">
+      <div><dt>Type</dt><dd>Web Showing</dd></div>
+      <div><dt>Discipline</dt><dd>Poster Design
+Visual Storytelling
+Web Design</dd></div>
+    </dl>
   </section>
   <div class="workDetailWide" style="--r:calc(0 * var(--t))"><img src="../../assets/storytelling/posters.jpg" alt="ALIGN.(01)과 OUT OF ALIGNMENT(02) 포스터" loading="lazy" decoding="async"></div>
   <section class="wdCopy">
@@ -80,20 +76,20 @@
     <p lang="ko">스스로 정해놓은 색의 틀에서 벗어나 새로운 시각적 가능성을 탐색한 작업입니다. 먼저 그레이 레이아웃을 통해 형태와 크기, 위치 등 기본적인 조형 구조를 설계한 뒤, AI를 활용해 기존의 색채 감각에서 벗어난 색상과 질감, 그래픽 요소를 적용해보았습니다.</p>
   </section>
   <div class="workDetailPair isEven" style="--ar:702 / 937"><div class="workDetailPairItem"><img src="../../assets/storytelling/unindexed.jpg" alt="UNINDEXED 포스터 — PAGE 23 DOES NOT EXIST" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/storytelling/unlabeled.jpg" alt="UNLABELED 포스터 — 매달린 태그" loading="lazy" decoding="async"></div></div>
-  <div class="workDetailPair isEven" style="--ar:702 / 877.5;--mb:80"><div class="workDetailPairItem"><img src="../../assets/storytelling/magazine.jpg" alt="어디에도 속하지 않은 공간 포스터를 들고 있는 손" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/storytelling/chair.jpg" alt="의자 위에 놓인 UNINDEXED 반투명 포스터" loading="lazy" decoding="async"></div></div>
+  <div class="workDetailPair isEven" style="--ar:702 / 877.5;--mb:160"><div class="workDetailPairItem"><img src="../../assets/storytelling/magazine.jpg" alt="어디에도 속하지 않은 공간 포스터를 들고 있는 손" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/storytelling/chair.jpg" alt="의자 위에 놓인 UNINDEXED 반투명 포스터" loading="lazy" decoding="async"></div></div>
   <section class="wdNext" aria-label="Next project">
     <a class="wdNextLink" href="../../work/shape-typography/" aria-label="Next project: TYPOGRAPHY : MONTSERRAT"></a>
-    <div class="wdTop">
-      <header class="wdHead" aria-hidden="true">
-        <p class="wdCategory">Visual</p>
-        <p class="wdHeadline">TYPOGRAPHY : MONTSERRAT</p>
-      </header>
-      <div class="wdKv">
+    <div class="wdTop isTitled">
+    <header class="wdTitle" aria-hidden="true">
+      <div class="wdTitleRow"><p class="wdTitleName">TYPOGRAPHY : MONTSERRAT</p><p class="wdTitleYear">© 2026</p></div>
+      <p class="wdTitleLabel">08 / VISUAL</p>
+    </header>
+    <div class="wdKv">
         <img src="../../assets/montserrat/hero.jpg" alt="" loading="lazy" decoding="async">
         <span class="wdNextShade"></span>
         <span class="wdNextLabel"><small>Next project</small><strong>MONTSERRAT</strong></span>
       </div>
-    </div>
+  </div>
   </section>
 </main>
 </div>

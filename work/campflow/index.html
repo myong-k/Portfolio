@@ -19,15 +19,11 @@
 <header class="gnb" style="--logo-p:1;--logo-o:1">
   <span class="gnbBand" aria-hidden="true"></span>
   <a class="gnbLogo" href="../../" aria-label="MIN K. Home">MIN K.</a>
-  <div class="gnbPills"><button type="button" class="gnbPillToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbPanel"><span class="gnbPillMenu">Menu</span></button></div>
-  <div id="gnbPanel" class="gnbPanel" role="dialog" aria-label="Menu" inert>
-    <p class="gnbPanelLabel" aria-hidden="true">Menu</p>
-    <button type="button" class="gnbPanelClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
-    <nav class="gnbPanelNav" aria-label="Primary navigation">
-      <a href="../../">Home</a><a href="../../about/">About</a><a href="../../work/">Work</a>
-      <button type="button" class="gnbPanelInquiry" aria-haspopup="dialog" data-inquiry>Contact<span class="gnbArrow" aria-hidden="true"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></span></button>
-    </nav>
-  </div>
+  <nav class="gnbNav" aria-label="Primary navigation">
+    <a href="../../about/">About</a>
+    <a href="../../work/">Work</a>
+    <button type="button" aria-haspopup="dialog" data-inquiry>Contact</button>
+  </nav>
   <button type="button" class="gnbMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="gnbSheet">Menu</button>
   <button type="button" class="gnbSheetClose" aria-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5a7.5 7.5 0 110 15 7.5 7.5 0 010-15zM6.3 5.25L5.25 6.3 7.95 9l-2.7 2.7 1.05 1.05L9 10.05l2.7 2.7 1.05-1.05L10.05 9l2.7-2.7-1.05-1.05L9 7.95 6.3 5.25z"/></svg></button>
   <div id="gnbSheet" class="gnbSheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
@@ -43,99 +39,100 @@
 </header>
 <span class="topBleed" aria-hidden="true"></span>
 <div class="siteLayer">
-<main class="workDetailPage isFigma" data-gnb="dark" data-gnb-start="dark">
-  <div class="wdTop">
-    <header class="wdHead">
-      <p class="wdCategory">UX/UI</p>
-      <h1>CAMPFLOW : A FLOWING JOURNEY</h1>
+<main class="workDetailPage isFigma" style="--ovb:144" data-gnb="dark" data-gnb-start="dark">
+  <div class="wdTop isTitled">
+    <header class="wdTitle">
+      <div class="wdTitleRow"><h1 class="wdTitleName">CAMPFLOW</h1><p class="wdTitleYear">© 2026</p></div>
+      <p class="wdTitleLabel">06 / UXUI</p>
     </header>
     <div class="wdKv"><img src="../../assets/campflow/hero.jpg" alt="산길 커브를 달리는 흰색 전기 SUV 키 비주얼" fetchpriority="high"></div>
   </div>
-  <section class="wdOverview">
-    <dl class="wdFacts">
-      <div><dt>Project</dt><dd>CAMPFLOW</dd></div>
-      <div><dt>Category</dt><dd>UX/UI</dd></div>
-      <div><dt>Type</dt><dd>Automotive HMI, Mobility UX</dd></div>
-      <div><dt>Discipline</dt><dd>GUI Design, UX Design, Visual Design</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
-    </dl>
+  <section class="wdOverview isMeta" style="--ovb:144">
+    
     <div class="wdIntro">
       <p lang="ko">CAMPFLOW는 전기차를 활용한 캠핑 환경에서 주행·체류·귀가에 필요한 에너지를 하나의 여정으로 연결하는 통합형 에너지 플래닝 GUI 프로젝트입니다. 여행 전 에너지 계획부터 주행 중 실시간 소비량 확인, 캠핑 중 전력 관리까지 모바일과 디지털 콕핏을 유기적으로 연결하여 사용자가 에너지에 
 대한 불안 없이 여행에 몰입할 수 있는 모빌리티 경험을 설계했습니다.</p>
       
     </div>
+    <dl class="wdMeta">
+      <div><dt>Type</dt><dd>Automotive HMI
+Mobility UX</dd></div>
+      <div><dt>Discipline</dt><dd>GUI Design
+UX Design
+Visual Design</dd></div>
+    </dl>
   </section>
-  <section class="wdCopy">
+  <section class="wdCopy" style="--sx:42">
     <h2>PROJECT BACKGROUND</h2>
     <p lang="ko">전기차는 주행뿐만 아니라 캠핑 공간에서의 전력 공급까지 가능하게 하며, 새로운 아웃도어 라이프스타일을 제안합니다. 그러나 주행과 체류 과정에서 지속적으로 소비되는 에너지는 사용자에게 배터리 잔량과 귀가 
 가능 여부에 대한 불안감을 형성합니다. CAMPFLOW는 이러한 에너지 관리의 어려움에 주목하여, 분리되어 있던 주행과 캠핑의 경험을 하나의 연속적인 여정으로 통합하고자 했습니다.</p>
   </section>
-  <div class="workDetailWide"><img src="../../assets/campflow/ev-road.jpg" alt="설산 아래 굽은 도로 위의 전기 SUV" loading="lazy" decoding="async"></div>
-  <div class="workDetailPair isEven"><div class="workDetailPairItem"><img src="../../assets/campflow/ev-coast.jpg" alt="해안 절벽 도로를 달리는 전기 SUV" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/ev-tent.jpg" alt="차량 루프톱 텐트 옆 캠핑 의자에 앉아 쉬는 사람" loading="lazy" decoding="async"></div></div>
-  <section class="wdCopy" style="--cols:568fr 573fr">
+  <div class="workDetailWide isCrop" style="--ar:1356 / 766;--sx:42"><img src="../../assets/campflow/ev-road.jpg" alt="설산 아래 굽은 도로 위의 전기 SUV" loading="lazy" decoding="async"></div>
+  <div class="workDetailPair isEven" style="--ar:672 / 877.5;--sx:42"><div class="workDetailPairItem"><img src="../../assets/campflow/ev-coast.jpg" alt="해안 절벽 도로를 달리는 전기 SUV" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/ev-tent.jpg" alt="차량 루프톱 텐트 옆 캠핑 의자에 앉아 쉬는 사람" loading="lazy" decoding="async"></div></div>
+  <section class="wdCopy" style="--cols:508fr 573fr;--sx:42">
     <h2>DESIGN DIRECTION</h2>
     <p lang="ko">주행부터 귀가까지, 여정 전체의 에너지 플래닝 GUI. 목적지와 체류 조건에 따른 예상 에너지 소비량을 시각화하고, 사용자의 선택에 따라 전체 에너지 계획을 재계산해 캠핑 여정을 효율적으로 관리하도록 설계합니다.</p>
   </section>
-  <div class="workDetailPair isTriple isEven"><div class="workDetailPairItem"><img src="../../assets/campflow/plan.jpg" alt="PLAN — 목적지 설정 및 조건 설정" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/manage.jpg" alt="MANAGE — 체류 중 전력 사용 관리" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/return.jpg" alt="RETURN — 귀가 가능 여부 예측" loading="lazy" decoding="async"></div></div>
-  <section class="wdCopy">
+  <div class="workDetailPair isTriple isEven" style="--ar:444 / 580;--sx:42"><div class="workDetailPairItem"><img src="../../assets/campflow/plan.jpg" alt="PLAN — 목적지 설정 및 조건 설정" style="object-position:left center" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/manage.jpg" alt="MANAGE — 체류 중 전력 사용 관리" style="object-position:left center" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/return.jpg" alt="RETURN — 귀가 가능 여부 예측" style="object-position:left center" loading="lazy" decoding="async"></div></div>
+  <section class="wdCopy" style="--sx:42">
     <h2>DESIGN PRINCIPLE</h2>
     <p lang="ko">주행부터 체류, 귀가까지 이어지는 에너지의 흐름을 직관적으로 전달하고자 했습니다. 연속적인 선과 부드러운 곡선, 상태에 따라 변화하는 컬러를 활용하여 에너지의 소비와 변화를 시각화했습니다. 또한 주행과 캠핑 상황에 따라 정보의 위계와 화면 구성을 전환하여, 사용자가 배터리에 대한 불안감을 줄이고 여정에 집중할 수 있도록 설계했습니다.</p>
   </section>
-  <div class="workDetailPair isEven" style="--ar:702 / 839"><div class="workDetailPairItem"><img src="../../assets/campflow/type.jpg" alt="서체 — 영문 Montserrat, 국문 프리텐다드 (Regular, Medium, Bold)" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/slogan.jpg" alt="Less Worry, More Journey. 슬로건" loading="lazy" decoding="async"></div></div>
-  <div class="workDetailWide"><img src="../../assets/campflow/gradient.jpg" alt="A FLOWING JOURNEY 그라디언트 컬러 #6793FD - #FD98C3" loading="lazy" decoding="async"></div>
-  <div class="workDetailPair isEven" style="--ar:698 / 579.85;--gap:20"><div class="workDetailPairItem"><img src="../../assets/campflow/logo.jpg" alt="CAMPFLOW 로고 — A Flowing Journey" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/shape-bg.jpg" alt="기본 도형 — 아이콘 12개가 차례로 그려짐" loading="lazy" decoding="async"><div class="cfShape"><svg class="cfShapeIcon" viewBox="0 0 131.364 131.364" role="img" aria-label="홈 아이콘 형태"><path pathLength="1" d="M21.8916 62.9442L65.6795 24.6298L109.467 62.9442V109.469H79.3632V79.3647H51.9957V109.469H21.8916V62.9442Z"/></svg><template data-name="홈 아이콘" data-vb="0 0 131.364 131.364"><path d="M21.8916 62.9442L65.6795 24.6298L109.467 62.9442V109.469H79.3632V79.3647H51.9957V109.469H21.8916V62.9442Z"></path></template><template data-name="음악 아이콘" data-vb="0 0 131.364 131.364"><path d="M49.2612 98.5242V30.1057L103.996 19.1587V87.5772"></path><path d="M49.259 98.5242C49.259 106.082 43.1326 112.208 35.5753 112.208C28.018 112.208 21.8916 106.082 21.8916 98.5242C21.8916 90.9669 28.018 84.8405 35.5753 84.8405C43.1326 84.8405 49.259 90.9669 49.259 98.5242Z"></path><path d="M103.998 87.5751C103.998 95.1324 97.8718 101.259 90.3145 101.259C82.7571 101.259 76.6307 95.1324 76.6307 87.5751C76.6307 80.0178 82.7571 73.8914 90.3145 73.8914C97.8718 73.8914 103.998 80.0178 103.998 87.5751Z"></path></template><template data-name="전화 아이콘" data-vb="0 0 131.364 131.364"><path d="M35.5746 19.1601H51.995L60.2053 41.0541L49.2583 49.2643C52.2853 56.6401 56.7471 63.3412 62.3847 68.9788C68.0223 74.6164 74.7234 79.0782 82.0992 82.1052L90.3094 71.1582L112.203 79.3685V95.7889C112.211 97.3234 111.896 98.8424 111.279 100.247C110.661 101.652 109.756 102.912 108.62 103.944C107.485 104.976 106.145 105.758 104.688 106.239C103.231 106.72 101.689 106.889 100.162 106.736C81.1748 103.816 63.6136 94.9172 50.03 81.3336C36.4463 67.7499 27.5479 50.1887 24.6276 31.2018C24.4742 29.675 24.6434 28.1329 25.1244 26.6757C25.6054 25.2185 26.3874 23.8787 27.4196 22.7432C28.4518 21.6078 29.7113 20.702 31.1162 20.0847C32.5211 19.4674 34.0401 19.1524 35.5746 19.1601Z"></path></template><template data-name="회전 안내 아이콘" data-vb="0 0 131.36 131.36"><path d="M32.84 109.467V65.68C32.84 59.8735 35.1466 54.3049 39.2524 50.1991C43.3582 46.0933 48.9269 43.7867 54.7333 43.7867H103.993"></path><path d="M82.1 21.8933L103.993 43.7867L82.1 65.68"></path></template><template data-name="배터리 아이콘" data-vb="0 0 140 73"><path style="stroke-width:6" d="M18.1405 7.85703H106.289C114.88 7.85703 121.844 14.8406 121.844 23.4553V49.4525C121.844 58.0672 114.88 65.0508 106.289 65.0508H18.1405C9.54938 65.0508 2.58492 58.0672 2.58492 49.4525V23.4553C2.58492 14.8406 9.54938 7.85703 18.1405 7.85703Z"></path><path class="f" d="M79.0598 18.2645H20.7265C16.4309 18.2645 12.9487 21.7563 12.9487 26.0636V46.8613C12.9487 51.1687 16.4309 54.6605 20.7265 54.6605H79.0598C83.3554 54.6605 86.8376 51.1687 86.8376 46.8613V26.0636C86.8376 21.7563 83.3554 18.2645 79.0598 18.2645Z"></path><path class="f" d="M137.381 31.2771C137.381 28.4055 135.06 26.0776 132.196 26.0776C129.332 26.0776 127.011 28.4055 127.011 31.2771V41.6759C127.011 44.5475 129.332 46.8753 132.196 46.8753C135.06 46.8753 137.381 44.5475 137.381 41.6759V31.2771Z"></path></template><template data-name="전력 아이콘" data-vb="0 0 131.36 131.36"><path style="stroke-width:6" d="M72.248 16.42L30.1033 73.3427H61.8487L58.0173 114.94L101.257 56.9227H68.964L72.248 16.42Z"></path></template><template data-name="차량 아이콘" data-vb="0 0 131.364 131.364"><path d="M27.3693 87.5741V68.4169L37.2216 43.7863C38.0108 41.6733 39.4335 39.8558 41.295 38.5821C43.1565 37.3085 45.3659 36.6409 47.6212 36.6707H83.7462C86.0016 36.6409 88.211 37.3085 90.0725 38.5821C91.934 39.8558 93.3566 41.6733 94.1459 43.7863L103.998 68.4169V87.5741M41.0531 73.8904H52M79.3675 73.8904H90.3144M19.1591 87.5741H112.208V101.258H19.1591V87.5741Z"></path></template><template data-name="전체 앱 아이콘" data-vb="0 0 131.364 131.364"><rect x="21.89" y="21.89" width="35.58" height="35.58" rx="8.21"></rect><rect x="73.89" y="21.89" width="35.58" height="35.58" rx="8.21"></rect><rect x="21.89" y="73.89" width="35.58" height="35.58" rx="8.21"></rect><rect x="73.89" y="73.89" width="35.58" height="35.58" rx="8.21"></rect></template><template data-name="내비 아이콘" data-vb="0 0 131.364 131.364"><path d="M65.6816 19.1598L106.733 109.472L65.6816 90.3151L24.6305 109.472L65.6816 19.1598Z"></path></template><template data-name="주의 아이콘" data-vb="0 0 131.36 131.36"><path d="M65.6742 20.7871L116.029 107.266H15.3195L65.6742 20.7871Z"></path><path d="M65.6788 54.69V79.8673M65.6788 94.098V95.1927"></path></template><template data-name="왼쪽 방향지시등 아이콘" data-vb="0 0 131.36 131.36"><path class="f" d="M60.1864 27.3579L21.8731 65.6713L60.1864 103.985V82.0913H109.446V49.2513H60.1864V27.3579Z"></path></template><template data-name="오른쪽 방향지시등 아이콘" data-vb="0 0 131.36 131.36"><path class="f" transform="matrix(-1 0 0 1 131.36 0)" d="M60.1864 27.3579L21.8731 65.6713L60.1864 103.985V82.0913H109.446V49.2513H60.1864V27.3579Z"></path></template></div></div></div>
-  <div class="workDetailWide"><img src="../../assets/campflow/icons.jpg" alt="아이콘 세트 — 홈, 음악, 전화, 회전, 배터리, 충전, 차량, 앱, 내비게이션, 경고, 방향" loading="lazy" decoding="async"></div>
-  <section class="wdCopy">
+  <div class="workDetailPair isEven" style="--ar:672 / 839;--sx:42"><div class="workDetailPairItem"><img src="../../assets/campflow/type.jpg" alt="서체 — 영문 Montserrat, 국문 프리텐다드 (Regular, Medium, Bold)" style="object-position:left center" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/slogan.jpg" alt="Less Worry, More Journey. 슬로건" loading="lazy" decoding="async"></div></div>
+  <div class="workDetailWide isCrop" style="--ar:1356 / 766;--sx:42"><img src="../../assets/campflow/gradient.jpg" alt="A FLOWING JOURNEY 그라디언트 컬러 #6793FD - #FD98C3" loading="lazy" decoding="async"></div>
+  <div class="workDetailPair isEven" style="--ar:668 / 579;--gap:20;--sx:42"><div class="workDetailPairItem"><img src="../../assets/campflow/logo.jpg" alt="CAMPFLOW 로고 — A Flowing Journey" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/shape-bg.jpg" alt="기본 도형 — 아이콘 12개가 차례로 그려짐" style="object-position:left center" loading="lazy" decoding="async"><div class="cfShape"><svg class="cfShapeIcon" viewBox="0 0 131.364 131.364" role="img" aria-label="홈 아이콘 형태"><path pathLength="1" d="M21.8916 62.9442L65.6795 24.6298L109.467 62.9442V109.469H79.3632V79.3647H51.9957V109.469H21.8916V62.9442Z"/></svg><template data-name="홈 아이콘" data-vb="0 0 131.364 131.364"><path d="M21.8916 62.9442L65.6795 24.6298L109.467 62.9442V109.469H79.3632V79.3647H51.9957V109.469H21.8916V62.9442Z"></path></template><template data-name="음악 아이콘" data-vb="0 0 131.364 131.364"><path d="M49.2612 98.5242V30.1057L103.996 19.1587V87.5772"></path><path d="M49.259 98.5242C49.259 106.082 43.1326 112.208 35.5753 112.208C28.018 112.208 21.8916 106.082 21.8916 98.5242C21.8916 90.9669 28.018 84.8405 35.5753 84.8405C43.1326 84.8405 49.259 90.9669 49.259 98.5242Z"></path><path d="M103.998 87.5751C103.998 95.1324 97.8718 101.259 90.3145 101.259C82.7571 101.259 76.6307 95.1324 76.6307 87.5751C76.6307 80.0178 82.7571 73.8914 90.3145 73.8914C97.8718 73.8914 103.998 80.0178 103.998 87.5751Z"></path></template><template data-name="전화 아이콘" data-vb="0 0 131.364 131.364"><path d="M35.5746 19.1601H51.995L60.2053 41.0541L49.2583 49.2643C52.2853 56.6401 56.7471 63.3412 62.3847 68.9788C68.0223 74.6164 74.7234 79.0782 82.0992 82.1052L90.3094 71.1582L112.203 79.3685V95.7889C112.211 97.3234 111.896 98.8424 111.279 100.247C110.661 101.652 109.756 102.912 108.62 103.944C107.485 104.976 106.145 105.758 104.688 106.239C103.231 106.72 101.689 106.889 100.162 106.736C81.1748 103.816 63.6136 94.9172 50.03 81.3336C36.4463 67.7499 27.5479 50.1887 24.6276 31.2018C24.4742 29.675 24.6434 28.1329 25.1244 26.6757C25.6054 25.2185 26.3874 23.8787 27.4196 22.7432C28.4518 21.6078 29.7113 20.702 31.1162 20.0847C32.5211 19.4674 34.0401 19.1524 35.5746 19.1601Z"></path></template><template data-name="회전 안내 아이콘" data-vb="0 0 131.36 131.36"><path d="M32.84 109.467V65.68C32.84 59.8735 35.1466 54.3049 39.2524 50.1991C43.3582 46.0933 48.9269 43.7867 54.7333 43.7867H103.993"></path><path d="M82.1 21.8933L103.993 43.7867L82.1 65.68"></path></template><template data-name="배터리 아이콘" data-vb="0 0 140 73"><path style="stroke-width:6" d="M18.1405 7.85703H106.289C114.88 7.85703 121.844 14.8406 121.844 23.4553V49.4525C121.844 58.0672 114.88 65.0508 106.289 65.0508H18.1405C9.54938 65.0508 2.58492 58.0672 2.58492 49.4525V23.4553C2.58492 14.8406 9.54938 7.85703 18.1405 7.85703Z"></path><path class="f" d="M79.0598 18.2645H20.7265C16.4309 18.2645 12.9487 21.7563 12.9487 26.0636V46.8613C12.9487 51.1687 16.4309 54.6605 20.7265 54.6605H79.0598C83.3554 54.6605 86.8376 51.1687 86.8376 46.8613V26.0636C86.8376 21.7563 83.3554 18.2645 79.0598 18.2645Z"></path><path class="f" d="M137.381 31.2771C137.381 28.4055 135.06 26.0776 132.196 26.0776C129.332 26.0776 127.011 28.4055 127.011 31.2771V41.6759C127.011 44.5475 129.332 46.8753 132.196 46.8753C135.06 46.8753 137.381 44.5475 137.381 41.6759V31.2771Z"></path></template><template data-name="전력 아이콘" data-vb="0 0 131.36 131.36"><path style="stroke-width:6" d="M72.248 16.42L30.1033 73.3427H61.8487L58.0173 114.94L101.257 56.9227H68.964L72.248 16.42Z"></path></template><template data-name="차량 아이콘" data-vb="0 0 131.364 131.364"><path d="M27.3693 87.5741V68.4169L37.2216 43.7863C38.0108 41.6733 39.4335 39.8558 41.295 38.5821C43.1565 37.3085 45.3659 36.6409 47.6212 36.6707H83.7462C86.0016 36.6409 88.211 37.3085 90.0725 38.5821C91.934 39.8558 93.3566 41.6733 94.1459 43.7863L103.998 68.4169V87.5741M41.0531 73.8904H52M79.3675 73.8904H90.3144M19.1591 87.5741H112.208V101.258H19.1591V87.5741Z"></path></template><template data-name="전체 앱 아이콘" data-vb="0 0 131.364 131.364"><rect x="21.89" y="21.89" width="35.58" height="35.58" rx="8.21"></rect><rect x="73.89" y="21.89" width="35.58" height="35.58" rx="8.21"></rect><rect x="21.89" y="73.89" width="35.58" height="35.58" rx="8.21"></rect><rect x="73.89" y="73.89" width="35.58" height="35.58" rx="8.21"></rect></template><template data-name="내비 아이콘" data-vb="0 0 131.364 131.364"><path d="M65.6816 19.1598L106.733 109.472L65.6816 90.3151L24.6305 109.472L65.6816 19.1598Z"></path></template><template data-name="주의 아이콘" data-vb="0 0 131.36 131.36"><path d="M65.6742 20.7871L116.029 107.266H15.3195L65.6742 20.7871Z"></path><path d="M65.6788 54.69V79.8673M65.6788 94.098V95.1927"></path></template><template data-name="왼쪽 방향지시등 아이콘" data-vb="0 0 131.36 131.36"><path class="f" d="M60.1864 27.3579L21.8731 65.6713L60.1864 103.985V82.0913H109.446V49.2513H60.1864V27.3579Z"></path></template><template data-name="오른쪽 방향지시등 아이콘" data-vb="0 0 131.36 131.36"><path class="f" transform="matrix(-1 0 0 1 131.36 0)" d="M60.1864 27.3579L21.8731 65.6713L60.1864 103.985V82.0913H109.446V49.2513H60.1864V27.3579Z"></path></template></div></div></div>
+  <div class="workDetailWide isCrop" style="--ar:1356 / 527;--sx:42"><img src="../../assets/campflow/icons.jpg" alt="아이콘 세트 — 홈, 음악, 전화, 회전, 배터리, 충전, 차량, 앱, 내비게이션, 경고, 방향" style="object-position:left center" loading="lazy" decoding="async"></div>
+  <section class="wdCopy" style="--sx:42">
     <h2>DIGITAL COCKPIT</h2>
     <p lang="ko">운전자에게 주행 정보를 제공하는 클러스터와 내비게이션 및 캠핑 경험을 제어하는 센터페시아를 하나의 통합된 디지털 콕핏으로 구성하고, 각 영역의 역할에 맞춰 정보와 기능을 배치하고자 합니다.</p>
   </section>
-  <div class="workDetailWide"><img src="../../assets/campflow/cockpit.jpg" alt="디지털 콕핏 구성 — 클러스터 1400×700, 센터페시아 1600×700" loading="lazy" decoding="async"></div>
-  <section class="wdCopy">
+  <div class="workDetailWide isCrop" style="--ar:1356 / 582;--sx:42"><img src="../../assets/campflow/cockpit.jpg" alt="디지털 콕핏 구성 — 클러스터 1400×700, 센터페시아 1600×700" loading="lazy" decoding="async"></div>
+  <section class="wdCopy" style="--sx:42">
     <h2>MAIN CLUSTER</h2>
     <p lang="ko">귀가 시 예상 잔여 배터리를 중심으로 주행 속도, 경로 안내, 현재 배터리 잔량을 직관적으로 전달합니다. 
 아치형 빛의 그래픽은 에너지의 흐름과 여정의 연속성을 표현하며, 핵심 정보를 한눈에 파악할 수 있도록 설계했습니다.</p>
   </section>
-  <div class="workDetailWide"><img src="../../assets/campflow/cluster.jpg" alt="메인 클러스터 — 시속 88 km, 배터리 80%, 귀가 후 예상 17%" loading="lazy" decoding="async"></div>
-  <section class="wdCopy">
+  <div class="workDetailWide" style="--sx:42"><img src="../../assets/campflow/cluster.jpg" alt="메인 클러스터 — 시속 88 km, 배터리 80%, 귀가 후 예상 17%" loading="lazy" decoding="async"></div>
+  <section class="wdCopy" style="--ls:0em;--sx:42">
     <h2>DRIVING MODE : 
 CENTERFASCIA</h2>
     <p lang="ko">계획된 에너지 범위 내에서 주행하고 있는 상태를 블루 컬러로 표현합니다. 귀가 후 예상 배터리 잔량을 
 직관적으로 제공하여 운전자가 에너지에 대한 불안감을 줄이고 주행에 집중할 수 있도록 합니다.</p>
   </section>
-  <section class="cfStage" style="--ar:1.76958" data-pin="drive" data-st="a">
-    <img class="cfStageBg" src="../../assets/campflow/drivebg.jpg" alt="" loading="lazy" decoding="async"><div class="cfLive is-center" style="left:8.333%;top:17.803%;width:83.051%;height:64.297%" data-live="center" data-cfrv="slide-l"><img class="cfPoster" src="../../assets/campflow/live/poster_center.jpg" alt="주행 모드 센터페시아 화면. 입체 지도 위 다음 길 안내, 목적지, 여행 에너지 카드, 아래 가운데에 독" loading="lazy" decoding="async"><iframe aria-label="주행 모드 센터페시아, 움직이는 프로토타입" data-src="../../live/campflow/proto/index.html#embed=center"></iframe></div>
+  <section class="cfStage" style="--ar:1.76959;--sx:42" data-pin="drive" data-st="a">
+    <img class="cfStageBg" src="../../assets/campflow/drivebg.jpg" alt="" loading="lazy" decoding="async"><div class="cfLive is-center" style="left:6.490%;top:16.991%;width:86.726%;height:67.143%" data-live="center" data-cfrv="slide-l"><img class="cfPoster" src="../../assets/campflow/live/poster_center.jpg" alt="주행 모드 센터페시아 화면. 입체 지도 위 다음 길 안내, 목적지, 여행 에너지 카드, 아래 가운데에 독" loading="lazy" decoding="async"><iframe aria-label="주행 모드 센터페시아, 움직이는 프로토타입" data-src="../../live/campflow/proto/index.html#embed=center"></iframe></div>
   </section>
-  <section class="wdCopy">
+  <section class="wdCopy" style="--sx:42">
     <h2>CAMPING MODE</h2>
     <p lang="ko">캠핑 중 에너지 소비 상태에 따라 퍼플에서 레드로 인터페이스 컬러가 변화합니다. 체류 중 사용 가능한 에너지와 귀가 후 예상 잔량을 직관적으로 전달하며, 에너지 부족 시 주요 전력 소비 원인과 사용 조절 가이드를 제공하여 안전한 귀가를 유도합니다.</p>
   </section>
-  <section class="cfStage" style="--ar:1.76958" data-pin="camp" data-st="a">
-    <img class="cfStageBg" src="../../assets/campflow/campbg.jpg" alt="" loading="lazy" decoding="async"><div class="cfLive is-camp" style="left:3.178%;top:30.653%;width:93.715%;height:38.695%" data-live="camp" data-cfrv="up"><img class="cfPoster" src="../../assets/campflow/live/poster_camp.jpg" alt="캠핑 모드 와이드 화면. P단, 현재 배터리 65%, 귀가 후 예상 12%, 눈 내린 캠핑장의 차와 텐트" loading="lazy" decoding="async"><img class="cfPoster isAlt" src="../../assets/campflow/live/poster_camp_risk.jpg" alt="캠핑 모드 위험 화면. 밤 22시, 차량 히터와 온풍기를 함께 써서 귀가 후 예상이 12% 부족, 빨강으로 바뀜" loading="lazy" decoding="async"><iframe aria-label="캠핑 모드, 움직이는 프로토타입" data-src="../../live/campflow/proto/index.html#embed=camp"></iframe></div>
+  <section class="cfStage" style="--ar:1.76959;--sx:42" data-pin="camp" data-st="a">
+    <img class="cfStageBg" src="../../assets/campflow/campbg.jpg" alt="" loading="lazy" decoding="async"><div class="cfLive is-camp" style="left:1.106%;top:34.831%;width:97.861%;height:40.407%" data-live="camp" data-cfrv="up"><img class="cfPoster" src="../../assets/campflow/live/poster_camp.jpg" alt="캠핑 모드 와이드 화면. P단, 현재 배터리 65%, 귀가 후 예상 12%, 눈 내린 캠핑장의 차와 텐트" loading="lazy" decoding="async"><img class="cfPoster isAlt" src="../../assets/campflow/live/poster_camp_risk.jpg" alt="캠핑 모드 위험 화면. 밤 22시, 차량 히터와 온풍기를 함께 써서 귀가 후 예상이 12% 부족, 빨강으로 바뀜" loading="lazy" decoding="async"><iframe aria-label="캠핑 모드, 움직이는 프로토타입" data-src="../../live/campflow/proto/index.html#embed=camp"></iframe></div>
   </section>
-  <section class="cfStage hasPhones" style="--ar:1.69784">
-    <div class="cfPhonesFrame is-before" style="left:7.062%;top:9.592%;width:52.260%;height:88.729%"><iframe aria-label="M1 캠핑 계획과 M2 에너지 예상 휴대폰 프로토타입. 날짜와 밤 난방 수준을 고르고 다음을 누르면 에너지 예상이 다시 계산됩니다." data-src="../../live/campflow/phone/before.html"></iframe></div><h2 class="cfStageText is-h" style="left:66.384%;top:43.825%;width:18.732%">Trip Planning &amp; 
-Energy Forecast</h2><p class="cfStageText is-p" style="left:66.384%;top:54.376%;width:26.059%" lang="ko">여행 일정과 목적지, 캠핑 중 예상되는 전력 사용 조건을 설정하면 
+  <section class="cfStage hasPhones" style="--ar:1.62590;--sx:42">
+    <div class="cfPhonesFrame is-before" style="left:7.375%;top:9.592%;width:54.572%;height:88.729%"><iframe aria-label="M1 캠핑 계획과 M2 에너지 예상 휴대폰 프로토타입. 날짜와 밤 난방 수준을 고르고 다음을 누르면 에너지 예상이 다시 계산됩니다." data-src="../../live/campflow/phone/before.html"></iframe></div><h2 class="cfStageText is-h" style="left:69.322%;top:43.825%;width:19.561%">Trip Planning &amp; 
+Energy Forecast</h2><p class="cfStageText is-p" style="left:69.322%;top:54.376%;width:27.212%" lang="ko">여행 일정과 목적지, 캠핑 중 예상되는 전력 사용 조건을 설정하면 
 전체 여정에 필요한 에너지 소비량과 귀가 후 예상 배터리 잔량을 
 확인할 수 있습니다. 수립한 에너지 계획을 차량과 연동하여 배터리에 대한 불안 없이 여행을 준비할 수 있도록 설계했습니다.</p>
   </section>
-  <section class="cfStage hasPhones" style="--ar:1.69784">
-    <h2 class="cfStageText is-h" style="left:25.000%;top:43.825%;width:18.732%">Trip Report</h2><p class="cfStageText is-p" style="left:25.000%;top:54.376%;width:26.059%" lang="ko">출발 전 예상했던 에너지 사용량과 실제 사용 결과를 비교하여 여행 중 에너지 소비의 변화를 확인할 수 있습니다. 계획과 실제 소비량의 차이, 주요 초과 소비 구간을 파악하여 다음 여행에서 더욱 효율적인 에너지 계획을 수립할 수 있도록 돕습니다.</p><div class="cfPhonesFrame is-after" style="left:55.862%;top:9.592%;width:25.424%;height:88.729%"><iframe aria-label="M3 여행 리포트 휴대폰 프로토타입. 구간별 결과 보기를 누르면 구간별 결과 화면으로 넘어갑니다." data-src="../../live/campflow/phone/after.html"></iframe></div>
+  <section class="cfStage hasPhones" style="--ar:1.62590;--sx:42">
+    <h2 class="cfStageText is-h" style="left:26.106%;top:43.825%;width:19.561%">Trip Report</h2><p class="cfStageText is-p" style="left:26.106%;top:54.376%;width:27.212%" lang="ko">출발 전 예상했던 에너지 사용량과 실제 사용 결과를 비교하여 여행 중 에너지 소비의 변화를 확인할 수 있습니다. 계획과 실제 소비량의 차이, 주요 초과 소비 구간을 파악하여 다음 여행에서 더욱 효율적인 에너지 계획을 수립할 수 있도록 돕습니다.</p><div class="cfPhonesFrame is-after" style="left:58.333%;top:9.592%;width:26.549%;height:88.729%"><iframe aria-label="M3 여행 리포트 휴대폰 프로토타입. 구간별 결과 보기를 누르면 구간별 결과 화면으로 넘어갑니다." data-src="../../live/campflow/phone/after.html"></iframe></div>
   </section>
-  <div class="workDetailPair isEven"><div class="workDetailPairItem"><img src="../../assets/campflow/phone-hand.jpg" alt="에너지 예상 화면을 띄운 휴대폰을 든 손" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/brand.jpg" alt="CAMPFLOW 로고와 전기 SUV 렌더링" loading="lazy" decoding="async"></div></div>
-  <div class="workDetailWide" style="--mb:80"><img src="../../assets/campflow/closing.jpg" alt="CAMPFLOW 엔딩 — CAMPFLOW Car HMI Design, By MinKyung Kang" loading="lazy" decoding="async"></div>
+  <div class="workDetailPair isEven" style="--ar:672 / 877.5;--sx:42"><div class="workDetailPairItem"><img src="../../assets/campflow/phone-hand.jpg" alt="에너지 예상 화면을 띄운 휴대폰을 든 손" loading="lazy" decoding="async"></div><div class="workDetailPairItem"><img src="../../assets/campflow/brand.jpg" alt="CAMPFLOW 로고와 전기 SUV 렌더링" loading="lazy" decoding="async"></div></div>
+  <div class="workDetailWide isCrop" style="--ar:1356 / 672;--mb:160;--sx:42"><img src="../../assets/campflow/closing.jpg" alt="CAMPFLOW 엔딩 — CAMPFLOW Car HMI Design, By MinKyung Kang" style="object-position:left center" loading="lazy" decoding="async"></div>
   <section class="wdNext" aria-label="Next project">
     <a class="wdNextLink" href="../../work/storytelling/" aria-label="Next project: 10 STORYTELLING, Out of My Frame"></a>
-    <div class="wdTop">
-      <header class="wdHead" aria-hidden="true">
-        <p class="wdCategory">Visual</p>
-        <p class="wdHeadline">10 STORYTELLING, Out of My Frame</p>
-      </header>
-      <div class="wdKv">
-        <img src="../../assets/storytelling/hero.jpg" alt="" loading="lazy" decoding="async">
+    <div class="wdTop isTitled">
+    <header class="wdTitle" aria-hidden="true">
+      <div class="wdTitleRow"><p class="wdTitleName">10 STORYTELLING</p><p class="wdTitleYear">© 2026</p></div>
+      <p class="wdTitleLabel">04 / VISUAL</p>
+    </header>
+    <div class="wdKv">
+        <img src="../../assets/storytelling/kv.jpg" alt="" loading="lazy" decoding="async">
         <span class="wdNextShade"></span>
         <span class="wdNextLabel"><small>Next project</small><strong>10 STORYTELLING</strong></span>
       </div>
-    </div>
+  </div>
   </section>
 </main>
 </div>

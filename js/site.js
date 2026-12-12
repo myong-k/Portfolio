@@ -73,6 +73,8 @@
 
   menuButton.addEventListener('click', () => setOpen(true));
   gnb.querySelector('.gnbSheetClose').addEventListener('click', () => setOpen(false));
+  // In-page links (About = Home #about) keep the page, so close the sheet before the browser scrolls.
+  sheet.querySelectorAll('a[href*="#"]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !open) return;
     setOpen(false);

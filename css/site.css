@@ -411,6 +411,9 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .wdOverview.isMeta .wdIntro p { max-width: calc(var(--iw, 551) * var(--p)); }
 /* A Figma intro text wider than its frame (EPI:LOG 492:5715: 563) widens the column so the lines break where Figma's do. */
 @media (min-width: 701px) { .wdOverview.isMeta .wdIntro { width: calc(max(551, var(--iw, 551)) * var(--p)); } }
+/* Wide block with bleed: a Figma frame wider than the column runs on to the page's right edge, where the page cuts it
+   (EPI:LOG palette 492:5981: 1416 wide at x 42). Give it ar (frame width to the page edge / height) and pos left. */
+@media (min-width: 701px) { .workDetailPage.hasSide .workDetailWide.isBleed { width: auto; margin-right: 0; } }
 /* Next-project preview of such a page: the title stays hidden until the preview grows into the hero. */
 .wdNext .wdTop.isTitled { padding: 0; }
 .wdNext .wdTitle { display: none; }

@@ -446,7 +446,7 @@ a.homeAboutPill:hover { background: #fbfbfb; color: #111; }
 .home .homeAwardTitle, .home .homeAwardDesc { margin: 0; font-size: calc(17 * var(--p)); }
 .home .homeAwardTitle { flex: none; width: calc(449 * var(--p)); color: #fff; font-weight: 600; line-height: calc(30.308 * var(--p)); letter-spacing: calc(0.34 * var(--p)); text-transform: uppercase; transition: color 0.3s cubic-bezier(0, 0, 0.58, 1), translate 0.45s cubic-bezier(0, 0, 0.58, 1); }
 .home .homeAwardDesc { padding: calc(3 * var(--p)) 0; color: rgba(255, 255, 255, 0.5); font-weight: 400; line-height: calc(24.308 * var(--p)); letter-spacing: calc(-0.34 * var(--p)); transition: color 0.3s cubic-bezier(0, 0, 0.58, 1); }
-a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* Projects: title at 154, Type / Discipline columns at 42 / 271, numbered list at 614 (784 wide) from 270. */
 .homeProjects { position: relative; height: calc(911 * var(--p)); }
@@ -461,10 +461,10 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .homeProjectNo, .homeProjectName { font: 400 calc(20 * var(--p)) / 0.9 var(--font-hv); letter-spacing: calc(-1 * var(--p)); white-space: nowrap; transition: color 0.3s cubic-bezier(0, 0, 0.58, 1); }
 .homeProjectName { transition: color 0.3s cubic-bezier(0, 0, 0.58, 1), translate 0.45s cubic-bezier(0, 0, 0.58, 1); }
 .homeProjectRole { font: 400 calc(15 * var(--p)) / 0.9 var(--font-ko); letter-spacing: calc(-0.3 * var(--p)); white-space: nowrap; }
-/* Hover (as the About awards had): the row turns blue and slides, the others fade, a thumbnail follows the pointer (preview.js). */
+/* Hover: the row turns white (user asked, was blue) and slides, the others fade, a thumbnail follows the pointer (preview.js). */
 @media (hover: hover) and (pointer: fine) {
   :is(.homeAwardsList, .homeProjectsList):hover > li:not(:hover) { opacity: 0.35; }
-  .homeAwardsList li:hover :is(.homeAwardTitle, .homeAwardDesc), .homeProjectsList li:hover :is(.homeProjectNo, .homeProjectName) { color: var(--accent); }
+  .homeAwardsList li:hover :is(.homeAwardTitle, .homeAwardDesc), .homeProjectsList li:hover :is(.homeProjectNo, .homeProjectName) { color: #fff; }
   .homeAwardsList li:hover .homeAwardTitle, .homeProjectsList li:hover .homeProjectName { translate: calc(16 * var(--p)) 0; }
 }
 @media (min-width: 701px) {

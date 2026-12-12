@@ -23,8 +23,6 @@
   /* ---------------------------------------------------------------- header */
   const gnb = document.querySelector('.gnb');
   if (!gnb) return;
-  const isHome = document.body.dataset.page === 'home';
-  const logo = gnb.querySelector('.gnbLogo');
   const sheet = gnb.querySelector('.gnbSheet');
   const menuButton = gnb.querySelector('.gnbMenuButton');
   let open = false;
@@ -41,11 +39,6 @@
     const main = document.querySelector('main');
     const start = main ? main.getAttribute('data-gnb-start') || main.getAttribute('data-gnb') : null;
     const sectionDark = section ? section.getAttribute('data-gnb') === 'dark' : scrollY <= 0 && start === 'dark';
-
-    // Home: the big wordmark is the logo until the page scrolls.
-    const shown = isHome ? Number(scrollY > 0) : 1;
-    gnb.style.setProperty('--logo-o', String(shown));
-    logo.classList.toggle('isHidden', isHome && !shown);
 
     // The header lifts away over the last 130px before the footer reaches it.
     const foot = document.querySelector('.siteFooterMain');

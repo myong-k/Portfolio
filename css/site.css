@@ -103,11 +103,7 @@ body[data-page="work"] .gnb::before {
   font: 800 calc(32.4 * var(--t)) / calc(23 * var(--t)) var(--font-en);
   font-stretch: 125%;
   letter-spacing: -0.035em;
-  transform: translateY(calc((1 - var(--logo-p, 1)) * -20 * var(--t)));
-  opacity: var(--logo-o, 1);
 }
-.gnbLogo.isHidden { pointer-events: none; }
-.gnb.isHomeLogo .gnbLogo { transition: opacity 0.3s ease; }
 
 
 /* Figma GNB (492:8960 Default): ABOUT, WORK, CONTACT in Helvetica 20, 92 apart, 42 from the right edge. */
@@ -124,31 +120,32 @@ body[data-page="work"] .gnb::before {
 /* --------------------------------------------------------------------------
    Work index
    -------------------------------------------------------------------------- */
-.work { min-height: 100vh; background: var(--bg); color: #fff; padding: calc(101 * var(--t)) calc(12 * var(--t)) calc(120 * var(--t)); cursor: default; }
+/* Figma "최종" Work (492:4188): Helvetica throughout, 42 side margins, tabs right under the 80 GNB. */
+.work { min-height: 100vh; background: var(--bg); color: #fff; padding: calc(80 * var(--t)) calc(42 * var(--t)) calc(120 * var(--t)); font-family: var(--font-hv); font-stretch: 100%; cursor: default; }
 .work a { color: inherit; text-decoration: none; }
 
 .workTabs { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: calc(12 * var(--t)); height: calc(241 * var(--t)); margin-bottom: calc(90 * var(--t)); padding: calc(40 * var(--t)) calc(10 * var(--t)) calc(20 * var(--t)); }
-.workTitle { margin: 0; color: #fff; font-size: calc(89 * var(--t)); font-weight: 800; font-stretch: 125%; line-height: 1.4; letter-spacing: calc(-1.78 * var(--t)); text-transform: uppercase; white-space: nowrap; }
-.workTabsLine { display: flex; align-items: center; justify-content: center; font-size: calc(16 * var(--t)); line-height: 1.4; letter-spacing: calc(-0.32 * var(--t)); text-transform: uppercase; }
-.workTab { display: inline-flex; margin-right: calc(4 * var(--t)); }
-.workTab:last-child { margin-right: 0; }
-.workTab button { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; margin: 0; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, 0.4); font: inherit; letter-spacing: inherit; text-transform: inherit; white-space: nowrap; cursor: pointer; transition: color 0.3s ease; }
-.workTab button:hover, .workTab.isActive button { color: #fff; }
+.workTitle { margin: 0; color: #fff; font-size: calc(108 * var(--t)); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; }
+/* Tabs: 66 x 25 outline pills, 12 apart (Figma "Menu pill"). The selected one is filled, as on hover. */
+.workTabsLine { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--t)); padding-top: calc(1 * var(--t)); }
+.workTab { display: inline-flex; }
+.workTab button { -webkit-appearance: none; appearance: none; display: block; align-content: center; width: calc(66 * var(--t)); height: calc(25 * var(--t)); margin: 0; padding: 0; border: 1px solid #fff; border-radius: 999px; background: none; color: #fff; font: 400 calc(12 * var(--t)) / 1 var(--font-hv); letter-spacing: -0.02em; text-align: center; text-transform: uppercase; text-box-trim: trim-both; text-box-edge: cap alphabetic; white-space: nowrap; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.workTab button:hover, .workTab.isActive button { background: #fff; color: #111; }
 .workTabsDesc { display: flex; flex-direction: column; align-items: center; width: calc(1234 * var(--t)); max-width: 100%; text-align: center; color: rgba(255, 255, 255, 0.4); transition: opacity 0.3s ease; }
 .workTabsDesc.isHidden { opacity: 0; pointer-events: none; }
-.workTabsDesc p { margin: 0; font-size: calc(14 * var(--t)); line-height: 1.35; letter-spacing: calc(-0.14 * var(--t)); white-space: pre-line; animation: workDescIn 0.3s ease; }
+.workTabsDesc p { margin: 0; font-size: calc(14 * var(--t)); line-height: 1.35; letter-spacing: -0.01em; white-space: pre-line; animation: workDescIn 0.3s ease; }
 .workTabsDesc .isMo { display: none; }
 @keyframes workDescIn { 0% { opacity: 0; } to { opacity: 1; } }
 
 
 .workGrid { width: 100%; align-items: start; }
 .workGrid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(12 * var(--t)); }
-.workColumn { display: flex; flex-direction: column; gap: calc(80 * var(--t)); min-width: 0; }
+.workColumn { display: flex; flex-direction: column; gap: calc(100 * var(--t)); min-width: 0; }
 .workCard { display: block; min-width: 0; }
 .workCard.isStatic { cursor: default; }
 /* Arrived from an About award link (work/#slug): the card scrolls into view below the header. */
 .workCard { scroll-margin-top: 120px; }
-.workThumb { container-type: inline-size; position: relative; width: 100%; overflow: hidden; border-radius: calc(8 * var(--t)); background: #111; transition: border-radius 0.45s var(--ease); }
+.workThumb { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 672 / 519; overflow: hidden; border-radius: calc(8 * var(--t)); background: #111; transition: border-radius 0.45s var(--ease); }
 .workCard:hover .workThumb { border-radius: calc(40 * var(--t)); }
 .workThumb::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(255, 255, 255, 0.08); opacity: 0; pointer-events: none; transition: opacity 0.45s var(--ease); }
 .workCard:hover .workThumb::after { opacity: 1; }
@@ -159,6 +156,7 @@ body[data-page="work"] .gnb::before {
    Touch screens have no hover, so there the cover always shows. */
 :is(.workThumb, .homeLatestThumb).isComing { background: #000; }
 .workCover { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.5); color: #fff; font-size: calc(24 * var(--t)); font-weight: 500; line-height: 1.2; letter-spacing: calc(-0.24 * var(--t)); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.42, 0, 0.58, 1); }
+.workCover.isWork { background: rgba(0, 0, 0, 0.35); font-size: calc(14 * var(--t)); font-weight: 400; line-height: 1.35; letter-spacing: -0.02em; }
 :is(.workThumb, .homeLatestThumb).isComing > img:not(.coverLogo) { transition: transform 0.9s cubic-bezier(0, 0, 0.58, 1); }
 @media (hover: hover) and (pointer: fine) {
   :is(.workCard, .homeLatestCard):hover .workCover { opacity: 1; }
@@ -169,18 +167,18 @@ body[data-page="work"] .gnb::before {
   .workCover { opacity: 1; }
 }
 .workMeta { display: flex; flex-direction: column; align-items: flex-start; gap: 0; width: 100%; min-width: 0; padding-top: calc(12 * var(--t)); }
-.workMeta strong, .workMeta > span { display: block; max-width: calc(620 / 702 * 100%); margin: 0; font-size: calc(14 * var(--t)); font-weight: 400; line-height: 1.35; letter-spacing: calc(-0.28 * var(--t)); }
+.workMeta strong, .workMeta > span { display: block; max-width: calc(620 / 672 * 100%); margin: 0; font-size: calc(14 * var(--t)); font-weight: 400; line-height: 1.35; letter-spacing: -0.02em; }
 .workMeta strong { color: #fff; }
 .workMeta > span { color: #fff; opacity: 0.5; }
-.workBadges { display: flex; align-items: center; flex-wrap: wrap; gap: calc(4 * var(--t)); margin-top: calc(8 * var(--t)); }
+/* Badges: 18 tall outline (white 50%), 8 radius, 8 apart (Figma "Badge"). */
+.workBadges { display: flex; align-items: center; flex-wrap: wrap; gap: calc(8 * var(--t)); margin-top: calc(8 * var(--t)); }
 .workBadges span {
   display: block; align-content: center; text-align: center;
   text-box-trim: trim-both; text-box-edge: cap alphabetic;
-  height: calc(18 * var(--t)); padding: 0 calc(4 * var(--t));
-  border-radius: calc(4 * var(--t)); background: rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  height: calc(18 * var(--t)); padding: 0 calc(6 * var(--t));
+  border: 1px solid rgba(255, 255, 255, 0.5); border-radius: calc(8 * var(--t));
   color: rgba(255, 255, 255, 0.5);
-  font-size: calc(11 * var(--t)); font-weight: 400; line-height: 1; letter-spacing: calc(-0.22 * var(--t));
+  font-size: calc(11 * var(--t)); font-weight: 400; line-height: 1; letter-spacing: -0.02em;
   text-transform: uppercase; white-space: nowrap;
 }
 
@@ -231,6 +229,30 @@ img.coverLogo { position: absolute; left: 50%; z-index: 1; display: block; heigh
 /* Figma About footer paints the two side captions #111 on #111, so they are not shown there. */
 .siteFooter.is-dark .siteFooterPolicy { border-color: #fff; color: #fff; }
 .siteFooter.is-dark .siteFooterPolicy:hover { background: #fff; color: #111; }
+
+/* Connect footer (Figma "최종" Work 504:11236, white; Home 504:11202, #111). 840 tall; tops are Figma px from the footer top. */
+.siteFooter.is-connect .siteFooterPc { height: calc(840 * var(--f)); }
+.siteFooter.is-connectDark .siteFooterMain { background: var(--bg); color: #fff; }
+.siteFooter.is-connectDark .siteFooterPc { color: #fff; }
+.siteFooterConnect {
+  position: absolute; left: calc(63 * var(--f)); top: calc(221 * var(--f));
+  margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  font: 700 calc(73 * var(--f)) / 1.35 var(--font-hv); font-stretch: 100%;
+  letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; transition: opacity 0.3s ease;
+}
+.siteFooterConnect:hover { opacity: 0.6; }
+.siteFooter.is-connect .siteFooterBig { left: calc(44 * var(--f)); top: calc(219.55 * var(--f)); color: currentColor; }
+.siteFooterTop {
+  position: absolute; left: calc(696 * var(--f)); top: calc(685 * var(--f));
+  width: calc(48 * var(--f)); height: calc(48 * var(--f)); margin: 0; padding: 0;
+  border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.siteFooterTop svg { position: absolute; left: calc(9.33 * var(--f)); top: calc(10 * var(--f)); width: calc(30 * var(--f)); height: calc(30 * var(--f)); }
+.siteFooterTop:hover { background: #111; color: #fff; border-color: #111; }
+.siteFooter.is-connectDark .siteFooterTop:hover { background: #fff; color: #111; border-color: #fff; }
+.siteFooterCaps { position: absolute; left: 0; right: 0; top: calc(758 * var(--f)); display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--f)); margin: 0; font: 400 calc(14 * var(--f)) / 1 var(--font-hv); font-stretch: 100%; text-transform: uppercase; white-space: nowrap; }
+.siteFooterCaps span { display: block; }
 
 /* Footer mark: frame and dot, the two shapes of the MIN K. identity. */
 .mark { position: absolute; inset: 0; }
@@ -383,6 +405,8 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .wdTop.isTitled .wdKv { margin-top: calc((var(--ti, 185) - var(--ty, -10) - 169) * var(--p)); }
 /* head.introWidth (--iw): width of the Figma intro text when narrower than its 551 frame (NUDAKE 529). */
 .wdOverview.isMeta .wdIntro p { max-width: calc(var(--iw, 551) * var(--p)); }
+/* A Figma intro text wider than its frame (EPI:LOG 492:5715: 563) widens the column so the lines break where Figma's do. */
+@media (min-width: 701px) { .wdOverview.isMeta .wdIntro { width: calc(max(551, var(--iw, 551)) * var(--p)); } }
 /* Next-project preview of such a page: the title stays hidden until the preview grows into the hero. */
 .wdNext .wdTop.isTitled { padding: 0; }
 .wdNext .wdTitle { display: none; }
@@ -645,7 +669,6 @@ html.intro-on .siteIntro { display: block; }
   .work { padding: var(--gnb-h) 8px 118px; }
   .workTabs { height: auto; min-height: 0; margin-bottom: 0; padding: 116px 0 100px; gap: 12px; }
   .workTabsDesc { margin-top: 16px; }
-  .workTabsLine { font-size: 14px; line-height: 1.35; letter-spacing: -0.28px; }
   .workTabsDesc { width: 280px; max-width: 100%; }
   .workTabsDesc.isHidden { display: none; }
   .workTabsDesc p { font-size: 14px; line-height: 1.35; letter-spacing: 0; word-break: keep-all; }
@@ -660,10 +683,10 @@ html.intro-on .siteIntro { display: block; }
   .workCard:hover .workThumb:not(.isComing) > :is(img, video) { transform: scale(var(--zoom, 1)); }
   .workCover { font-size: 18px; letter-spacing: -0.18px; }
   .workMeta { padding-top: 12px; }
-  .workMeta strong, .workMeta > span { max-width: none; font-size: 14px; letter-spacing: -0.28px; }
+  .workMeta strong, .workMeta > span { max-width: none; font-size: 14px; }
   .workMeta > span { margin-top: 2px; }
-  .workBadges { gap: 4px; margin-top: 8px; }
-  .workBadges span { height: 18px; padding: 0 4px; font-size: 11px; letter-spacing: -0.22px; }
+  .workBadges { gap: 8px; margin-top: 8px; }
+  .workBadges span { height: 18px; padding: 0 6px; font-size: 11px; }
 
   /* footer */
   .siteFooterPc { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100lvh; }
@@ -682,6 +705,12 @@ html.intro-on .siteIntro { display: block; }
   .siteFooterContactLabel, .siteFooterContactMail { font-size: calc((100vw - 16px) * 0.085); letter-spacing: -0.02em; }
   .siteFooterContactMail { margin-top: -0.2em; }
   .siteFooterBig { position: static; order: 3; margin-top: 24px; font-size: calc((100vw - 16px) / 4.02); line-height: 1; letter-spacing: -0.02em; }
+  .siteFooter.is-connect .siteFooterPc { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: auto; min-height: 100vh; min-height: 100lvh; padding: 120px 8px 24px; }
+  .siteFooterConnect { position: static; font-size: calc((100vw - 16px) * 0.085); }
+  .siteFooter.is-connect .siteFooterBig { order: 0; margin-top: 8px; }
+  .siteFooterTop { position: relative; left: auto; top: auto; align-self: center; flex: none; width: 48px; height: 48px; margin-top: 64px; }
+  .siteFooterTop svg { left: 9.33px; top: 10px; width: 30px; height: 30px; }
+  .siteFooterCaps { position: static; align-self: stretch; margin-top: 16px; gap: 8px; font-size: 13px; }
 
   /* contact */
   .inq { --q: 1px; }
@@ -726,7 +755,8 @@ html.intro-on .siteIntro { display: block; }
   .wdMeta > div { gap: 16px; }
   .wdMeta > div:first-child { width: auto; min-width: 100px; }
   .wdMeta dt { font-size: 12px; }
-  .wdMeta dd { font-size: 14px; }
+  .wdMeta dd, .wdMeta.isSf dd { font-size: 14px; }
+  .wdOverview.isMeta .wdIntro p { max-width: none; }
   .wdNext .wdTop.isTitled .wdKv { width: calc(300 / 393 * 100%); border-radius: 6px; }
   .wdNext.isLeaving .wdTop.isTitled { padding: calc(var(--gnb-h) + 32px) 8px 0; }
   .wdNext.isLeaving .wdTop.isTitled .wdKv { width: auto; margin: 24px 0 0; }
@@ -789,7 +819,7 @@ html.intro-on .siteIntro { display: block; }
   .homeLatestTitle { -webkit-line-clamp: 3; max-width: none; margin-top: 8px; font-size: 16px; line-height: 1.3; letter-spacing: -0.48px; }
 
   /* work */
-  .workTitle { font-size: 56px; letter-spacing: -1.12px; }
+  .workTitle { font-size: 56px; }
 }
 @keyframes gnbMarquee { 0% { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -928,17 +958,12 @@ html.intro-on .siteIntro { display: block; }
   .cfJs .cfShapeIcon > * { transition: none !important; }
 }
 
-/* Blocks with side (data: --sx, Figma px from the page edge; CAMPFLOW 492:4520 uses 42, a 1356 column).
-   Copy keeps its 117.5 inner padding, so its text spans 1440 - 2 * side - 235.
-   Wide blocks with ar crop their image to the Figma frame (object-position from pos). */
+/* Wide blocks with ar crop their image to the Figma frame (object-position from pos): CAMPFLOW 492:4520
+   until its images are exported again at the 1356 column. Stages follow detail.side like the other blocks. */
 .workDetailWide.isCrop { aspect-ratio: var(--ar); }
 .workDetailWide.isCrop img { height: 100%; object-fit: cover; }
 @media (min-width: 701px) {
-  .workDetailPage [style*="--sx:"]:is(.workDetailWide, .workDetailPair, .cfStage) { margin-left: calc(var(--sx) * var(--t)); margin-right: calc(var(--sx) * var(--t)); }
-  .workDetailPage [style*="--sx:"]:is(.workDetailWide, .cfStage) { width: calc(100% - var(--sx) * 2 * var(--t)); }
-  .workDetailPage .wdCopy[style*="--sx:"] { width: calc((1440 - var(--sx) * 2 - 235) * var(--p)); }
-  /* head.below: space under the overview when it is not 173 (CAMPFLOW 144). */
-  .workDetailPage .wdOverview.isMeta[style*="--ovb:"] { padding-bottom: calc(var(--ovb) * var(--p)); }
-  /* Figma meta columns hug their text: a long value (CAMPFLOW "Automotive HMI") stays on one line. */
-  .workDetailPage .wdMeta dd { white-space: pre; }
+  .workDetailPage.hasSide .cfStage { width: auto; margin-left: calc(var(--side) * var(--p)); margin-right: calc(var(--side) * var(--p)); }
+  /* head.nowrap: meta values stay on their lines (Figma columns hug their text). */
+  .wdMeta.isPre dd { white-space: pre; }
 }

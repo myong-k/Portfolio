@@ -632,8 +632,8 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .homeViewAllArrow { display: none; }
 .homeViewAllSwap { position: relative; display: block; flex: none; overflow: hidden; width: calc(30 * var(--p)); height: calc(28 * var(--p)); margin-left: calc(8 * var(--p)); }
 .homeViewAllSwap svg { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; transition: transform 0s; }
-.homeViewAllSwap svg + svg { transform: translateX(calc(-34 * var(--p))); }
-.homeViewAll:hover .homeViewAllSwap svg:first-child, .homeViewAll:focus-visible .homeViewAllSwap svg:first-child { transform: translateX(calc(34 * var(--p))); transition: transform 0.38s cubic-bezier(0.61, 1, 0.88, 1); }
+.homeViewAllSwap svg + svg { transform: translateX(-115%); }
+.homeViewAll:hover .homeViewAllSwap svg:first-child, .homeViewAll:focus-visible .homeViewAllSwap svg:first-child { transform: translateX(115%); transition: transform 0.38s cubic-bezier(0.61, 1, 0.88, 1); }
 .homeViewAll:hover .homeViewAllSwap svg + svg, .homeViewAll:focus-visible .homeViewAllSwap svg + svg { transform: none; transition: transform 0.65s cubic-bezier(0.33, 1, 0.68, 1) 0.07s; }
 
 /* Scroll reveals (class added by JS, so content stays visible without it). */
@@ -733,7 +733,7 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .siteFooterBig { position: static; order: 3; margin-top: 24px; font-size: calc((100vw - 16px) / 4.02); line-height: 1; letter-spacing: -0.02em; }
   .siteFooter.is-connect .siteFooterPc { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: auto; min-height: 100vh; min-height: 100lvh; padding: 120px 8px 24px; }
   .siteFooterConnect { position: static; font-size: calc((100vw - 16px) * 0.085); }
-  .siteFooter.is-connect .siteFooterBig { order: 0; margin-top: 8px; }
+  .siteFooter.is-connect .siteFooterBig { order: 0; margin-top: 8px; font-size: calc((100vw - 16px) / 4.06); }
   .siteFooterTop { position: relative; left: auto; top: auto; align-self: center; flex: none; width: 48px; height: 48px; margin-top: 64px; }
   .siteFooterTop svg { left: 9.33px; top: 10px; width: 30px; height: 30px; }
   .siteFooterCaps { position: static; align-self: stretch; margin-top: 16px; gap: 8px; font-size: 13px; }
@@ -826,7 +826,7 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .homeAbout { display: flex; flex-direction: column; gap: 32px; height: auto; margin-top: 0; padding: 100px 16px 120px; }
   .homeAbout > * { position: static !important; }
   .homeAboutMark { position: absolute !important; left: auto; right: 24px; top: 60px; width: 150px; height: 150px; }
-  .home .homeAboutWord { position: relative !important; margin-top: 70px; font-size: calc((100vw - 32px) * 0.079); letter-spacing: -0.05em; }
+  .home .homeAboutWord { position: relative !important; left: auto; top: auto; margin-top: 70px; font-size: calc((100vw - 32px) * 0.079); letter-spacing: -0.05em; }
   .home .homeAboutIntro { width: auto; font-size: 15px; letter-spacing: -0.3px; }
   .homeAboutCol { gap: 8px !important; }
   .home .homeAboutCol h2 { margin-bottom: 4px; font-size: 14px; letter-spacing: -0.28px; }

@@ -326,6 +326,8 @@ html.isInquiryOpen { overflow: hidden; }
 .wdHead .wdHeadline { margin: calc(16 * var(--t)) auto 0; }
 .wdKv { position: relative; width: calc(100% - calc(24 * var(--t))); aspect-ratio: 3 / 2; margin: calc(47 * var(--p)) calc(12 * var(--t)) 0; overflow: hidden; border-radius: calc(8 * var(--t)); background: #000; }
 .wdKv > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* detail.hero.shade: a Figma gradient fill laid over the hero image. */
+.wdKvShade { position: absolute; inset: 0; pointer-events: none; }
 .wdOverview { display: grid; grid-template-columns: minmax(0, 529fr) minmax(0, 529fr); column-gap: calc(120 * var(--p)); width: calc(1178 * var(--p)); margin: 0 auto; padding: calc(80 * var(--p)) 0 calc(120 * var(--p)); }
 .wdFacts > div { display: grid; grid-template-columns: calc(117 * var(--p)) minmax(0, 1fr); column-gap: calc(20 * var(--p)); min-height: 60px; padding: calc(20 * var(--t)) 0; border-top: 1px solid #2e2e2e; }
 .wdFacts dt { padding-top: calc(1 * var(--t)); font-size: calc(12 * var(--t)); text-transform: uppercase; opacity: 0.4; }
@@ -570,6 +572,8 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 }
 @media (min-width: 701px) {
   :is(.homeAbout, .homeAwards, .homeProjects).isReveal { opacity: 0; transform: translateY(calc(40 * var(--p))); transition: none; }
+  /* Menu "About" jumps to #about while the section is still shifted down; land where it will settle. */
+  .homeAbout.isReveal:not(.isIn) { scroll-margin-top: calc(40 * var(--p)); }
   :is(.homeAbout, .homeAwards, .homeProjects).isReveal.isIn { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 

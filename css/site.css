@@ -421,8 +421,9 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
    -------------------------------------------------------------------------- */
 .aboutPage { container-type: inline-size; background: var(--bg); color: #fff; }
 .aboutPage :where(h1, h2, p, ul) { margin: 0; padding: 0; font-weight: 400; list-style: none; }
-.aboutBoard { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: calc(731 * var(--t)); padding: calc(120 * var(--t)) calc(85 * var(--t)) calc(16 * var(--t)); }
-.aboutIntro { position: absolute; left: calc(73 * var(--t)); top: 0; width: calc(1150 * var(--t)); padding-top: calc(226.75 * var(--t)); white-space: nowrap; }
+/* Figma "최종" About (492:4427): the board sits below the 80px GNB row, side margins 42. */
+.aboutBoard { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: calc(811 * var(--t)); padding: calc(200 * var(--t)) calc(42 * var(--t)) calc(16 * var(--t)); }
+.aboutIntro { position: absolute; left: calc(42 * var(--t)); top: 0; width: calc(1150 * var(--t)); padding-top: calc(306.75 * var(--t)); white-space: nowrap; }
 .aboutIntro, .aboutIntro > * { font-size: calc(30 * var(--t)); line-height: 1.55; letter-spacing: calc(-0.6 * var(--t)); }
 .aboutIntroName { font-weight: 800; font-stretch: 125%; }
 /* Fixed line box: Archivo and the Korean face have different ascents, which would otherwise stretch each line past 1.55. */
@@ -432,7 +433,7 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
    106.5px, -2.65 tracking, #2478FF). Words rise one by one from below the line, slide off to the right,
    then the intro lines rise. Outer span moves sideways, inner span rises. */
 .aboutOpening {
-  position: absolute; left: calc(73 * var(--t)); right: 0; top: calc(220 * var(--t)); z-index: 1;
+  position: absolute; left: calc(42 * var(--t)); right: 0; top: calc(300 * var(--t)); z-index: 1;
   padding-top: 0.2em; overflow: clip; pointer-events: none; white-space: nowrap;
   color: #2478ff; font: 500 calc(106.5 * var(--t)) / 1 var(--font-en); font-stretch: 112.5%; letter-spacing: -0.0249em;
 }
@@ -457,7 +458,7 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .aboutRowVal { white-space: nowrap; }
 .aboutRowVal[lang="ko"] { font-weight: 400; letter-spacing: 0; }
 .aboutRowVal a { color: inherit; text-decoration: none; }
-.aboutRowVal a[href^="mailto:"] { font-stretch: 100%; } /* Figma: email row is Archivo width 100 */
+.aboutCol.isContact .aboutRowVal:not([lang="ko"]) { font-family: var(--font-hv); } /* Figma 492:4427: contact values are Helvetica */
 .aboutRowVal a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .aboutRowVal svg { display: inline-block; width: calc(9 * var(--t)); height: calc(9 * var(--t)); margin-left: calc(4 * var(--t)); }
 .aboutPill {
@@ -468,29 +469,6 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .aboutPill:hover { background: #fff; color: #111; }
-.aboutFrame { --u: min(var(--t), 100vw / 1440); position: relative; height: calc(674 * var(--u)); overflow: hidden; }
-.aboutFrameMark { position: absolute; left: calc(473.12 * var(--u)); top: calc(144.12 * var(--u)); width: calc(319.705 * var(--u)); height: calc(319.705 * var(--u)); transform: rotate(43.33deg); }
-.aboutFrameText { position: absolute; left: calc(593 * var(--u)); top: calc(279 * var(--u)); color: #fbfbfb; font-size: calc(70 * var(--u)); line-height: 0.9; letter-spacing: calc(-3.5 * var(--u)); white-space: nowrap; }
-.aboutAwards { position: relative; display: flex; align-items: flex-start; height: calc(403 * var(--t)); padding: calc(97 * var(--t)) calc(12 * var(--t)); }
-.aboutAwards::before { content: ""; position: absolute; left: calc(12 * var(--t)); right: calc(12 * var(--t)); top: calc(77 * var(--t)); border-top: 1px solid #fff; }
-.aboutAwardsTitle { flex: none; width: calc(478 * var(--t)); padding-left: calc(61 * var(--t)); font-size: calc(40 * var(--t)); font-weight: 800; font-stretch: 125%; line-height: 1.2; letter-spacing: calc(-0.8 * var(--t)); text-transform: uppercase; }
-.aboutAwardsList { flex: 1; display: flex; flex-direction: column; gap: calc(11.5 * var(--t)); }
-.aboutAwardsList li { padding-bottom: calc(12.5 * var(--t)); border-bottom: 1px solid #fff; }
-.aboutAwardRow { display: flex; align-items: flex-start; gap: calc(29 * var(--t)); color: inherit; text-decoration: none; }
-a.aboutAwardRow:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.aboutAwardTitle, .aboutAwardDesc { font-size: calc(17 * var(--t)); line-height: calc(30.308 * var(--t)); }
-.aboutAwardTitle { flex: none; width: calc(449 * var(--t)); font-weight: 600; letter-spacing: calc(0.34 * var(--t)); }
-.aboutAwardDesc { color: rgba(255, 255, 255, 0.5); letter-spacing: calc(-0.34 * var(--t)); line-height: calc(24.308 * var(--t)); padding: calc(3 * var(--t)) 0; }
-.aboutAwardDesc[lang="ko"] { font-weight: 400; }
-/* Hover (minkfolio.com project list): the row turns blue and slides, the others fade, a thumbnail floats beside the pointer (about.js). */
-.aboutAwardsList li { transition: opacity 0.3s cubic-bezier(0.42, 0, 0.58, 1); }
-.aboutAwardDesc { transition: color 0.3s cubic-bezier(0, 0, 0.58, 1); }
-.aboutAwardTitle { transition: color 0.3s cubic-bezier(0, 0, 0.58, 1), translate 0.45s cubic-bezier(0, 0, 0.58, 1); }
-@media (hover: hover) and (pointer: fine) {
-  .aboutAwardsList:hover > li:not(:hover) { opacity: 0.35; }
-  .aboutAwardsList li:hover .aboutAwardTitle, .aboutAwardsList li:hover .aboutAwardDesc { color: var(--accent); }
-  .aboutAwardsList li:hover .aboutAwardTitle { translate: calc(16 * var(--t)) 0; }
-}
 .awardPreview { position: fixed; left: 0; top: 0; z-index: 30; width: calc(280 * var(--t)); overflow: hidden; pointer-events: none; opacity: 0; scale: 0.85; transition: opacity 0.3s cubic-bezier(0.42, 0, 0.58, 1), scale 0.45s cubic-bezier(0, 0, 0.58, 1); }
 .awardPreview.isOn { opacity: 1; scale: 1; }
 /* Whole image at its own ratio (no crop). */
@@ -804,17 +782,6 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .aboutRowKey { width: 64px; }
   .aboutRowVal svg { width: 9px; height: 9px; margin-left: 4px; }
   .aboutPill { height: 23px; margin-top: 4px; padding: 0 8px; font-size: 12px; letter-spacing: -0.24px; }
-  .aboutFrame { height: 360px; }
-  .aboutFrameMark { left: 20px; top: 50%; width: 150px; height: 150px; margin-top: -75px; }
-  .aboutFrameText { left: auto; right: 8px; top: 50%; font-size: calc((100vw - 16px) * 0.077); letter-spacing: -0.05em; transform: translateY(-50%); }
-  .aboutAwards { flex-direction: column; gap: 32px; height: auto; padding: 40px 8px 120px; }
-  .aboutAwards::before { left: 8px; right: 8px; top: 0; }
-  .aboutAwardsTitle { width: auto; padding: 0; font-size: 28px; letter-spacing: -0.56px; }
-  .aboutAwardsList { width: 100%; gap: 16px; }
-  .aboutAwardsList li { padding-bottom: 16px; }
-  .aboutAwardRow { flex-direction: column; gap: 4px; }
-  .aboutAwardTitle, .aboutAwardDesc { width: auto; font-size: 15px; line-height: 1.5; }
-  .aboutAwardDesc { padding: 0; }
 
   /* home: the Figma desktop sections stack in one column */
   .homePill { height: 25px; padding: 0 12px; border-radius: 60px; font-size: 12px; letter-spacing: -0.24px; }

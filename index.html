@@ -11,11 +11,26 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Archivo-Variable-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/uplus/hero.jpg">
 <link rel="stylesheet" href="css/site.css">
+<script>(function(d){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=d.referrer;if(r&&r.indexOf(location.origin+'/')===0)return;d.documentElement.classList.add('isIntro')}catch(e){}})(document)</script>
 <script src="js/site.js" defer></script>
 <script src="js/home.js" defer></script>
 <script src="js/preview.js" defer></script>
 </head>
 <body data-page="home" data-root="">
+<div class="siteIntro" aria-hidden="true"><p class="siteIntroMark"><span class="siteIntroMin">MIN </span><span class="siteIntroK">K</span><span class="siteIntroDot">.</span></p></div>
+<script>(function(d){var r=d.documentElement;if(!r.classList.contains('isIntro'))return;var box=d.querySelector('.siteIntro'),min=box.querySelector('.siteIntroMin'),k=box.querySelector('.siteIntroK'),dot=box.querySelector('.siteIntroDot'),done=false;
+function end(){if(done)return;done=true;r.classList.remove('isIntro','isIntroOut');box.remove();d.dispatchEvent(new Event('mk:introend'))}
+setTimeout(end,6000);
+function run(){if(done)return;if(!box.animate)return end();
+var kr=k.getBoundingClientRect(),mr=min.getBoundingClientRect(),kx=innerWidth/2-(kr.left+kr.width/2),mx=-(mr.right+40),
+OUT='cubic-bezier(0.22, 1, 0.36, 1)',PUSH='cubic-bezier(0.65, 0, 0.35, 1)',at='translate('+kx+'px, 0)';
+k.animate([{opacity:0,transform:'translate('+kx+'px, 35%)'},{opacity:1,transform:at}],{duration:700,easing:OUT,fill:'forwards'});
+k.animate([{transform:at},{transform:'none'}],{duration:900,delay:900,easing:PUSH,fill:'forwards'});
+min.animate([{opacity:1,transform:'translateX('+mx+'px)'},{opacity:1,transform:'none'}],{duration:900,delay:900,easing:PUSH,fill:'both'});
+dot.animate([{opacity:0,transform:'scale(3.2)'},{opacity:1,transform:'scale(1)'}],{duration:380,delay:1900,easing:'cubic-bezier(0.34, 1.56, 0.64, 1)',fill:'both'});
+var out=box.animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:900,delay:2700,easing:'cubic-bezier(0.76, 0, 0.24, 1)',fill:'forwards'});
+setTimeout(function(){r.classList.add('isIntroOut')},2750);out.onfinish=end}
+if(d.fonts&&d.fonts.load)Promise.race([d.fonts.load('900 100px Archivo'),new Promise(function(f){setTimeout(f,1500)})]).then(run,run);else run()})(document)</script>
 <header class="gnb isTop">
   <span class="gnbBand" aria-hidden="true"></span>
   <a class="gnbLogo" href="./" aria-label="MIN K. Home">MIN K.</a>

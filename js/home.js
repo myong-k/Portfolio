@@ -27,7 +27,8 @@
     current = next;
   };
   const sync = () => {
-    const run = onScreen && !document.hidden && !reduced();
+    // Wait under the entry cover (templates.mjs INTRO) so the first image is the one revealed.
+    const run = onScreen && !document.hidden && !reduced() && !document.documentElement.classList.contains('isIntro');
     if (run && !timer) timer = setInterval(step, 1200);
     if (!run && timer) {
       clearInterval(timer);
@@ -39,6 +40,7 @@
     sync();
   }).observe(kv);
   document.addEventListener('visibilitychange', sync);
+  document.addEventListener('mk:introend', sync);
 
   /* ------------------------------------------------------------------ reveals */
   ['.homeAbout', '.homeAwards', '.homeProjects', '.homeViewAll', '.homeCapabilities ul'].forEach((s) => reveal(home.querySelector(s)));

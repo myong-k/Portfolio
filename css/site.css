@@ -410,6 +410,15 @@ span.wdPill:hover { background: none; color: #fff; }
 .homeKvLine > span { display: block; animation: homeLineIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--i) * 0.1s) both; }
 .home .homeKvLede { position: absolute; right: calc(388 * var(--p)); top: calc(512 * var(--p)); z-index: 2; color: #fff; font-size: calc(18 * var(--p)); font-weight: 500; line-height: 1.8; letter-spacing: calc(-0.36 * var(--p)); text-align: right; white-space: nowrap; animation: homeFadeIn 1s ease 0.6s both; }
 @keyframes homeLineIn { from { transform: translateY(105%); } }
+/* Entry motion (templates.mjs INTRO): a #111 cover with MIN K. that lifts away. Hidden unless html.isIntro.
+   The key visual title waits under the cover and rises as it lifts (.isIntroOut). */
+.siteIntro { display: none; }
+html.isIntro { overflow: hidden; }
+html.isIntro .siteIntro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: #111; color: #fff; }
+.siteIntroMark { display: flex; margin: 0; white-space: pre; font: 900 min(calc(120 * var(--t)), calc((100vw - 48px) / 4.2)) / 1.35 var(--font-en); font-stretch: 125%; letter-spacing: -0.02em; }
+.siteIntroMark > span { display: inline-block; opacity: 0; will-change: transform; }
+.siteIntroDot { transform-origin: 50% 80%; }
+html.isIntro:not(.isIntroOut) :is(.homeKvLine > span, .homeKvLede) { animation-play-state: paused; }
 @keyframes homeFadeIn { from { opacity: 0; } }
 
 /* About: 45 below the key visual, 1022 tall. Frame mark (Figma Group 12, #8e8e8e) under BEYOND THE FRAME. */

@@ -349,6 +349,8 @@ html.isInquiryOpen { overflow: hidden; }
 .wdCopy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(40 * var(--p)); width: calc(1181 * var(--p)); margin: 0 auto calc(40 * var(--t)); padding: calc(80 * var(--p)) 0; }
 .wdCopy h2 { font-size: calc(24 * var(--t)); line-height: 1.2; letter-spacing: -0.03em; word-break: keep-all; }
 .wdCopy h2[lang="ko"] { font-weight: 450; }
+/* detail.copyHv (DIPTYQUE 492:5351): Latin copy headings in Helvetica 24 / 1.2, -3%, as in Figma, so they fit the 540.5 column. */
+.workDetailPage.isCopyHv .wdCopy h2:not([lang="ko"]) { font-family: var(--font-hv); font-stretch: normal; font-weight: 400; }
 .wdCopy p { font-size: calc(14 * var(--t)); line-height: 1.4; letter-spacing: -0.01em; white-space: pre-line; }
 
 .wdNext { position: relative; padding: 0 0 calc(120 * var(--p)); color: #fff; }

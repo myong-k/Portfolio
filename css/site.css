@@ -659,7 +659,8 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   /* head.split stacks: text, hero, meta, year */
   .wdTop.isSplit, .wdNext.isLeaving .wdTop.isSplit { padding: calc(var(--gnb-h) + 32px) 8px 40px; }
   .wdSplit, .wdNext.isLeaving .wdSplit { display: flex; flex-direction: column; height: auto; }
-  .wdSplit > *, .wdNext.isLeaving .wdSplit .wdKv { position: static; width: auto; }
+  .wdSplit > *, .wdSplit > :is(.wdMeta, .wdTitleYear) { position: static; width: auto; }
+  .wdSplit > .wdKv, .wdNext.isLeaving .wdSplit .wdKv { position: relative; left: auto; width: auto; }
   .wdSplitLabel { font-size: 14px; }
   .wdSplit .wdSplitName { margin-top: 12px; font-size: 32px; }
   .wdSplitIntro, .wdSplitIntro[lang="ko"] { margin-top: 32px; font-size: 15px; }

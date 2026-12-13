@@ -169,6 +169,23 @@
   document.addEventListener('visibilitychange', () => lives.forEach(tell));
 })();
 
+/* Screen recordings in a mockup screen (FEELD laptop): play while visible, not with reduced motion. */
+(() => {
+  const videos = [...document.querySelectorAll('.wdScreenVideo')];
+  if (!videos.length) return;
+  const { reduced } = window.MK;
+  const io = new IntersectionObserver((entries) =>
+    entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting && !reduced()) {
+        if (v.preload === 'none') v.preload = 'auto';
+        v.play().catch(() => {});
+      } else v.pause();
+    }),
+  );
+  videos.forEach((v) => io.observe(v));
+})();
+
 /* Auto-scrolling screens (DIPTYQUE laptop and phones).
    - The laptop screen layer is drawn at 1128 x 705 and mapped onto the photo by a matrix in photo pixels;
      --k scales that matrix to the rendered width of the photo.
@@ -240,4 +257,45 @@
       if (!reduced()) screens.forEach((s) => s.anim && build(s));
     });
   }).observe(document.documentElement);
+})();
+
+// Rolling letters on a pair card (data: pair item glyphs, MONTSERRAT O → C → Q → G). The shown letter rises out of its
+// line-high window while the next one rises in from below, then holds. Runs only while the card is on screen and not
+// with reduced motion (the first letter then stays).
+(() => {
+  const boxes = [...document.querySelectorAll('.wdGlyphLine')];
+  if (!boxes.length || !Element.prototype.animate) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const HOLD = 1400;
+  const MOVE = 900;
+  const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+  boxes.forEach((box) => {
+    const letters = [...box.children];
+    if (letters.length < 2) return;
+    let i = 0;
+    let timer = 0;
+    let vis = false;
+    const step = () => {
+      timer = 0;
+      if (!vis || reduced.matches || document.hidden) return;
+      const out = letters[i];
+      i = (i + 1) % letters.length;
+      const inn = letters[i];
+      out.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: MOVE, easing: EASE, fill: 'forwards' }).onfinish = (e) => {
+        out.classList.remove('isOn');
+        e.target.cancel();
+      };
+      inn.classList.add('isOn');
+      inn.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: MOVE, easing: EASE });
+      timer = setTimeout(step, MOVE + HOLD);
+    };
+    new IntersectionObserver(([en]) => {
+      vis = en.isIntersecting;
+      if (vis && !timer) timer = setTimeout(step, HOLD);
+      if (!vis && timer) {
+        clearTimeout(timer);
+        timer = 0;
+      }
+    }).observe(box);
+  });
 })();

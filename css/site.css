@@ -612,7 +612,8 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .gnbRole { display: none; }
 
   /* contact */
-  .inq { --q: 1px; }
+  /* The page shows through 80% and its text collides with the CONTACT label on short phones, so blur it here. */
+  .inq { --q: 1px; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); }
   .inqScroll { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; padding: 0 8px 8px; }
   .inqMoLabel { display: block; margin: auto 0 16px 4px; font: 400 12px/1.35 var(--font-en); font-stretch: 112.5%; text-transform: uppercase; }
   .inqCard { width: 100%; }

@@ -377,6 +377,8 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .wdSplit .wdSplitName { margin-top: calc(16 * var(--p)); font-size: calc(37 * var(--p)); font-weight: 500; }
 .wdSplitIntro, .wdSplitIntro[lang="ko"] { margin-top: calc(60 * var(--p)); font-size: calc(14 * var(--p)); font-weight: 400; line-height: var(--sil, 1.5); letter-spacing: -0.01em; color: #fff; word-break: normal; }
 .wdSplitIntro + .wdSplitIntro { margin-top: calc(21 * var(--p)); }
+/* Manual line breaks (\n) of the Figma intro text (MONTSERRAT 544:5897) are kept on desktop. */
+@media (min-width: 701px) { .wdSplitIntro { white-space: pre-line; } }
 .wdSplit .wdPill { margin-top: calc(var(--spg, 26) * var(--p)); font-family: var(--font-hv); font-stretch: normal; letter-spacing: -0.02em; }
 .wdSplit .wdKv { position: absolute; left: calc(574 * var(--p)); top: 0; width: calc(782 * var(--p)); aspect-ratio: 782 / 589; margin: 0; border-radius: calc(8 * var(--p)); }
 .wdSplit .wdMeta { position: absolute; left: calc(574 * var(--p)); top: calc(663 * var(--p)); gap: 0; width: auto; }
@@ -745,6 +747,8 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .cfLive { overflow: hidden; background: #05040c; isolation: isolate; }
 .cfLive .cfPoster, .cfLive iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .cfLive .cfPoster { object-fit: cover; }
+/* reflect: Figma 492:5204 mirrors the camping screen 5 below it, 175.5 of its 303.57 height, under #111 at 73% to 100%. */
+.cfLive.isReflect { -webkit-box-reflect: below calc(5 * var(--p)) linear-gradient(to bottom, transparent 42.2%, rgba(0, 0, 0, 0.27)); }
 .cfLive .cfPoster.isAlt { opacity: 0; transition: opacity .6s ease; }
 [data-st="b"] .cfLive .cfPoster.isAlt { opacity: 1; }
 .cfLive iframe { opacity: 0; transition: opacity .7s ease; }

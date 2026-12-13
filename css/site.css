@@ -748,8 +748,6 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .cfLive { overflow: hidden; background: #05040c; isolation: isolate; }
 .cfLive .cfPoster, .cfLive iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .cfLive .cfPoster { object-fit: cover; }
-/* reflect: Figma 492:5204 mirrors the camping screen 5 below it, 175.5 of its 303.57 height, under #111 at 73% to 100%. */
-.cfLive.isReflect { -webkit-box-reflect: below calc(5 * var(--p)) linear-gradient(to bottom, transparent 42.2%, rgba(0, 0, 0, 0.27)); }
 .cfLive .cfPoster.isAlt { opacity: 0; transition: opacity .6s ease; }
 [data-st="b"] .cfLive .cfPoster.isAlt { opacity: 1; }
 .cfLive iframe { opacity: 0; transition: opacity .7s ease; }
@@ -764,9 +762,9 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .cfLive.is-center { border-radius: 0 calc(44.1 * var(--p)) calc(44.1 * var(--p)) 0; --bw: calc(2.2 * var(--p));
   box-shadow: calc(27.2 * var(--p)) calc(20.6 * var(--p)) calc(101 * var(--p)) rgba(16, 5, 43, .6); }
 .cfLive.is-center::after { padding-left: 0; }
-/* Figma "캠핑 V3" (492:5087): 22.8 radius; the flipped, darkened copy 40 under it (175.5 of 303.6 tall) becomes a reflection */
+/* Figma "캠핑 V3" (492:5087): 22.8 radius; the flipped, darkened copy 5 under it (492:5204, 175.5 of 303.6 tall, 2026-12-13) becomes a reflection */
 .cfLive.is-camp { border-radius: calc(22.8 * var(--p)); --bw: calc(2.18 * var(--p));
-  -webkit-box-reflect: below calc(40 * var(--p)) linear-gradient(transparent 42.2%, rgba(255, 255, 255, .35)); }
+  -webkit-box-reflect: below calc(5 * var(--p)) linear-gradient(transparent 42.2%, rgba(255, 255, 255, .35)); }
 
 /* Reveal once on entering the viewport (showing site data-rv: up / slide-l, 18rem at 1920) */
 .cfJs [data-cfrv] { transition: opacity .6s var(--ease), transform .7s var(--ease); }

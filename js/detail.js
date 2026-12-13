@@ -259,39 +259,32 @@
   }).observe(document.documentElement);
 })();
 
-// Drawn letters on a pair card (data: pair item glyphs, MONTSERRAT O → C → Q → G), timed like the CAMPFLOW SHAPE icons:
-// the shown letter fades out while the next one is drawn as a line and filled (CSS .wdGlyph), then it stays 2.6 s.
-// Runs only while the card is on screen and not with reduced motion (the first letter then stays).
+// Letters on a pair card (data: pair item glyphs, MONTSERRAT O → C → G → Q): swapped in place every 1.2 s, no motion
+// (user request 2026-12-13). Runs only while the card is on screen and not with reduced motion (the first letter then stays).
 (() => {
   const boxes = [...document.querySelectorAll('.wdGlyphs')];
   if (!boxes.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const STAY = 2600;
-  const FADE = 300;
+  const STAY = 1200;
   boxes.forEach((box) => {
     const letters = [...box.querySelectorAll('.wdGlyph')];
     if (letters.length < 2) return;
     let at = 0;
     let timer = 0;
-    let running = false;
     const step = () => {
-      const old = letters[at];
+      letters[at].classList.remove('isOn');
       at = (at + 1) % letters.length;
-      const next = letters[at];
-      old.classList.add('isGhost');
-      setTimeout(() => old.classList.remove('isOn', 'isGhost'), FADE + 60);
-      next.classList.add('isOn', 'isDraw');
-      void next.getBoundingClientRect();
-      next.classList.remove('isDraw');
-      timer = setTimeout(step, STAY);
-    };
-    const run = (on) => {
-      if (on === running) return;
-      running = on;
-      clearTimeout(timer);
-      if (on) timer = setTimeout(step, 1400);
+      letters[at].classList.add('isOn');
     };
     let seen = false;
-    new IntersectionObserver((es) => { seen = es[0].isIntersecting; run(seen && !document.hidden); }, { threshold: 0.35 }).observe(box);
-    document.addEventListener('visibilitychange', () => run(seen && !document.hidden));
+    const run = () => {
+      const on = seen && !document.hidden;
+      if (on && !timer) timer = setInterval(step, STAY);
+      if (!on && timer) {
+        clearInterval(timer);
+        timer = 0;
+      }
+    };
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; run(); }, { threshold: 0.35 }).observe(box);
+    document.addEventListener('visibilitychange', run);
   });
 })();

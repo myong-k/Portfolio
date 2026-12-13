@@ -99,7 +99,7 @@ body[data-page="work"] .gnb::before {
 }
 
 .gnbLogo {
-  position: absolute; left: calc(42 * var(--t)); top: calc(32 * var(--t));
+  position: absolute; left: calc(42 * var(--t)); top: calc(24 * var(--t));
   display: block; height: calc(23 * var(--t));
   color: var(--gnb-logo); text-decoration: none; white-space: nowrap;
   font: 800 calc(32.4 * var(--t)) / calc(23 * var(--t)) var(--font-en);
@@ -108,12 +108,12 @@ body[data-page="work"] .gnb::before {
 }
 
 
-/* Figma GNB (492:8960 Default): grey "UX, VISUAL DESIGNER", ABOUT, WORK, CONTACT in Helvetica 20,
-   spread over a 784 box that ends 42 from the right edge. */
-.gnbNav { position: absolute; right: calc(42 * var(--t)); top: calc(33 * var(--t)); display: flex; align-items: flex-start; justify-content: space-between; width: calc(784 * var(--t)); }
+/* Figma GNB (492:8960 Default, 2026-12-13): logo at y 24; grey "UX, VISUAL DESIGNER", ABOUT, WORK, CONTACT in
+   Helvetica 16 at y 25, spread over a 784 box that ends 42 from the right edge. */
+.gnbNav { position: absolute; right: calc(42 * var(--t)); top: calc(25 * var(--t)); display: flex; align-items: flex-start; justify-content: space-between; width: calc(784 * var(--t)); }
 .gnbNav a, .gnbNav button, .gnbRole {
-  display: block; height: calc(18 * var(--t)); margin: 0; padding: 0; border: 0; background: none; color: inherit;
-  font: 400 calc(18 * var(--t)) / 1 var(--font-hv); font-stretch: 100%;
+  display: block; height: calc(16 * var(--t)); margin: 0; padding: 0; border: 0; background: none; color: inherit;
+  font: 400 calc(16 * var(--t)) / 1 var(--font-hv); font-stretch: 100%;
   letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
   cursor: pointer; transition: opacity 0.3s ease;
 }

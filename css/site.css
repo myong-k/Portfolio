@@ -744,6 +744,7 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .cfStageText { margin: 0; color: #fff; }
 .cfStageText.is-h { font-size: calc(24 * var(--t)); line-height: 1.2; letter-spacing: -0.03em; white-space: pre-line; }
 .cfStageText.is-p { font-size: calc(14 * var(--t)); line-height: 1.5; letter-spacing: -0.01em; font-weight: 450; white-space: pre-line; word-break: keep-all; }
+.workDetailPage.isCopyHv .cfStageText.is-h:not([lang="ko"]) { font-family: var(--font-hv); font-stretch: normal; font-weight: 400; }
 
 /* Display: poster under the iframe until the prototype says it is ready */
 .cfLive { overflow: hidden; background: #05040c; isolation: isolate; }
@@ -855,4 +856,9 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .workDetailPage.hasSide .cfStage { width: auto; margin-left: calc(var(--side) * var(--p)); margin-right: calc(var(--side) * var(--p)); }
   /* head.nowrap: meta values stay on their lines (Figma columns hug their text). */
   .wdMeta.isPre dd { white-space: pre; }
+}
+
+/* Phones: the manual line breaks copied from Figma (1440 wide columns) would cut sentences on a narrow screen. */
+@media (max-width: 700px) {
+  .wdCopy p, .wdIntro p, .wdSplitIntro { white-space: normal; }
 }

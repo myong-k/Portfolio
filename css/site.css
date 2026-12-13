@@ -441,9 +441,6 @@ html.isIntro:not(.isIntroOut) :is(.homeKvLine > span, .homeKvLede, .homeKvDown) 
 a.homeInfoFile:hover { color: #fff; }
 
 /* BEYOND THE FRAME (Figma 536:5436): 546 tall, the word at 611 / 144 (Archivo 112.5, 69), the intro at 960 / 263 (437 wide). */
-.homeBeyond { position: relative; height: calc(546 * var(--p)); }
-.home .homeBeyondWord { position: absolute; left: calc(611 * var(--p)); top: calc(144 * var(--p)); color: #fbfbfb; font: 400 calc(69 * var(--p)) / 0.9 var(--font-en); font-stretch: 112.5%; letter-spacing: calc(-3.45 * var(--p)); white-space: nowrap; }
-.home .homeBeyondText { position: absolute; left: calc(960 * var(--p)); top: calc(263 * var(--p)); width: calc(437 * var(--p)); color: #fff; font-size: calc(16 * var(--p)); font-weight: 400; line-height: 1.55; letter-spacing: calc(-0.32 * var(--p)); word-break: normal; }
 
 /* Awards (Figma 492:4313): 352 tall, AWARDS (Helvetica Bold 63) at 42, the list at 614 (784 wide), a rule under each row. */
 .homeAwards { display: flex; align-items: flex-start; justify-content: space-between; height: calc(352 * var(--p)); padding: 0 calc(42 * var(--p)); }
@@ -478,10 +475,10 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .homeAwardsList li:hover .homeAwardTitle, .homeProjectsList li:hover .homeProjectName { translate: calc(16 * var(--p)) 0; }
 }
 @media (min-width: 701px) {
-  :is(.homeInfo, .homeBeyond, .homeAwards, .homeProjects).isReveal { opacity: 0; transform: translateY(calc(40 * var(--p))); transition: none; }
+  :is(.homeInfo, .homeAwards, .homeProjects).isReveal { opacity: 0; transform: translateY(calc(40 * var(--p))); transition: none; }
   /* Menu "About" jumps to #about while the section is still shifted down; land where it will settle. */
   .homeInfo.isReveal:not(.isIn) { scroll-margin-top: calc(40 * var(--p)); }
-  :is(.homeInfo, .homeBeyond, .homeAwards, .homeProjects).isReveal.isIn { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  :is(.homeInfo, .homeAwards, .homeProjects).isReveal.isIn { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 
 :is(a:hover, a:focus-visible) .viewRing { opacity: 1; scale: 1; }
@@ -640,10 +637,6 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .home .homeInfoCol > *, .homeInfoFile { font-size: 16px; letter-spacing: -0.32px; }
   .homeInfoFile { gap: 2px; }
   .homeInfoFile svg { width: 14px; height: 14px; }
-  .homeBeyond { display: flex; flex-direction: column; gap: 32px; height: auto; padding: 0 16px 120px; }
-  .homeBeyond > * { position: static !important; }
-  .home .homeBeyondWord { font-size: calc((100vw - 32px) * 0.085); letter-spacing: -0.05em; }
-  .home .homeBeyondText { width: auto; font-size: 15px; letter-spacing: -0.3px; }
   .homeAwards { flex-direction: column; gap: 24px; height: auto; padding: 0 16px 120px; }
   .home .homeAwardsTitle { width: auto; padding: 12px 0 0; font-size: 40px; letter-spacing: -0.8px; }
   .homeAwardsList { width: 100%; }

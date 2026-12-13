@@ -693,7 +693,8 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .homeBeyond { display: flex; flex-direction: column; gap: 32px; height: auto; padding: 0 16px 120px; }
   .homeBeyond > * { position: static !important; }
   .home .homeBeyondWord { font-size: calc((100vw - 32px) * 0.1); letter-spacing: -0.05em; }
-  .home .homeBeyondText { width: auto; font-size: 15px; letter-spacing: -0.3px; word-break: keep-all; }
+  /* Same four lines as Figma 592:6616: the 560 box scaled to the column, so the type scales with it. */
+  .home .homeBeyondText { width: auto; font-size: calc((100vw - 32px) * 16 / 560); letter-spacing: -0.02em; }
   .homeAwards { flex-direction: column; gap: 24px; height: auto; padding: 0 16px 120px; }
   .home .homeAwardsTitle { width: auto; padding: 12px 0 0; font-size: 40px; letter-spacing: -0.8px; }
   .homeAwardsList { width: 100%; }

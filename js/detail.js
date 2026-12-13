@@ -259,43 +259,39 @@
   }).observe(document.documentElement);
 })();
 
-// Rolling letters on a pair card (data: pair item glyphs, MONTSERRAT O → C → Q → G). The shown letter rises out of its
-// line-high window while the next one rises in from below, then holds. Runs only while the card is on screen and not
-// with reduced motion (the first letter then stays).
+// Drawn letters on a pair card (data: pair item glyphs, MONTSERRAT O → C → Q → G), timed like the CAMPFLOW SHAPE icons:
+// the shown letter fades out while the next one is drawn as a line and filled (CSS .wdGlyph), then it stays 2.6 s.
+// Runs only while the card is on screen and not with reduced motion (the first letter then stays).
 (() => {
-  const boxes = [...document.querySelectorAll('.wdGlyphLine')];
-  if (!boxes.length || !Element.prototype.animate) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const HOLD = 1400;
-  const MOVE = 900;
-  const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+  const boxes = [...document.querySelectorAll('.wdGlyphs')];
+  if (!boxes.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const STAY = 2600;
+  const FADE = 300;
   boxes.forEach((box) => {
-    const letters = [...box.children];
+    const letters = [...box.querySelectorAll('.wdGlyph')];
     if (letters.length < 2) return;
-    let i = 0;
+    let at = 0;
     let timer = 0;
-    let vis = false;
+    let running = false;
     const step = () => {
-      timer = 0;
-      if (!vis || reduced.matches || document.hidden) return;
-      const out = letters[i];
-      i = (i + 1) % letters.length;
-      const inn = letters[i];
-      out.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: MOVE, easing: EASE, fill: 'forwards' }).onfinish = (e) => {
-        out.classList.remove('isOn');
-        e.target.cancel();
-      };
-      inn.classList.add('isOn');
-      inn.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: MOVE, easing: EASE });
-      timer = setTimeout(step, MOVE + HOLD);
+      const old = letters[at];
+      at = (at + 1) % letters.length;
+      const next = letters[at];
+      old.classList.add('isGhost');
+      setTimeout(() => old.classList.remove('isOn', 'isGhost'), FADE + 60);
+      next.classList.add('isOn', 'isDraw');
+      void next.getBoundingClientRect();
+      next.classList.remove('isDraw');
+      timer = setTimeout(step, STAY);
     };
-    new IntersectionObserver(([en]) => {
-      vis = en.isIntersecting;
-      if (vis && !timer) timer = setTimeout(step, HOLD);
-      if (!vis && timer) {
-        clearTimeout(timer);
-        timer = 0;
-      }
-    }).observe(box);
+    const run = (on) => {
+      if (on === running) return;
+      running = on;
+      clearTimeout(timer);
+      if (on) timer = setTimeout(step, 1400);
+    };
+    let seen = false;
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; run(seen && !document.hidden); }, { threshold: 0.35 }).observe(box);
+    document.addEventListener('visibilitychange', () => run(seen && !document.hidden));
   });
 })();

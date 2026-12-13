@@ -31,15 +31,6 @@
   font-display: swap;
   src: url("../assets/fonts/PretendardVariable.woff2") format("woff2-variations");
 }
-/* Montserrat SemiBold (OFL, Google Fonts), only O C Q G: the rolling letters of the MONTSERRAT 'O' card. */
-@font-face {
-  font-family: "Montserrat MK";
-  font-style: normal;
-  font-weight: 600;
-  font-display: block;
-  src: url("../assets/fonts/Montserrat-600-OCQG.woff2") format("woff2");
-  unicode-range: U+43, U+47, U+4F, U+51;
-}
 
 :root {
   /* --vw: page width without the scrollbar (set in <head>, see templates.mjs). 1024px and up keep the Figma 1440 proportions
@@ -293,13 +284,17 @@ html.isInquiryOpen { overflow: hidden; }
 .workDetailPairItem { position: relative; overflow: hidden; border-radius: calc(8 * var(--t)); background: #1a1a1a; }
 .workDetailPair.isLight .workDetailPairItem { background: #ecece8; }
 .workDetailPairItem img { display: block; width: 100%; height: auto; }
-/* Rolling letters (pair item glyphs, MONTSERRAT 492:5606): Montserrat SemiBold 505.805 / 1.13 in a 672 wide card,
-   #0059e7 on #f4f4f4, line box centred. Each letter rises out of a line-high window (detail.js). */
-.wdGlyphs { position: absolute; inset: 0; display: flex; align-items: center; container-type: size; background: #f4f4f4; }
-.wdGlyphLine { position: relative; flex: none; width: 100%; height: 1.13em; overflow: hidden; font: 600 calc(505.805 / 672 * 100cqw) / 1.13 "Montserrat MK", var(--font-en); font-stretch: normal; text-align: center; color: #0059e7; }
-/* Figma's -0.02em tracking does not move a single centred letter, and its glyph sits 0.0257em lower than the browser's. */
-.wdGlyph { position: absolute; inset: 0.0257em 0 -0.0257em; transform: translateY(100%); }
-.wdGlyph.isOn { transform: none; }
+/* Drawn letters (pair item glyphs, MONTSERRAT 492:5606): #0059e7 outlines on #f4f4f4 (templates.mjs glyphRoll). As with the
+   CAMPFLOW SHAPE icons, a new letter's outline is drawn as a line, the fill comes in, then the line fades; the old one
+   fades out (detail.js). Stroke width in font units: 8 = about 4 px on the 672 card. */
+.wdGlyphs { position: absolute; inset: 0; width: 100%; height: 100%; background: #f4f4f4; }
+.wdGlyph { opacity: 0; }
+.wdGlyph.isOn { opacity: 1; }
+.wdGlyph.isGhost { opacity: 0; transition: opacity .3s ease; }
+.wdGlyph .f { fill: #0059e7; transition: fill-opacity .45s ease calc(var(--n, 0) * .09s + .5s); }
+.wdGlyph .s { fill: none; stroke: #0059e7; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.2; stroke-dashoffset: 0; stroke-opacity: 0; transition: stroke-dashoffset .95s var(--ease) calc(var(--n, 0) * .09s + .05s), stroke-opacity .5s ease 1.3s; }
+.wdGlyph.isDraw .f { fill-opacity: 0; transition: none; }
+.wdGlyph.isDraw .s { stroke-dashoffset: 1.1; stroke-opacity: 1; transition: none; }
 .workDetailPair.isEven .workDetailPairItem { aspect-ratio: var(--ar, 4 / 5); }
 .workDetailPair.isEven .workDetailPairItem img { height: 100%; object-fit: cover; }
 .workDetailPair.isLight.isEven .workDetailPairItem img { object-fit: contain; padding: 8%; }

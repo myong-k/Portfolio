@@ -366,6 +366,37 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .wdNext.isLeaving.isShown .wdTitle { opacity: 1; transition: opacity 0.4s ease 0.35s; }
 .wdNext.isLeaving .wdTop.isTitled .wdKv { width: auto; aspect-ratio: 1356 / 815; margin: calc(26 * var(--p)) 0 0; }
 
+/* detail.head.split (Figma Work / EPI:LOG key visual 540:5645): 946 tall from the page top (GNB 80 + 47 + 880 + 19).
+   In the 1356 x 880 frame: text 442 wide at 0,295, hero 782 x 589 at 574,0, meta at 574,663 (columns 228 and 230 apart),
+   © year right-aligned at 663. The overview section is not rendered. */
+.wdTop.isSplit { padding: calc(127 * var(--p)) calc(42 * var(--p)) calc(19 * var(--p)); }
+.wdSplit { position: relative; height: calc(var(--sh, 880) * var(--p)); }
+.wdSplitText { position: absolute; left: 0; top: calc(295 * var(--p)); width: calc(442 * var(--p)); color: #fbfbfb; }
+.wdSplitLabel, .wdSplitName { font: 400 calc(17 * var(--p)) / 1.1935 "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-en); font-stretch: normal; letter-spacing: -0.02em; }
+.wdSplit .wdSplitName { margin-top: calc(16 * var(--p)); font-size: calc(37 * var(--p)); font-weight: 500; }
+.wdSplitIntro, .wdSplitIntro[lang="ko"] { margin-top: calc(60 * var(--p)); font-size: calc(14 * var(--p)); font-weight: 400; line-height: var(--sil, 1.5); letter-spacing: -0.01em; color: #fff; word-break: normal; }
+.wdSplitIntro + .wdSplitIntro { margin-top: calc(21 * var(--p)); }
+.wdSplit .wdPill { margin-top: calc(var(--spg, 26) * var(--p)); font-family: var(--font-hv); font-stretch: normal; letter-spacing: -0.02em; }
+.wdSplit .wdKv { position: absolute; left: calc(574 * var(--p)); top: 0; width: calc(782 * var(--p)); aspect-ratio: 782 / 589; margin: 0; border-radius: calc(8 * var(--p)); }
+.wdSplit .wdMeta { position: absolute; left: calc(574 * var(--p)); top: calc(663 * var(--p)); gap: 0; width: auto; }
+.wdSplit .wdMeta > div, .wdSplit .wdMeta > div:first-child { width: calc(228 * var(--p)); }
+.wdSplit .wdMeta > div:nth-child(2) { width: calc(var(--smw, 230) * var(--p)); }
+.wdSplit .wdMeta > div:last-child { width: auto; }
+.wdSplit .wdMeta dd { white-space: pre; }
+.wdSplit .wdTitleYear { position: absolute; right: 0; top: calc(663 * var(--p)); line-height: 1.19; }
+/* head.height, head.introLh, head.pillGap, head.metaCol (--sh, --sil, --spg, --smw): FEELD 544:5962 is 981 (1047 frame),
+   intro 1.7, pill 14 under it, columns 228 apart. */
+/* Next-project preview of such a page: only the hero shows until it has grown into place. */
+.wdNext .wdTop.isSplit { padding: 0; }
+.wdNext .wdSplit { height: auto; }
+.wdNext .wdSplitFade { opacity: 0; }
+.wdNext:not(.isLeaving) .wdSplitFade { display: none; }
+.wdNext:not(.isLeaving) .wdSplit .wdKv { position: relative; left: auto; width: 44.444%; aspect-ratio: 3 / 2; margin: 0 auto; }
+.wdNext.isLeaving .wdTop.isSplit { padding: calc(127 * var(--p)) calc(42 * var(--p)) 0; }
+.wdNext.isLeaving .wdSplit { height: calc(var(--sh, 880) * var(--p)); }
+.wdNext.isLeaving.isShown .wdSplitFade { opacity: 1; transition: opacity 0.4s ease 0.35s; }
+.wdNext.isLeaving .wdSplit .wdKv { width: calc(782 * var(--p)); margin: 0; border-radius: calc(8 * var(--p)); }
+
 /* Hover thumbnail beside the pointer for Home awards and project rows (preview.js). */
 .awardPreview { position: fixed; left: 0; top: 0; z-index: 30; width: calc(280 * var(--t)); overflow: hidden; pointer-events: none; opacity: 0; scale: 0.85; transition: opacity 0.3s cubic-bezier(0.42, 0, 0.58, 1), scale 0.45s cubic-bezier(0, 0, 0.58, 1); }
 .awardPreview.isOn { opacity: 1; scale: 1; }
@@ -441,6 +472,9 @@ html.isIntro:not(.isIntroOut) :is(.homeKvLine > span, .homeKvLede, .homeKvDown) 
 a.homeInfoFile:hover { color: #fff; }
 
 /* BEYOND THE FRAME (Figma 536:5436): 546 tall, the word at 611 / 144 (Archivo 112.5, 69), the intro at 960 / 263 (437 wide). */
+.homeBeyond { position: relative; height: calc(546 * var(--p)); }
+.home .homeBeyondWord { position: absolute; left: calc(611 * var(--p)); top: calc(144 * var(--p)); color: #fbfbfb; font: 400 calc(69 * var(--p)) / 0.9 var(--font-en); font-stretch: 112.5%; letter-spacing: calc(-3.45 * var(--p)); white-space: nowrap; }
+.home .homeBeyondText { position: absolute; left: calc(960 * var(--p)); top: calc(263 * var(--p)); width: calc(437 * var(--p)); color: #fff; font-size: calc(16 * var(--p)); font-weight: 400; line-height: 1.55; letter-spacing: calc(-0.32 * var(--p)); word-break: normal; }
 
 /* Awards (Figma 492:4313): 352 tall, AWARDS (Helvetica Bold 63) at 42, the list at 614 (784 wide), a rule under each row. */
 .homeAwards { display: flex; align-items: flex-start; justify-content: space-between; height: calc(352 * var(--p)); padding: 0 calc(42 * var(--p)); }
@@ -475,10 +509,10 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .homeAwardsList li:hover .homeAwardTitle, .homeProjectsList li:hover .homeProjectName { translate: calc(16 * var(--p)) 0; }
 }
 @media (min-width: 701px) {
-  :is(.homeInfo, .homeAwards, .homeProjects).isReveal { opacity: 0; transform: translateY(calc(40 * var(--p))); transition: none; }
+  :is(.homeInfo, .homeBeyond, .homeAwards, .homeProjects).isReveal { opacity: 0; transform: translateY(calc(40 * var(--p))); transition: none; }
   /* Menu "About" jumps to #about while the section is still shifted down; land where it will settle. */
   .homeInfo.isReveal:not(.isIn) { scroll-margin-top: calc(40 * var(--p)); }
-  :is(.homeInfo, .homeAwards, .homeProjects).isReveal.isIn { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  :is(.homeInfo, .homeBeyond, .homeAwards, .homeProjects).isReveal.isIn { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 
 :is(a:hover, a:focus-visible) .viewRing { opacity: 1; scale: 1; }
@@ -619,6 +653,20 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .wdNext .wdTop.isTitled .wdKv { width: calc(300 / 393 * 100%); border-radius: 6px; }
   .wdNext.isLeaving .wdTop.isTitled { padding: calc(var(--gnb-h) + 32px) 8px 0; }
   .wdNext.isLeaving .wdTop.isTitled .wdKv { width: auto; margin: 24px 0 0; }
+  /* head.split stacks: text, hero, meta, year */
+  .wdTop.isSplit, .wdNext.isLeaving .wdTop.isSplit { padding: calc(var(--gnb-h) + 32px) 8px 40px; }
+  .wdSplit, .wdNext.isLeaving .wdSplit { display: flex; flex-direction: column; height: auto; }
+  .wdSplit > *, .wdNext.isLeaving .wdSplit .wdKv { position: static; width: auto; }
+  .wdSplitLabel { font-size: 14px; }
+  .wdSplit .wdSplitName { margin-top: 12px; font-size: 32px; }
+  .wdSplitIntro, .wdSplitIntro[lang="ko"] { margin-top: 32px; font-size: 15px; }
+  .wdSplitIntro + .wdSplitIntro { margin-top: 22px; }
+  .wdSplit .wdPill { margin-top: 24px; }
+  .wdSplit .wdKv, .wdNext.isLeaving .wdSplit .wdKv { margin-top: 40px; border-radius: 6px; }
+  .wdSplit .wdMeta { flex-wrap: wrap; gap: 24px 32px; margin-top: 32px; }
+  .wdSplit .wdMeta > div, .wdSplit .wdMeta > div:first-child, .wdSplit .wdMeta > div:nth-child(2) { width: auto; }
+  .wdSplit .wdTitleYear { margin-top: 32px; }
+  .wdNext:not(.isLeaving) .wdSplit .wdKv { width: calc(300 / 393 * 100%); margin: 0 auto; border-radius: 6px; }
 
   /* home: the Figma desktop sections stack in one column */
   .homePill { height: 25px; padding: 0 12px; border-radius: 60px; font-size: 12px; letter-spacing: -0.24px; }
@@ -637,6 +685,10 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .home .homeInfoCol > *, .homeInfoFile { font-size: 16px; letter-spacing: -0.32px; }
   .homeInfoFile { gap: 2px; }
   .homeInfoFile svg { width: 14px; height: 14px; }
+  .homeBeyond { display: flex; flex-direction: column; gap: 32px; height: auto; padding: 0 16px 120px; }
+  .homeBeyond > * { position: static !important; }
+  .home .homeBeyondWord { font-size: calc((100vw - 32px) * 0.085); letter-spacing: -0.05em; }
+  .home .homeBeyondText { width: auto; font-size: 15px; letter-spacing: -0.3px; }
   .homeAwards { flex-direction: column; gap: 24px; height: auto; padding: 0 16px 120px; }
   .home .homeAwardsTitle { width: auto; padding: 12px 0 0; font-size: 40px; letter-spacing: -0.8px; }
   .homeAwardsList { width: 100%; }

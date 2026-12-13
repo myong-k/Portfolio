@@ -474,9 +474,9 @@ html.isIntro:not(.isIntroOut) :is(.homeKvLine > span, .homeKvLede, .homeKvDown) 
 .homeInfoCol > a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .homeInfoFile { display: flex; align-items: center; gap: calc(2 * var(--p)); border-bottom: 0.5px solid #fff; font-weight: 400; }
 .homeInfoFile svg { flex: none; width: calc(16 * var(--p)); height: calc(16 * var(--p)); transform: rotate(180deg); }
-/* CV / cover letter links: text, arrow and underline turn the accent blue on hover. */
+/* CV / cover letter links: text, arrow and underline turn white on hover (user request 2026-12-14, not blue). */
 a.homeInfoFile { transition: color 0.25s ease, border-color 0.25s ease; }
-.home .homeInfoCol > a.homeInfoFile:hover, .home .homeInfoCol > a.homeInfoFile:focus-visible { color: var(--accent); border-color: var(--accent); }
+.home .homeInfoCol > a.homeInfoFile:hover, .home .homeInfoCol > a.homeInfoFile:focus-visible { color: #fff; border-color: #fff; }
 
 /* BEYOND THE FRAME (Figma 592:6594): 463 tall, the word at 611 / 128 (Helvetica 70), the intro at 843 / 263 (560 wide, two paragraphs, Korean breaks per syllable as in Figma). */
 .homeBeyond { position: relative; height: calc(463 * var(--p)); }

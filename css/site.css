@@ -410,6 +410,8 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .awardPreview.isOn { opacity: 1; scale: 1; }
 /* Whole image at its own ratio (no crop). */
 .awardPreview img { display: block; width: 100%; height: auto; }
+/* Project rows show the detail key visual, cropped like the page head (EPI:LOG's photo is wider). */
+.awardPreview.isKv img { aspect-ratio: 782 / 589; object-fit: cover; }
 @media (hover: none) { .awardPreview { display: none; } }
 
 /* --------------------------------------------------------------------------

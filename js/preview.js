@@ -43,6 +43,7 @@
           current.y = target.y = e.clientY;
         }
         img.src = row.dataset.preview;
+        preview.classList.toggle('isKv', 'previewKv' in row.dataset);
         active = true;
         preview.classList.add('isOn');
         if (!frame) frame = requestAnimationFrame(follow);

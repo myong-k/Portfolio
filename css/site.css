@@ -369,7 +369,8 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 /* detail.head.split (Figma Work / EPI:LOG key visual 540:5645): 946 tall from the page top (GNB 80 + 47 + 880 + 19).
    In the 1356 x 880 frame: text 442 wide at 0,295, hero 782 x 589 at 574,0, meta at 574,663 (columns 228 and 230 apart),
    © year right-aligned at 663. The overview section is not rendered. */
-.wdTop.isSplit { padding: calc(127 * var(--p)) calc(42 * var(--p)) calc(19 * var(--p)); }
+/* head.below (--ovb): space under the frame when the Figma body frame has top padding (U+ ONE 492:7351: 19 + 47). */
+.wdTop.isSplit { padding: calc(127 * var(--p)) calc(42 * var(--p)) calc(var(--ovb, 19) * var(--p)); }
 .wdSplit { position: relative; height: calc(var(--sh, 880) * var(--p)); }
 .wdSplitText { position: absolute; left: 0; top: calc(295 * var(--p)); width: calc(442 * var(--p)); color: #fbfbfb; }
 .wdSplitLabel, .wdSplitName { font: 400 calc(17 * var(--p)) / 1.1935 "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-en); font-stretch: normal; letter-spacing: -0.02em; }

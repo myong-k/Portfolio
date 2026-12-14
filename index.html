@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Archivo-Variable-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/campflow/ev-road.jpg?v=f040d76e">
-<link rel="stylesheet" href="css/site.css?v=dca07eff">
+<link rel="preload" as="image" href="assets/nudake/home-kv.jpg?v=d1461c5f">
+<link rel="stylesheet" href="css/site.css?v=6266639e">
 <script>(function(d){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=d.referrer;if(r&&r.indexOf(location.origin+'/')===0)return;d.documentElement.classList.add('isIntro')}catch(e){}})(document)</script>
-<script src="js/site.js?v=9ff19190" defer></script>
-<script src="js/home.js?v=65aa1bdb" defer></script>
+<script src="js/site.js?v=87ac701b" defer></script>
+<script src="js/home.js?v=0a471b0f" defer></script>
 <script src="js/preview.js?v=4a14889d" defer></script>
 </head>
 <body data-page="home" data-root="">
@@ -31,7 +31,7 @@ if(d.fonts&&d.fonts.load)Promise.race([d.fonts.load('900 100px Archivo'),new Pro
   <a class="gnbLogo" href="./" aria-label="MIN K. Home">MIN K.</a>
   <nav class="gnbNav" aria-label="Primary navigation">
     <span class="gnbRole">UX, Visual Designer</span>
-    <a href="#about">About</a>
+    <a href="about/">About</a>
     <a href="work/">Work</a>
     <button type="button" aria-haspopup="dialog" data-inquiry>Contact</button>
   </nav>
@@ -41,7 +41,7 @@ if(d.fonts&&d.fonts.load)Promise.race([d.fonts.load('900 100px Archivo'),new Pro
     <div class="gnbSheetMain">
       <p class="gnbSheetLabel" aria-hidden="true">Menu</p>
       <nav class="gnbSheetNav" aria-label="Menu navigation">
-        <a href="./">Home</a><a href="#about">About</a><a href="work/">Work</a>
+        <a href="./">Home</a><a href="about/">About</a><a href="work/">Work</a>
         <button type="button" data-inquiry>Contact<svg class="gnbSheetArrow" viewBox="0 0 17 17" aria-hidden="true"><path d="M0 8h14.6M8 1l7.4 7L8 15" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></button>
       </nav>
     </div>
@@ -52,15 +52,14 @@ if(d.fonts&&d.fonts.load)Promise.race([d.fonts.load('900 100px Archivo'),new Pro
 <div class="siteLayer">
 <main class="home" data-gnb="dark" data-gnb-start="dark">
   <section class="homeKv" data-gnb="dark">
-    <img src="assets/campflow/ev-road.jpg?v=f040d76e" alt="" style="transform:scaleX(-1)" class="isActive" fetchpriority="high" decoding="async">
+    <img src="assets/nudake/home-kv.jpg?v=d1461c5f" alt="" style="object-position:50% 81%" class="isActive" fetchpriority="high" decoding="async">
+    <img src="assets/campflow/ev-road.jpg?v=f040d76e" alt="" style="transform:scaleX(-1)" loading="lazy" decoding="async">
     <img src="assets/uplus/hero.jpg?v=9343db10" alt="" loading="lazy" decoding="async">
     <img src="assets/feeld/hero.jpg?v=2fbc5a8b" alt="" loading="lazy" decoding="async">
-    <img src="assets/nudake/hero.jpg?v=59884cbc" alt="" loading="lazy" decoding="async">
     <img src="assets/diptyque/tablet-screen.jpg?v=e234a15c" alt="" style="object-position:50% 45%" loading="lazy" decoding="async">
     <img src="assets/montserrat/hero.jpg?v=14dc1f53" alt="" loading="lazy" decoding="async">
-    <h1 class="homeKvTitle" aria-label="MIN K. — Visual &amp; Conceptual Designer"><span class="homeKvLine" style="--x:606;--i:0" aria-hidden="true"><span>UX&amp;VISUAL</span></span><span class="homeKvLine" style="--x:606;--i:1" aria-hidden="true"><span>DESIGNER</span></span></h1>
-    <p class="homeKvLede" lang="ko">끊임없는 도전과 실험을 통해 디자인의 경계를 넓혀가는 디자이너 강민경</p>
-    <a class="homeKvDown" href="#about" aria-label="Scroll to about"><svg viewBox="0 0 29.375 29.375" aria-hidden="true"><path d="M14.6875 24.4792V4.89583M23.2552 15.9115L14.6875 24.4792L6.11979 15.9115" fill="none" stroke="currentColor" stroke-width="1.30556" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h1 class="srOnly">MIN K. — Visual &amp; Conceptual Designer</h1>
+    <p class="homeKvLede" lang="ko"><span>끊임없는 도전과 실험으로 디자인의 영역을 확장하는 UX, 비주얼 디자이너</span> <span>강민경입니다. 익숙한 방식에 질문을 던지며 새로운 가능성을 탐구합니다.</span></p>
   </section>
   <section class="homeInfo" id="about" aria-label="About">
     <p class="homeInfoName"><span>Designer</span><span>KANG MIN KYUNG</span></p>
@@ -72,12 +71,8 @@ if(d.fonts&&d.fonts.load)Promise.race([d.fonts.load('900 100px Archivo'),new Pro
       </div>
     </div>
   </section>
-  <section class="homeBeyond">
-    <h2 class="homeBeyondWord">BEYOND THE FRAME.</h2>
-    <div class="homeBeyondText" lang="ko"><p>끊임없는 도전과 실험으로 디자인의 영역을 확장하는 UX, 비주얼 디자이너 강민경입니다.</p><p>익숙한 방식에 질문을 던지며 새로운 가능성을 탐구합니다. 다양한 관점에서 발견한 아이디어를 저만의 시각 언어로 구체화하고, 매체와 표현 방식에 얽매이지 않는 디자인을 통해 새로운 가치와 의미 있는 경험을 만들어갑니다.</p></div>
-  </section>
   <section class="homeProjects">
-    <h2 class="homeProjectsTitle">Projects</h2>
+    <h2 class="homeProjectsTitle">Works</h2>
     <div class="homeProjectsCol"><h3>Type</h3><ul><li>Web App</li><li>Mobile App</li><li>Poster Design</li><li>Editorial Design</li></ul></div>
     <div class="homeProjectsCol"><h3>Discipline</h3><ul><li>UI Design</li><li>UX Research</li><li>Visual Direction</li><li>Web Development</li></ul></div>
     <ol class="homeProjectsList" data-previews>
@@ -91,14 +86,54 @@ if(d.fonts&&d.fonts.load)Promise.race([d.fonts.load('900 100px Archivo'),new Pro
       <li data-preview="assets/storytelling/kv.jpg?v=e4ed294c" data-preview-kv><a class="homeProjectRow" href="work/storytelling/"><span class="homeProjectNo">08</span><span class="homeProjectName">10 STORYTELLING</span><span class="homeProjectRole">Poster Design</span></a></li>
     </ol>
   </section>
-  <section class="homeAwards">
-    <h2 class="homeAwardsTitle">Awards</h2>
-    <ul class="homeAwardsList" data-previews>
-      <li data-preview="assets/work/epilog.jpg?v=0107aa37"><a class="homeAwardRow" href="work/epilog/"><p class="homeAwardTitle" lang="ko">제32회 커뮤니케이션 디자인 국제 어워드 입선 수상</p><p class="homeAwardDesc" lang="ko">[에필:로그] 자기주도형 웰다잉 플랫폼 서비스<br>UXUI / 웹사이트 디자인</p></a></li>
-      <li data-preview="assets/work/feeld.jpg?v=11c9ce66"><a class="homeAwardRow" href="work/feeld/"><p class="homeAwardTitle" lang="ko">2026 계원예술조형제 졸업작품 FEELD 최우수작</p><p class="homeAwardDesc" lang="ko">인터랙티브 미디어 아트<br>Visual Direct &amp; Design</p></a></li>
-      <li><div class="homeAwardRow"><p class="homeAwardTitle" lang="ko">2024 인하대학교 디자인 실기대회 금상 수상</p><p class="homeAwardDesc" lang="ko">‘안전함’ 을 주제로 한 디자인 실기</p></div></li>
-      <li data-preview="assets/work/storytelling.jpg?v=936e16ea"><a class="homeAwardRow" href="work/storytelling/"><p class="homeAwardTitle" lang="ko">2026 한·중대학생 국제학생교류전 작품 출품</p><p class="homeAwardDesc" lang="ko">[OUT OF ALIGNMENT] 포스터 디자인</p></a></li>
-    </ul>
+  <section class="homeSelected">
+    <h2 class="homeSelectedTitle">Selected Work</h2>
+    <div class="workGrid workGrid2">
+      <div class="workColumn"><a class="workCard" id="campflow" style="--i:4" data-slug="campflow" data-cats="UI/UX" href="work/campflow/">
+    <div class="workThumb">
+      <img src="assets/work/campflow.jpg?v=26b2f0b5" alt="CAMPFLOW 로고와 A Flowing Journey 문구, 어두운 배경의 전기 SUV" loading="lazy" decoding="async">
+      <span class="viewRing" aria-hidden="true">View</span>
+    </div>
+    <div class="workMeta">
+      <strong>CAMPFLOW, 2026</strong>
+      <span>Automotive HMI, Mobility UX, Cluster Design</span>
+      <div class="workBadges"><span>UXUI</span></div>
+    </div>
+  </a>
+<a class="workCard" id="feeld" style="--i:6" data-slug="feeld" data-cats="Visual" href="work/feeld/">
+    <div class="workThumb">
+      <img src="assets/work/feeld.jpg?v=11c9ce66" alt="어두운 전시 공간에 FEELD 로고가 뜬 미디어 월" loading="lazy" decoding="async">
+      <span class="viewRing" aria-hidden="true">View</span>
+    </div>
+    <div class="workMeta">
+      <strong>FEELD, 2026</strong>
+      <span>Visual Direction &amp; Design, Team Project</span>
+      <div class="workBadges"><span>Visual</span></div>
+    </div>
+  </a></div>
+      <div class="workColumn"><a class="workCard" id="nudake" style="--i:5" data-slug="nudake" data-cats="Visual" href="work/nudake/">
+    <div class="workThumb">
+      <img src="assets/work/nudake.jpg?v=33f7f1fa" alt="빨간 옷을 입은 사람이 NUDAKE 크리스마스 카드 봉투를 열어보는 모습" loading="lazy" decoding="async">
+      <span class="viewRing" aria-hidden="true">View</span>
+    </div>
+    <div class="workMeta">
+      <strong>NUDAKE, 2026</strong>
+      <span>Brand Campaign, Visual Design</span>
+      <div class="workBadges"><span>Visual</span></div>
+    </div>
+  </a>
+<a class="workCard" id="uplus" style="--i:7" data-slug="uplus" data-cats="UI/UX" href="work/uplus/">
+    <div class="workThumb">
+      <img src="assets/work/uplus.jpg?v=5a3fbd47" alt="Visible Connection — U+ one 앱 리디자인" loading="lazy" decoding="async">
+      <span class="viewRing" aria-hidden="true">View</span>
+    </div>
+    <div class="workMeta">
+      <strong>U+ ONE, 2026</strong>
+      <span>UXUI Redesign, Mobile App, Icon Renewal</span>
+      <div class="workBadges"><span>UXUI</span></div>
+    </div>
+  </a></div>
+    </div>
   </section>
   <div class="awardPreview" aria-hidden="true"><img alt=""></div>
 </main>

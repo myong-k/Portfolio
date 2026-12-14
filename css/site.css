@@ -124,13 +124,13 @@ body[data-page="work"] .gnb::before {
 /* --------------------------------------------------------------------------
    Work index
    -------------------------------------------------------------------------- */
-/* Figma "최종" Work (492:4188): Helvetica throughout, 42 side margins, tabs right under the 80 GNB. The Figma Main
-   frame is a fixed 3091 tall (pb 120) and the last meta runs 39 past its padding, so the footer starts 81 below the grid. */
-.work { min-height: 100vh; background: var(--bg); color: #fff; padding: calc(80 * var(--t)) calc(42 * var(--t)) calc(81 * var(--t)); font-family: var(--font-hv); font-stretch: 100%; cursor: default; }
-.work a { color: inherit; text-decoration: none; }
+/* Figma "최종" Work (492:4188): Helvetica throughout, 42 side margins, tabs right under the 80 GNB, WORKS title 118 (2026-12-15). The Figma Main
+   frame is a fixed 3091 tall, so the footer starts 58 below the grid (y 3171, page 3938 as in Figma). */
+.work { min-height: 100vh; background: var(--bg); color: #fff; padding: calc(80 * var(--t)) calc(42 * var(--t)) calc(58 * var(--t)); font-family: var(--font-hv); font-stretch: 100%; cursor: default; }
+:is(.work, .homeSelected) a { color: inherit; text-decoration: none; }
 
-.workTabs { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: calc(12 * var(--t)); height: calc(241 * var(--t)); margin-bottom: calc(90 * var(--t)); padding: calc(40 * var(--t)) calc(10 * var(--t)) calc(20 * var(--t)); }
-.workTitle { margin: 0; color: #fff; font-size: calc(108 * var(--t)); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; }
+.workTabs { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: calc(12 * var(--t)); height: calc(263 * var(--t)); margin-bottom: calc(90 * var(--t)); padding: calc(40 * var(--t)) calc(10 * var(--t)) calc(20 * var(--t)); }
+.workTitle { margin: 0; color: #fff; font-size: calc(118 * var(--t)); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; }
 /* Tabs: 66 x 25 outline pills, 12 apart (Figma "Menu pill"). The selected one is filled, as on hover. */
 .workTabsLine { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--t)); padding-top: calc(1 * var(--t)); }
 .workTab { display: inline-flex; }
@@ -437,25 +437,17 @@ span.wdPill:hover { background: none; color: #fff; }
 .homeKv > img.isActive { opacity: 1; }
 .homeKv::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.4); pointer-events: none; } /* 40% (Figma 20%): user asked for darker photos so the title reads */
 .homeKv::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: calc(270 * var(--p)); background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0)); pointer-events: none; }
-/* Title lines at Figma x (--x), tops 202 / 318; the lede ends at x 1103, top 431. Scroll-down circle (47) centred at 812. */
-.home .homeKvTitle { position: absolute; inset: 0; z-index: 2; margin: 0; pointer-events: none; }
-.homeKvLine { position: absolute; left: calc(var(--x) * var(--p)); top: calc((202 + var(--i) * 116) * var(--p)); display: block; overflow: clip; color: #fff; font: 400 calc(112 * var(--p)) / 1.15 var(--font-hv); letter-spacing: calc(-3.36 * var(--p)); white-space: nowrap; }
-.homeKvLine > span { display: block; animation: homeLineIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--i) * 0.1s) both; }
-.home .homeKvLede { position: absolute; right: calc(337 * var(--p)); top: calc(431 * var(--p)); z-index: 2; color: #fff; font-size: calc(18 * var(--p)); font-weight: 500; line-height: 1.8; letter-spacing: calc(-0.36 * var(--p)); text-align: right; white-space: nowrap; animation: homeFadeIn 1s ease 0.6s both; }
-@keyframes homeLineIn { from { transform: translateY(105%); } }
-.homeKvDown { position: absolute; left: calc(50% - 23 * var(--p)); top: calc(812 * var(--p)); z-index: 2; display: block; width: calc(47 * var(--p)); height: calc(47 * var(--p)); border: max(0.653px, calc(0.653 * var(--p))) solid rgba(251, 251, 251, 0.51); border-radius: 50%; color: rgba(251, 251, 251, 0.51); animation: homeFadeIn 1s ease 0.9s both; transition: border-color 0.3s ease, color 0.3s ease; }
-.homeKvDown svg { position: absolute; left: calc(8.486 * var(--p)); top: calc(9.139 * var(--p)); width: calc(29.375 * var(--p)); height: calc(29.375 * var(--p)); }
-.homeKvDown:hover, .homeKvDown:focus-visible { border-color: #fbfbfb; color: #fbfbfb; }
-@media (hover: hover) { .homeKvDown:hover svg { animation: homeDownNudge 0.9s cubic-bezier(0.22, 1, 0.36, 1); } }
-@keyframes homeDownNudge { 40% { transform: translateY(18%); } }
+/* Intro copy (Figma 524:5327): left 42, top 623, 460 wide, Pretendard Medium 16 / 1.6, the two Figma lines. */
+.home .homeKvLede { position: absolute; left: calc(42 * var(--p)); top: calc(623 * var(--p)); z-index: 2; width: calc(460 * var(--p)); margin: 0; color: #fff; font-size: calc(16 * var(--p)); font-weight: 500; line-height: 1.6; letter-spacing: calc(-0.32 * var(--p)); white-space: nowrap; animation: homeFadeIn 1s ease 0.6s both; }
+.homeKvLede > span { display: block; }
 /* Entry motion (templates.mjs INTRO): a #111 cover with MIN K. that lifts away. Hidden unless html.isIntro.
-   The key visual title waits under the cover and rises as it lifts (.isIntroOut). */
+   The key visual copy waits under the cover and fades in as it lifts (.isIntroOut). */
 .siteIntro { display: none; }
 html.isIntro { overflow: hidden; }
 html.isIntro .siteIntro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: #111; color: #fff; }
 .siteIntroMark { display: flex; margin: 0; overflow: clip; white-space: pre; font: 900 min(calc(120 * var(--t)), calc((100vw - 48px) / 4.2)) / 1.35 var(--font-en); font-stretch: 125%; letter-spacing: -0.02em; }
 .siteIntroText { display: inline-block; opacity: 0; will-change: transform; }
-html.isIntro:not(.isIntroOut) :is(.homeKvLine > span, .homeKvLede, .homeKvDown) { animation-play-state: paused; }
+html.isIntro:not(.isIntroOut) .homeKvLede { animation-play-state: paused; }
 @keyframes homeFadeIn { from { opacity: 0; } }
 
 /* Designer info (Figma 536:1970): 45 below the key visual, 476 tall. DESIGNER / name at 958 / 1186, top 202;
@@ -479,11 +471,6 @@ html.isIntro:not(.isIntroOut) :is(.homeKvLine > span, .homeKvLede, .homeKvDown) 
 a.homeInfoFile { transition: color 0.25s ease, border-color 0.25s ease; }
 .home .homeInfoCol > a.homeInfoFile:hover, .home .homeInfoCol > a.homeInfoFile:focus-visible { color: #fff; border-color: #fff; }
 
-/* BEYOND THE FRAME (Figma 592:6594): 463 tall, the word at 611 / 128 (Helvetica 70), the intro at 843 / 263 (560 wide, two paragraphs, Korean breaks per syllable as in Figma). */
-.homeBeyond { position: relative; height: calc(463 * var(--p)); }
-.home .homeBeyondWord { position: absolute; left: calc(611 * var(--p)); top: calc(128 * var(--p)); color: #fbfbfb; font: 400 calc(70 * var(--p)) / 0.9 var(--font-hv); font-stretch: 100%; letter-spacing: calc(-3.5 * var(--p)); white-space: nowrap; }
-.home .homeBeyondText { position: absolute; left: calc(843 * var(--p)); top: calc(263 * var(--p)); width: calc(560 * var(--p)); color: #fff; font-size: calc(16 * var(--p)); font-weight: 400; line-height: 1.55; letter-spacing: calc(-0.32 * var(--p)); word-break: break-all; }
-.homeBeyondText p { margin: 0; }
 
 /* Awards (Figma 492:4313): 352 tall, AWARDS (Helvetica Bold 63) at 42, the list at 614 (784 wide), a rule under each row. */
 .homeAwards { display: flex; align-items: flex-start; justify-content: space-between; height: calc(352 * var(--p)); padding: 0 calc(42 * var(--p)); }
@@ -498,6 +485,32 @@ a.homeInfoFile { transition: color 0.25s ease, border-color 0.25s ease; }
 .home .homeAwardDesc { padding: calc(3 * var(--p)) 0; color: rgba(255, 255, 255, 0.5); font-weight: 400; line-height: calc(25 * var(--p)); letter-spacing: calc(-0.34 * var(--p)); transition: color 0.3s cubic-bezier(0, 0, 0.58, 1); }
 a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
+/* About (Figma "최종" About 492:4427, 2026-12-15). The page reuses the Home awards rows. Tops add the 80 GNB above 592:6594. */
+.aboutHead { position: relative; height: calc(781 * var(--p)); }
+.home .aboutName { position: absolute; left: calc(41 * var(--p)); top: calc(258 * var(--p)); color: #2478ff; font: 700 calc(88.331 * var(--p)) / 0.9 var(--font-en); font-stretch: 112.5%; letter-spacing: calc(-4.4166 * var(--p)); white-space: nowrap; }
+.home .aboutIntro { position: absolute; left: calc(615 * var(--p)); top: calc(258 * var(--p)); width: calc(789 * var(--p)); color: #fff; font-size: calc(23 * var(--p)); font-weight: 500; line-height: 1.55; letter-spacing: calc(-0.46 * var(--p)); }
+.aboutContact, .aboutFiles { position: absolute; top: calc(575 * var(--p)); margin: 0; color: #fff; }
+.aboutContact { left: calc(617 * var(--p)); width: calc(314 * var(--p)); }
+.aboutFiles { left: calc(1072 * var(--p)); }
+.aboutRow { display: flex; align-items: flex-start; gap: calc(46 * var(--p)); }
+.aboutRow dt, .aboutRow dd { margin: 0; font-size: calc(13 * var(--p)); line-height: calc(18 * var(--p)); white-space: nowrap; }
+.aboutRow dt { flex: none; width: calc(59 * var(--p)); font-family: var(--font-hv); font-stretch: 100%; letter-spacing: calc(-0.26 * var(--p)); text-transform: uppercase; }
+.aboutRow dd { font-family: var(--font-ko); font-weight: 400; letter-spacing: calc(0.26 * var(--p)); }
+.aboutRow dd a { color: #fff; text-decoration: none; }
+.aboutRow dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.aboutRow dd a.isLight { display: block; font-weight: 300; line-height: 0.9; letter-spacing: calc(-0.26 * var(--p)); }
+.aboutFiles .aboutRow { gap: calc(39 * var(--p)); }
+.aboutFiles .aboutRow:first-child { align-items: center; }
+.aboutFiles .aboutRow dt { width: calc(57 * var(--p)); letter-spacing: calc(0.26 * var(--p)); }
+.about .aboutFiles .homeInfoFile { color: #e7e7e7; font-size: calc(13 * var(--p)); font-weight: 400; line-height: 0.9; letter-spacing: calc(-0.26 * var(--p)); }
+.about .aboutFiles .homeInfoFile svg { width: calc(13 * var(--p)); height: calc(13 * var(--p)); }
+.about .aboutFiles a.homeInfoFile:hover, .about .aboutFiles a.homeInfoFile:focus-visible { color: #fff; }
+/* Awards (492:4313): 120 above, 484 tall; rows are Pretendard Medium 17 / Regular 15 with #5c5c5c lines. */
+.about .homeAwards { height: calc(484 * var(--p)); padding-top: calc(120 * var(--p)); box-sizing: border-box; }
+.about .homeAwardsList li { border-bottom-color: #5c5c5c; }
+.about .homeAwardTitle { width: calc(456 * var(--p)); font-weight: 500; }
+.about .homeAwardDesc { font-size: calc(15 * var(--p)); letter-spacing: calc(-0.3 * var(--p)); }
+
 /* Projects: title at 154, Type / Discipline columns at 42 / 271, numbered list at 614 (784 wide) from 270. */
 .homeProjects { position: relative; height: calc(877 * var(--p)); }
 .home .homeProjectsTitle { position: absolute; left: calc(42 * var(--p)); top: calc(154 * var(--p)); color: #fbfbfb; font: 700 calc(63 * var(--p)) / 0.9 var(--font-hv); letter-spacing: calc(-3.15 * var(--p)); text-transform: uppercase; white-space: nowrap; }
@@ -511,6 +524,9 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .homeProjectNo, .homeProjectName { font: 400 calc(20 * var(--p)) / 0.9 var(--font-hv); letter-spacing: calc(-1 * var(--p)); white-space: nowrap; transition: color 0.3s cubic-bezier(0, 0, 0.58, 1); }
 .homeProjectName { transition: color 0.3s cubic-bezier(0, 0, 0.58, 1), translate 0.45s cubic-bezier(0, 0, 0.58, 1); }
 .homeProjectRole { font: 400 calc(15 * var(--p)) / 0.9 var(--font-ko); letter-spacing: calc(-0.3 * var(--p)); white-space: nowrap; }
+/* SELECTED WORK (Figma "Grid" 618:3821): 91 top and bottom, 42 sides, title 63 then 106 to the Work cards (1635 tall). */
+.homeSelected { padding: calc(91 * var(--p)) calc(42 * var(--p)); }
+.home .homeSelectedTitle { margin: 0 0 calc(106 * var(--p)); color: #fbfbfb; font: 700 calc(63 * var(--p)) / 0.9 var(--font-hv); letter-spacing: calc(-3.15 * var(--p)); text-transform: uppercase; white-space: nowrap; }
 /* Hover: the row turns white (user asked, was blue) and slides, the others fade, a thumbnail follows the pointer (preview.js). */
 @media (hover: hover) and (pointer: fine) {
   :is(.homeAwardsList, .homeProjectsList):hover > li:not(:hover) { opacity: 0.35; }
@@ -518,10 +534,10 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .homeAwardsList li:hover .homeAwardTitle, .homeProjectsList li:hover .homeProjectName { translate: calc(16 * var(--p)) 0; }
 }
 @media (min-width: 701px) {
-  :is(.homeInfo, .homeBeyond, .homeAwards, .homeProjects).isReveal { opacity: 0; transform: translateY(calc(40 * var(--p))); transition: none; }
+  :is(.homeInfo, .homeAwards, .homeProjects, .homeSelected).isReveal { opacity: 0; transform: translateY(calc(40 * var(--p))); transition: none; }
   /* Menu "About" jumps to #about while the section is still shifted down; land where it will settle. */
   .homeInfo.isReveal:not(.isIn) { scroll-margin-top: calc(40 * var(--p)); }
-  :is(.homeInfo, .homeBeyond, .homeAwards, .homeProjects).isReveal.isIn { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  :is(.homeInfo, .homeAwards, .homeProjects, .homeSelected).isReveal.isIn { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 
 :is(a:hover, a:focus-visible) .viewRing { opacity: 1; scale: 1; }
@@ -681,11 +697,8 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   /* home: the Figma desktop sections stack in one column */
   .homePill { height: 25px; padding: 0 12px; border-radius: 60px; font-size: 12px; letter-spacing: -0.24px; }
   .homeKv { height: 100svh; }
-  .home .homeKvTitle { inset: auto 16px auto; top: 26svh; display: flex; flex-direction: column; }
-  .homeKvLine { position: static; font-size: calc((100vw - 32px) / 6.6); letter-spacing: -0.03em; }
-  .home .homeKvLede { left: 16px; right: 16px; top: auto; bottom: 96px; font-size: 14px; letter-spacing: -0.28px; text-align: left; white-space: normal; word-break: keep-all; }
-  .homeKvDown { left: calc(50% - 22px); top: auto; bottom: 20px; width: 44px; height: 44px; border-width: 0.653px; }
-  .homeKvDown svg { left: 7.5px; top: 8px; width: 28px; height: 28px; }
+  .home .homeKvLede { left: 16px; right: 16px; top: auto; bottom: 64px; width: auto; font-size: 14px; letter-spacing: -0.28px; white-space: normal; word-break: keep-all; }
+  .homeKvLede > span { display: inline; }
   .homeInfo { display: flex; flex-direction: column; gap: 40px; height: auto; margin-top: 0; padding: 100px 16px 64px; }
   .homeInfo > * { position: static !important; }
   .home .homeInfoName { justify-content: space-between; gap: 16px; font-size: 22px; letter-spacing: -1.1px; }
@@ -695,11 +708,6 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .home .homeInfoCol > *, .homeInfoFile { font-size: 16px; letter-spacing: -0.32px; }
   .homeInfoFile { gap: 2px; }
   .homeInfoFile svg { width: 14px; height: 14px; }
-  .homeBeyond { display: flex; flex-direction: column; gap: 32px; height: auto; padding: 0 16px 120px; }
-  .homeBeyond > * { position: static !important; }
-  .home .homeBeyondWord { font-size: calc((100vw - 32px) * 0.1); letter-spacing: -0.05em; }
-  /* Same four lines as Figma 592:6616: the 560 box scaled to the column, so the type scales with it. */
-  .home .homeBeyondText { width: auto; font-size: calc((100vw - 32px) * 16 / 560); letter-spacing: -0.02em; }
   .homeAwards { flex-direction: column; gap: 24px; height: auto; padding: 0 16px 120px; }
   .home .homeAwardsTitle { width: auto; padding: 12px 0 0; font-size: 40px; letter-spacing: -0.8px; }
   .homeAwardsList { width: 100%; }
@@ -716,6 +724,20 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .homeProjectNo, .homeProjectName { font-size: 16px; letter-spacing: -0.5px; }
   .homeProjectName { white-space: normal; }
   .homeProjectRole { font-size: 13px; letter-spacing: -0.26px; }
+  .homeSelected { padding: 0 16px 120px; }
+  .home .homeSelectedTitle { margin-bottom: 40px; font-size: 40px; letter-spacing: -2px; }
+  .aboutHead { display: flex; flex-direction: column; gap: 40px; height: auto; padding: 120px 16px 100px; }
+  .aboutHead > * { position: static !important; width: auto !important; }
+  .home .aboutName { font-size: min(88px, calc((100vw - 32px) / 3.6)); letter-spacing: -0.05em; }
+  .home .aboutIntro { font-size: 17px; letter-spacing: -0.34px; }
+  .home .aboutIntro br { display: none; }
+  .aboutRow, .aboutFiles .aboutRow { gap: 24px; }
+  .aboutRow dt, .aboutRow dd { font-size: 14px; line-height: 22px; letter-spacing: 0; }
+  .aboutRow dt, .aboutFiles .aboutRow dt { width: 72px; }
+  .aboutRow dd a.isLight { line-height: 22px; letter-spacing: 0; }
+  .about .aboutFiles .homeInfoFile { font-size: 14px; letter-spacing: 0; }
+  .about .aboutFiles .homeInfoFile svg { width: 13px; height: 13px; }
+  .about .homeAwards { height: auto; padding-top: 0; }
 
   /* work */
   .workTitle { font-size: 56px; }
@@ -736,7 +758,7 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .homeKvLine > span, .homeKvLede, .homeKvDown { animation: none; }
+  .homeKvLede { animation: none; }
 }
 
 /* --------------------------------------------------------------------------

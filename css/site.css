@@ -85,8 +85,6 @@ button { font-stretch: inherit; }
   background: var(--gnb-bg); color: var(--gnb-fg);
   transition: background-color 0.25s ease, color 0.25s ease, opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Home: the menu bar stays hidden until the page is scrolled a little (site.js .isTop). */
-.gnb.isTop:not(:focus-within) { opacity: 0; transform: translate3d(0, -100%, 0); pointer-events: none; }
 .gnb.isLight { --gnb-bg: #fff; --gnb-fg: #323232; --gnb-logo: #171010; }
 .gnb.isLeaving { transform: translate3d(0, calc((1 - var(--gnb-p, 1)) * -20 * var(--t)), 0); opacity: var(--gnb-o, 1); transition: background-color 0.25s ease, color 0.25s ease; }
 .gnb.isGone { pointer-events: none; }

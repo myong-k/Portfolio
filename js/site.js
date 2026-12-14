@@ -27,7 +27,6 @@
   const menuButton = gnb.querySelector('.gnbMenuButton');
   let open = false;
   let dark = null;
-  const isHome = document.body.dataset.page === 'home';
   let frame = 0;
 
   function update() {
@@ -54,8 +53,6 @@
     gnb.classList.toggle('isLight', !dark);
     gnb.classList.toggle('isLeaving', v < 1);
     gnb.classList.toggle('isGone', v === 0);
-    // Home: hidden over the top of the key visual, shown once the page is scrolled a little.
-    gnb.classList.toggle('isTop', isHome && scrollY < 40 && !open);
     if (v === 0) gnb.setAttribute('aria-hidden', 'true');
     else gnb.removeAttribute('aria-hidden');
     if (v === 0 && open) setOpen(false);

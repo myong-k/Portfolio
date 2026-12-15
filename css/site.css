@@ -312,7 +312,8 @@ html.isInquiryOpen { overflow: hidden; }
 .wdNext.isEnd .wdNextLink:hover ~ .wdTop .wdKv > img { transform: none; }
 .wdNextShade { position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.6); pointer-events: none; transition: background 0.7s ease, opacity 0.5s ease; }
 .wdNext.isEnd .wdNextShade { background: rgba(0, 0, 0, 0.2); }
-.wdNextLabel { position: absolute; left: 50%; top: 50%; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--t)); width: 100%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; transition: opacity 0.4s ease; }
+/* Figma Next key visual (492:6709, 646:2543): Helvetica 12 / 32, -4%. */
+.wdNextLabel { font-family: var(--font-hv); font-stretch: normal; position: absolute; left: 50%; top: 50%; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--t)); width: 100%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; transition: opacity 0.4s ease; }
 .wdNextLabel small { font-size: calc(12 * var(--t)); line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; }
 .wdNextLabel strong { font-size: calc(32 * var(--t)); font-weight: 400; line-height: 1.25; letter-spacing: -0.04em; text-transform: uppercase; }
 html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixed preview */
@@ -320,6 +321,8 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .wdNext.isLeaving .wdHead { display: block; opacity: 0; }
 .wdNext.isLeaving .wdKv { width: calc(100% - calc(24 * var(--t))); margin: calc(47 * var(--p)) calc(12 * var(--t)) 0; border-radius: calc(8 * var(--t)); transition: none; transform: none; }
 .wdNext.isLeaving .wdKv > img { transition: none; transform: none; }
+/* detail.nextImg (FEELD): the Figma next-card crop over the hero; it fades out while the card grows into the hero. */
+.wdNext.isLeaving .wdKv > img.wdNextCard { opacity: 0; transition: opacity 0.5s ease; }
 .wdNext.isLeaving .wdNextShade, .wdNext.isLeaving .wdNextLabel { opacity: 0; }
 .wdNext.isLeaving.isShown .wdHead { opacity: 1; transition: opacity 0.4s ease 0.35s; }
 /* detail.head (Figma "최종" Work / 10 STORYTELLING 492:7146): title row 117 from the top, rule at 129.94, hero 1356 x 815 at 195,

@@ -22,3 +22,6 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 @keyframes flowon{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes flowout{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Figma 492:4693 / 492:4782 / 492:4882 home indicator: #303030 (the original prototype draws it in #F3F5F8) */
+html .home{background:#303030} /* html: stage.css loads before phone.css */

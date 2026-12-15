@@ -305,7 +305,7 @@ html.isInquiryOpen { overflow: hidden; }
 
 /* detail.nextBelow (--nb): space under the next-project card when Figma's is not 120 (EPI:LOG 492:6707: 240). */
 .wdNext { position: relative; padding: 0 0 calc(var(--nb, 120) * var(--p)); color: #fff; }
-/* detail.nextCount (EPI:LOG 492:6707): cards stacked with no gap; only the last one has the space under it. */
+/* detail.nextCount (none now): cards stacked with no gap; only the last one has the space under it. */
 .wdNext.isStacked { padding-bottom: 0; }
 .wdNextLink { position: absolute; inset: 0; z-index: 2; display: block; }
 .wdNext .wdHead { display: none; }

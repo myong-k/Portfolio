@@ -52,6 +52,8 @@
    - A stage with data-pin switches a (normal) -> b (warning) once its display's middle passes the middle of the screen:
      drive v1 -> v2 (high-speed driving), camp v3 -> v4 (heater + fan overuse). Scrolling back returns to a.
      (The showing site pins the display for one screen; here the Figma layout stays in place.)
+   - A stage with data-auto="A,B" switches by time instead: while it is on screen, A ms in a, then B ms in b, and again.
+     It starts over from a each time it comes back on screen. Not with reduced motion (it stays in a).
    - Phone frames load one screen ahead and run their own reveal and interactions.
    - SHAPE card: the 12 icons are drawn one after another, 2.6 s each, only while the card is visible. */
 (() => {
@@ -89,16 +91,38 @@
   const tell = (o) => post(o, { cf: o.vis && !document.hidden ? 'play' : 'pause' });
   pins.forEach((p) => { p.live = lives.find((o) => p.z.contains(o.el)) || null; if (p.live) p.live.pin = p; });
   const tellState = (o) => { if (o && o.pin) post(o, { cf: 'state', v: STV[o.pin.kind][o.pin.st] }); };
+  const setSt = (p, st) => {
+    if (st === p.st) return;
+    p.st = st;
+    p.z.dataset.st = st;
+    tellState(p.live);
+  };
+  pins.filter((p) => p.z.dataset.auto).forEach((p) => {
+    p.auto = true;
+    if (RM || !IO) return;
+    const [A, B] = p.z.dataset.auto.split(',').map(Number);
+    let timer = 0, on = false, seen = false;
+    const tick = () => { setSt(p, p.st === 'a' ? 'b' : 'a'); timer = setTimeout(tick, p.st === 'a' ? A : B); };
+    const run = (go) => {
+      if (go === on) return;
+      on = go;
+      clearTimeout(timer);
+      if (go) timer = setTimeout(tick, p.st === 'a' ? A : B);
+    };
+    new IntersectionObserver((es) => {
+      seen = es[0].isIntersecting;
+      if (!seen) setSt(p, 'a');
+      run(seen && !document.hidden);
+    }, { threshold: 0.35 }).observe(p.live ? p.live.el : p.z);
+    document.addEventListener('visibilitychange', () => run(seen && !document.hidden));
+  });
   function pinScroll() {
     pins.forEach((p) => {
+      if (p.auto) return;
       // Decide on the display itself so both states are seen while it is fully on screen.
       const r = (p.live ? p.live.el : p.z).getBoundingClientRect();
       if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
-      const st = r.top + r.height / 2 < innerHeight / 2 ? 'b' : 'a';
-      if (st === p.st) return;
-      p.st = st;
-      p.z.dataset.st = st;
-      tellState(p.live);
+      setSt(p, r.top + r.height / 2 < innerHeight / 2 ? 'b' : 'a');
     });
   }
   if (pins.length) {

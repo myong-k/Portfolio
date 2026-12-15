@@ -821,6 +821,11 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .cfStageText.isNote.is-h { font-size: calc(30.888 * var(--p)); line-height: 1.24; font-weight: 500; color: #f3f5f8; }
 .workDetailPage.isCopyHv .cfStageText.isNote.is-h:not([lang="ko"]) { font-family: var(--font-ko); font-weight: 500; }
 .cfStageText.isNote.is-p { font-size: calc(13.728 * var(--p)); line-height: 1.4; font-weight: 400; white-space: normal; word-break: normal; }
+/* Notes with a state-b text (stage data-auto): both texts share one grid cell, the other one fades out. */
+.cfStageText.hasAlt { display: grid; }
+.cfStageText.hasAlt > span { grid-area: 1 / 1; transition: opacity 0.6s ease, visibility 0s linear 0s; }
+.cfStageText.hasAlt > .cfStB, [data-st="b"] .cfStageText.hasAlt > .cfStA { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+[data-st="b"] .cfStageText.hasAlt > .cfStB { opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0s linear 0s; }
 
 /* Reveal once on entering the viewport (showing site data-rv: up / slide-l, 18rem at 1920) */
 .cfJs [data-cfrv] { transition: opacity .6s var(--ease), transform .7s var(--ease); }

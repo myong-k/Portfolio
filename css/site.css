@@ -388,7 +388,7 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .wdSplit .wdMeta > div:last-child { width: auto; }
 .wdSplit .wdMeta dd { white-space: pre; }
 .wdSplit .wdTitleYear { position: absolute; right: 0; top: calc(663 * var(--p)); line-height: 1.19; }
-/* head.height, head.introLh, head.pillGap, head.metaCol (--sh, --sil, --spg, --smw): FEELD 544:5962 is 981 (1047 frame),
+/* head.height, head.introLh, head.pillGap, head.metaCol (--sh, --sil, --spg, --smw): FEELD 544:5962 is 916 (982 frame),
    intro 1.7, pill 14 under it, columns 228 apart. */
 /* Next-project preview of such a page: only the hero shows until it has grown into place. */
 .wdNext .wdTop.isSplit { padding: 0; }

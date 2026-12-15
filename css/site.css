@@ -107,8 +107,9 @@ body[data-page="work"] .gnb::before {
 
 
 /* Figma GNB (492:8960 Default, 2026-12-13): logo at y 24; grey "UX, VISUAL DESIGNER", ABOUT, WORK, CONTACT in
-   Helvetica 16 at y 25, spread over a 784 box that ends 42 from the right edge. */
-.gnbNav { position: absolute; right: calc(42 * var(--t)); top: calc(25 * var(--t)); display: flex; align-items: flex-start; justify-content: space-between; width: calc(784 * var(--t)); }
+   Helvetica 16 at y 25, spread over a 784 box that ends 42 from the right edge. Chrome draws Helvetica with line-height 1
+   one px higher than Figma does, so the box sits at 26 (glyphs measured against the Figma render, 2026-12-16). */
+.gnbNav { position: absolute; right: calc(42 * var(--t)); top: calc(26 * var(--t)); display: flex; align-items: flex-start; justify-content: space-between; width: calc(784 * var(--t)); }
 .gnbNav a, .gnbNav button, .gnbRole {
   display: block; height: calc(16 * var(--t)); margin: 0; padding: 0; border: 0; background: none; color: inherit;
   font: 400 calc(16 * var(--t)) / 1 var(--font-hv); font-stretch: 100%;
@@ -166,7 +167,8 @@ body[data-page="work"] .gnb::before {
   .workCover { opacity: 1; }
 }
 .workMeta { display: flex; flex-direction: column; align-items: flex-start; gap: 0; width: 100%; min-width: 0; padding-top: calc(12 * var(--t)); }
-.workMeta strong, .workMeta > span { display: block; max-width: calc(620 / 672 * 100%); margin: 0; font-size: calc(14 * var(--t)); font-weight: 400; line-height: 1.35; letter-spacing: -0.02em; }
+.workMeta strong, .workMeta > span { display: block; max-width: calc(620 / 672 * 100%); margin: 0; font-size: calc(14 * var(--t)); font-weight: 400; line-height: calc(19 * var(--t)); letter-spacing: -0.02em; }
+/* Figma lines are 19 tall (title y 12, tags y 31, badges y 50, Meta 76); 1.35 gave 18.9 and the rows drifted 1px by the last card. */
 .workMeta strong { color: #fff; }
 .workMeta > span { color: #fff; opacity: 0.5; }
 /* Badges: 18 tall outline (white 50%), 8 radius, 8 apart (Figma "Badge"). */
@@ -206,10 +208,11 @@ img.coverLogo { position: absolute; left: 50%; z-index: 1; display: block; heigh
   position: absolute; left: calc(1318 * var(--f)); top: calc(669 * var(--f));
   width: calc(48 * var(--f)); height: calc(48 * var(--f)); margin: 0; padding: 0;
   border: max(0.667px, calc(0.667 * var(--f))) solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.3s ease-out, color 0.3s ease-out, border-color 0.3s ease-out;
 }
 .siteFooterTop svg { position: absolute; left: calc(8.667 * var(--f)); top: calc(8.667 * var(--f)); width: calc(30 * var(--f)); height: calc(30 * var(--f)); }
-.siteFooterTop:hover { background: #fff; color: #111; border-color: #fff; }
+/* Figma hover variant (1:526, Smart animate 0.3s ease-out): white fill, #909090 ring, dark arrow. */
+.siteFooterTop:hover { background: #fff; color: #111; border-color: #909090; }
 .siteFooterCaps { position: absolute; left: calc(46 * var(--f)); right: calc(158 * var(--f)); top: calc(705 * var(--f)); display: flex; justify-content: space-between; align-items: flex-end; margin: 0; font: 400 calc(14 * var(--f)) / 1 var(--font-hv); font-stretch: 100%; text-transform: uppercase; white-space: nowrap; }
 .siteFooterCaps span { display: block; }
 
@@ -521,12 +524,12 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .homeProjectsCol ul, .homeProjectsList { margin: 0; padding: 0; list-style: none; }
 .homeProjectsList { position: absolute; left: calc(614 * var(--p)); top: calc(270 * var(--p)); display: flex; flex-direction: column; gap: 1px; width: calc(784 * var(--p)); }
 .homeProjectsList li { border-top: 1px solid #5c5c5c; transition: opacity 0.3s cubic-bezier(0.42, 0, 0.58, 1); }
-.homeProjectRow { display: grid; grid-template-columns: calc(115 * var(--p)) calc(348 * var(--p)) minmax(0, 1fr); align-items: center; padding: calc(14 * var(--p)) 0; color: #fbfbfb; text-decoration: none; }
+.homeProjectRow { display: grid; grid-template-columns: calc(115 * var(--p)) calc(342 * var(--p)) minmax(0, 1fr); align-items: center; padding: calc(14 * var(--p)) 0; color: #fbfbfb; text-decoration: none; } /* role at 457 (Figma 492:10683) */
 .homeProjectNo, .homeProjectName { font: 400 calc(20 * var(--p)) / 0.9 var(--font-hv); letter-spacing: calc(-1 * var(--p)); white-space: nowrap; transition: color 0.3s cubic-bezier(0, 0, 0.58, 1); }
 .homeProjectName { transition: color 0.3s cubic-bezier(0, 0, 0.58, 1), translate 0.45s cubic-bezier(0, 0, 0.58, 1); }
 .homeProjectRole { font: 400 calc(15 * var(--p)) / 0.9 var(--font-ko); letter-spacing: calc(-0.3 * var(--p)); white-space: nowrap; }
 /* SELECTED WORK (Figma "Grid" 618:3821): 91 top and bottom, 42 sides, title 63 then 106 to the Work cards (1635 tall). */
-.homeSelected { padding: calc(91 * var(--p)) calc(42 * var(--p)); }
+.homeSelected { padding: calc(91 * var(--p)) calc(42 * var(--p)); font-family: var(--font-hv); font-stretch: 100%; } /* card meta in Helvetica, as on Work (Figma 646:2600) */
 .home .homeSelectedTitle { margin: 0 0 calc(106 * var(--p)); color: #fbfbfb; font: 700 calc(63 * var(--p)) / 0.9 var(--font-hv); letter-spacing: calc(-3.15 * var(--p)); text-transform: uppercase; white-space: nowrap; }
 /* Hover: the row turns white (user asked, was blue) and slides, the others fade, a thumbnail follows the pointer (preview.js). */
 @media (hover: hover) and (pointer: fine) {

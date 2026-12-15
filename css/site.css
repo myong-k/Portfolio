@@ -894,7 +894,7 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .cfStage.hasNotes > .cfStageArt { position: relative; aspect-ratio: var(--ar); }
   .cfStage.hasNotes > .cfStageText { position: static; width: auto !important; padding: 0 16px; }
   .cfStage.hasNotes > .cfStageText.is-h { margin-top: 28px; font-size: 22px; }
-  .cfStage.hasNotes > .cfStageText.is-p { margin-top: 12px; font-size: 14px; }
+  .cfStage.hasNotes > .cfStageText.is-p { margin-top: 12px; font-size: 14px; word-break: keep-all; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cfJs .cfShapeIcon > * { transition: none !important; }

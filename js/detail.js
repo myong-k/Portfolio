@@ -1,44 +1,47 @@
 /* Work detail: the "next project" preview grows into the next page's hero before navigating. */
 (() => {
-  const next = document.querySelector('.wdNext');
-  if (!next) return;
+  const all = document.querySelectorAll('.wdNext');
   const { reduced } = window.MK;
-  const link = next.querySelector('.wdNextLink');
-  const kv = next.querySelector('.wdKv');
+  all.forEach((next) => {
+    const link = next.querySelector('.wdNextLink');
+    const kv = next.querySelector('.wdKv');
 
-  new IntersectionObserver(([entry]) => next.classList.toggle('isEnd', entry.intersectionRatio >= 0.85), {
-    threshold: [0, 0.85, 1],
-  }).observe(kv);
+    // The end-of-page zoom only for a single card: stacked cards touch, so a grown card would cover its neighbour.
+    if (all.length === 1) {
+      new IntersectionObserver(([entry]) => next.classList.toggle('isEnd', entry.intersectionRatio >= 0.85), {
+        threshold: [0, 0.85, 1],
+      }).observe(kv);
+    }
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reduced() || !kv.animate) return;
+      e.preventDefault();
+      const first = kv.getBoundingClientRect();
+      document.documentElement.style.overflow = 'hidden';
+      document.documentElement.classList.add('isNextLeaving');
+      next.classList.add('isLeaving');
+      const last = kv.getBoundingClientRect();
+      kv.style.transformOrigin = '0 0';
+      kv.animate(
+        [
+          {
+            transform: `translate(${first.left - last.left}px, ${first.top - last.top}px) scale(${first.width / last.width}, ${first.height / last.height})`,
+          },
+          { transform: 'none' },
+        ],
+        { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' },
+      );
+      requestAnimationFrame(() => next.classList.add('isShown'));
+      setTimeout(() => location.assign(link.href), 760);
+    });
 
-  link.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reduced() || !kv.animate) return;
-    e.preventDefault();
-    const first = kv.getBoundingClientRect();
-    document.documentElement.style.overflow = 'hidden';
-    document.documentElement.classList.add('isNextLeaving');
-    next.classList.add('isLeaving');
-    const last = kv.getBoundingClientRect();
-    kv.style.transformOrigin = '0 0';
-    kv.animate(
-      [
-        {
-          transform: `translate(${first.left - last.left}px, ${first.top - last.top}px) scale(${first.width / last.width}, ${first.height / last.height})`,
-        },
-        { transform: 'none' },
-      ],
-      { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' },
-    );
-    requestAnimationFrame(() => next.classList.add('isShown'));
-    setTimeout(() => location.assign(link.href), 760);
-  });
-
-  // Back/forward cache: undo the leaving state.
-  addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    next.classList.remove('isLeaving', 'isShown');
-    kv.style.transformOrigin = '';
-    document.documentElement.style.overflow = '';
-    document.documentElement.classList.remove('isNextLeaving');
+    // Back/forward cache: undo the leaving state.
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      next.classList.remove('isLeaving', 'isShown');
+      kv.style.transformOrigin = '';
+      document.documentElement.style.overflow = '';
+      document.documentElement.classList.remove('isNextLeaving');
+    });
   });
 })();
 

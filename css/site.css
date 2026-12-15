@@ -298,6 +298,8 @@ html.isInquiryOpen { overflow: hidden; }
 
 /* detail.nextBelow (--nb): space under the next-project card when Figma's is not 120 (EPI:LOG 492:6707: 240). */
 .wdNext { position: relative; padding: 0 0 calc(var(--nb, 120) * var(--p)); color: #fff; }
+/* detail.nextCount (EPI:LOG 492:6707): cards stacked with no gap; only the last one has the space under it. */
+.wdNext.isStacked { padding-bottom: 0; }
 .wdNextLink { position: absolute; inset: 0; z-index: 2; display: block; }
 .wdNext .wdHead { display: none; }
 .wdNext .wdKv { width: 44.444%; margin: 0 auto; border-radius: calc(8 * var(--t)); transform-origin: 50% 0; transition: transform 0.4s ease; }
@@ -373,7 +375,7 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 .wdSplit { position: relative; height: calc(var(--sh, 880) * var(--p)); }
 .wdSplitText { position: absolute; left: 0; top: calc(295 * var(--p)); width: calc(442 * var(--p)); color: #fbfbfb; }
 .wdSplitLabel, .wdSplitName { font: 400 calc(17 * var(--p)) / 1.1935 "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-en); font-stretch: normal; letter-spacing: -0.02em; }
-.wdSplit .wdSplitName { margin-top: calc(16 * var(--p)); font-size: calc(37 * var(--p)); font-weight: 500; }
+.wdSplit .wdSplitName { margin-top: calc(16 * var(--p)); font-size: calc(var(--sns, 37) * var(--p)); font-weight: 500; }
 .wdSplitIntro, .wdSplitIntro[lang="ko"] { margin-top: calc(60 * var(--p)); font-size: calc(14 * var(--p)); font-weight: 400; line-height: var(--sil, 1.5); letter-spacing: -0.01em; color: #fff; word-break: normal; }
 .wdSplitIntro + .wdSplitIntro { margin-top: calc(21 * var(--p)); }
 /* Manual line breaks (\n) of the Figma intro text (MONTSERRAT 544:5897) are kept on desktop. */
@@ -795,6 +797,21 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .cfLive.is-camp { border-radius: calc(22.8 * var(--p)); --bw: calc(2.18 * var(--p));
   -webkit-box-reflect: below calc(5 * var(--p)) linear-gradient(transparent 42.2%, rgba(255, 255, 255, .35)); }
 
+/* CAMPFLOW 492:4683 (2026-12-16): cluster flush right (radius and border on the left), centre flush left, both with a #a899b1 border.
+   Sizes are Figma px of the 1440 frame. */
+.cfStageArt { inset: 0; border-radius: inherit; }
+.cfStageArt > :not(.cfStageBg) { position: absolute; }
+.cfStage.hasNotes .cfLive::after { background: #a899b1; }
+.cfStage.hasNotes .cfLive.is-cluster { border-radius: calc(33.9 * var(--p)) 0 0 calc(33.9 * var(--p)); --bw: calc(1.695 * var(--p)); }
+.cfStage.hasNotes .cfLive.is-cluster::after { padding-right: 0; }
+.cfStage.hasNotes .cfLive.is-center { border-radius: 0 calc(33.93 * var(--p)) calc(33.93 * var(--p)) 0; --bw: calc(1.697 * var(--p));
+  box-shadow: calc(20.92 * var(--p)) calc(15.83 * var(--p)) calc(77.87 * var(--p)) rgba(16, 5, 43, .6); }
+/* Notes: Pretendard, heading Medium 30.888 / 1.24, text Regular 13.728 / 1.4, both -0.02em; Korean breaks between syllables as in Figma */
+.cfStageText.isNote { font-family: var(--font-ko); letter-spacing: -0.02em; }
+.cfStageText.isNote.is-h { font-size: calc(30.888 * var(--p)); line-height: 1.24; font-weight: 500; color: #f3f5f8; }
+.workDetailPage.isCopyHv .cfStageText.isNote.is-h:not([lang="ko"]) { font-family: var(--font-ko); font-weight: 500; }
+.cfStageText.isNote.is-p { font-size: calc(13.728 * var(--p)); line-height: 1.4; font-weight: 400; white-space: normal; word-break: normal; }
+
 /* Reveal once on entering the viewport (showing site data-rv: up / slide-l, 18rem at 1920) */
 .cfJs [data-cfrv] { transition: opacity .6s var(--ease), transform .7s var(--ease); }
 .cfJs [data-cfrv="up"]:not(.in) { opacity: 0; transform: translateY(calc(30 * var(--p))); }
@@ -872,6 +889,12 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .cfStage.hasPhones .cfPhonesFrame { order: 3; margin: 8px auto 0; }
   .cfStage.hasPhones .cfPhonesFrame.is-before { width: 100% !important; aspect-ratio: 1; }
   .cfStage.hasPhones .cfPhonesFrame.is-after { width: 50% !important; aspect-ratio: 36 / 74; }
+  /* Note stages: the picture keeps its ratio, the notes follow below it */
+  .cfStage.hasNotes { aspect-ratio: auto; padding-bottom: 32px; }
+  .cfStage.hasNotes > .cfStageArt { position: relative; aspect-ratio: var(--ar); }
+  .cfStage.hasNotes > .cfStageText { position: static; width: auto !important; padding: 0 16px; }
+  .cfStage.hasNotes > .cfStageText.is-h { margin-top: 28px; font-size: 22px; }
+  .cfStage.hasNotes > .cfStageText.is-p { margin-top: 12px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cfJs .cfShapeIcon > * { transition: none !important; }
@@ -883,6 +906,8 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .workDetailWide.isCrop img { height: 100%; object-fit: cover; }
 @media (min-width: 701px) {
   .workDetailPage.hasSide .cfStage { width: auto; margin-left: calc(var(--side) * var(--p)); margin-right: calc(var(--side) * var(--p)); }
+  /* fw: a stage wider than the column keeps its left edge and runs past the right one (CAMPFLOW 492:4683: 1365) */
+  .workDetailPage.hasSide .cfStage.isBleed { width: calc(var(--fw) * var(--p)); margin-right: 0; }
   /* head.nowrap: meta values stay on their lines (Figma columns hug their text). */
   .wdMeta.isPre dd { white-space: pre; }
 }

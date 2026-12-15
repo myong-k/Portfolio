@@ -881,6 +881,12 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
 .wdScreenView { position: absolute; inset: 0; }
 .wdScreenVideo { display: block; width: 100%; height: 100%; object-fit: cover; background: #0b0f0a; }
 .wdScreen:has(.wdScreenVideo) { background: #0b0f0a; } /* no light rim at the anti-aliased edge */
+/* Reels phones (NUDAKE): videos placed at Figma % of the block, the Reels overlay SVG on top. */
+.workDetailWide.wdReels { position: relative; aspect-ratio: var(--ar); background: #111; }
+.wdReel { position: absolute; overflow: hidden; background: #111; isolation: isolate; }
+.wdReel > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wdReel video { object-fit: cover; background: #111; }
+.wdReel img { pointer-events: none; }
 /* Copy with more than one paragraph keeps them together in the second column. */
 .wdCopyBody p + p { margin-top: calc(21 * var(--t)); }
 @media (min-width: 701px) {

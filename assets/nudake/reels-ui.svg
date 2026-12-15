@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 321.91 571.39" width="321.91" height="571.39">
+  <!-- Instagram Reels chrome drawn over the NUDAKE phone videos (Work / NUDAKE, Figma 492:5313).
+       Positions are phone px measured from the earlier Figma mockup export (mobile.jpg). -->
+  <defs>
+    <mask id="badge">
+      <rect width="321.91" height="571.39" fill="#fff"/>
+      <path d="M113.3 484.2l2.3 2.3 4.3-4.6" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- top bar: back, camera -->
+    <path d="M42 30.6l-8.6 6.4 8.6 6.4"/>
+    <path d="M270.1 30.9l1.3-2.6a1.6 1.6 0 0 1 1.4-.9h4.4a1.6 1.6 0 0 1 1.4.9l1.3 2.6h2.9a4.6 4.6 0 0 1 4.6 4.6v6.4a4.6 4.6 0 0 1-4.6 4.6h-15.6a4.6 4.6 0 0 1-4.6-4.6v-6.4a4.6 4.6 0 0 1 4.6-4.6z"/>
+    <circle cx="275" cy="38.4" r="4.4"/>
+    <!-- right column: like, comment, share, audio -->
+    <path d="M283.2 337.4s-11.2-6.6-11.2-12.8a5.6 5.6 0 0 1 11.2-1.6 5.6 5.6 0 0 1 11.2 1.6c0 6.2-11.2 12.8-11.2 12.8z" stroke-width="1.7"/>
+    <path d="M292.9 383.3a10.4 10.4 0 1 0-3.7 3.4l4.9 1.3z" stroke-width="1.7"/>
+    <path d="M294.4 418.6h-23.3l8.8 7.4 3 9.1z M294.4 418.6l-14.5 7.4" stroke-width="1.7"/>
+    <path d="M283.2 510.9h-6.4a5 5 0 0 1-5-5v-8.7a5 5 0 0 1 5-5h9.4a5 5 0 0 1 5 5v3.6a6.4 6.4 0 0 0-8 10.1z" stroke-width="1.7"/>
+    <!-- bottom nav: home, search, reels, shop -->
+    <path d="M31.8 546.8v-9.6l9.1-6.9 9.1 6.9v9.6h-5.9v-6.2h-6.4v6.2z" stroke-width="1.7"/>
+    <circle cx="98.4" cy="537.6" r="7" stroke-width="1.7"/>
+    <path d="M103.5 542.7l4.6 4.6" stroke-width="1.7"/>
+    <rect x="151.4" y="530.9" width="19.4" height="15.4" rx="4.4" stroke-width="1.7"/>
+    <path d="M151.6 535.6h19M156.4 531.1l2.6 4.4M162.3 531.1l2.6 4.4" stroke-width="1.5"/>
+    <path d="M213.3 534.3h15.4l-.9 10.6a2.6 2.6 0 0 1-2.6 2.4h-8.4a2.6 2.6 0 0 1-2.6-2.4z" stroke-width="1.7"/>
+    <path d="M217.2 534.3v-.7a3.8 3.8 0 0 1 7.6 0v.7M217.6 538.4a3.4 3.4 0 0 0 6.8 0" stroke-width="1.5"/>
+  </g>
+  <g fill="#fff">
+    <path d="M158.4 538.4v5.4l4.6-2.7z"/>
+    <path d="M289.6 501.4v8.2a1.9 1.9 0 1 1-1.2-1.8v-6.6l5.3-1.2v6.8a1.9 1.9 0 1 1-1.2-1.8v-3.9z"/>
+    <circle cx="276.8" cy="472.8" r="1.6"/>
+    <circle cx="283" cy="472.8" r="1.6"/>
+    <circle cx="289.2" cy="472.8" r="1.6"/>
+    <rect x="106" y="560" width="110.5" height="4.5" rx="2.25"/>
+    <!-- verified badge, check mark cut out -->
+    <path mask="url(#badge)" d="M116.8 476.6l1.7 1.3 2.1-.3.8 2 2 .8-.3 2.1 1.3 1.7-1.3 1.7.3 2.1-2 .8-.8 2-2.1-.3-1.7 1.3-1.7-1.3-2.1.3-.8-2-2-.8.3-2.1-1.3-1.7 1.3-1.7-.3-2.1 2-.8.8-2 2.1.3z"/>
+    <!-- avatars -->
+    <circle cx="44" cy="483.8" r="13.8"/>
+    <circle cx="279.7" cy="539.2" r="10.6"/>
+  </g>
+  <g font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#fff">
+    <text x="161.2" y="42.6" font-size="16.8" font-weight="500" text-anchor="middle" letter-spacing="-0.1">Reels</text>
+    <g font-size="11.2" font-weight="500" text-anchor="middle">
+      <text x="283.6" y="355">1004</text>
+      <text x="282.6" y="403.6">421</text>
+      <text x="282.6" y="452.6">1011</text>
+    </g>
+    <text x="63.5" y="488" font-size="11.2" font-weight="500" textLength="42" lengthAdjust="spacingAndGlyphs">NUDAKE</text>
+    <rect x="131.8" y="475.2" width="45" height="17.4" rx="4" fill="#fff" fill-opacity="0.08" stroke="#fff" stroke-opacity="0.55" stroke-width="0.6"/>
+    <text x="154.3" y="487.9" font-size="11.2" font-weight="500" text-anchor="middle">Follow</text>
+  </g>
+  <g font-family="'Times New Roman', Times, serif" font-weight="700" fill="#111" text-anchor="middle">
+    <text x="44" y="486" font-size="6.4" textLength="22.5" lengthAdjust="spacingAndGlyphs">NUDAKE</text>
+    <text x="279.7" y="541.1" font-size="4.9" textLength="17.2" lengthAdjust="spacingAndGlyphs">NUDAKE</text>
+  </g>
+</svg>

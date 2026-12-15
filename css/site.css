@@ -119,6 +119,10 @@ body[data-page="work"] .gnb::before {
 .gnbRole { color: #9b9b9b; cursor: default; }
 .gnbNav:has(> :is(a, button):hover) > :is(a, button):not(:hover) { opacity: 0.4; }
 .gnbMenuButton, .gnbSheet, .gnbSheetClose { display: none; }
+/* Figma "최종" Work detail frames (CAMPFLOW … U+ ONE, 2026-12-16): the GNB instance is at 44% opacity there (Work and About
+   stay at 100%). Dim the logo and the menu rather than .gnb itself, whose opacity is the footer fade (isLeaving).
+   Desktop only: the phone MENU button and sheet keep full strength. */
+@media (min-width: 701px) { body[data-page="detail"] :is(.gnbLogo, .gnbNav) { opacity: 0.44; } }
 
 /* --------------------------------------------------------------------------
    Work index

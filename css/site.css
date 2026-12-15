@@ -127,10 +127,11 @@ body[data-page="work"] .gnb::before {
 .work { min-height: 100vh; background: var(--bg); color: #fff; padding: calc(80 * var(--t)) calc(42 * var(--t)) calc(58 * var(--t)); font-family: var(--font-hv); font-stretch: 100%; cursor: default; }
 :is(.work, .homeSelected) a { color: inherit; text-decoration: none; }
 
-.workTabs { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: calc(12 * var(--t)); height: calc(263 * var(--t)); margin-bottom: calc(90 * var(--t)); padding: calc(40 * var(--t)) calc(10 * var(--t)) calc(20 * var(--t)); }
+.workTabs { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: calc(12 * var(--t)); height: calc(263 * var(--t)); margin-bottom: calc(90 * var(--t)); padding: calc(40 * var(--t)) calc(10 * var(--t)) calc(20 * var(--t)); }
 .workTitle { margin: 0; color: #fff; font-size: calc(118 * var(--t)); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; }
-/* Tabs: 66 x 25 outline pills, 12 apart (Figma "Menu pill"). The selected one is filled, as on hover. */
-.workTabsLine { display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--t)); padding-top: calc(1 * var(--t)); }
+/* Tabs: 66 x 25 outline pills, 20 apart (Figma "Menu pill"). Title and tabs sit on the left (Figma 492:4191, 2026-12-16; was centred).
+   The selected one is filled, as on hover. */
+.workTabsLine { display: flex; align-items: center; justify-content: flex-start; gap: calc(20 * var(--t)); padding-top: calc(1 * var(--t)); }
 .workTab { display: inline-flex; }
 .workTab button { -webkit-appearance: none; appearance: none; display: block; align-content: center; width: calc(66 * var(--t)); height: calc(25 * var(--t)); margin: 0; padding: 0; border: 1px solid #fff; border-radius: 999px; background: none; color: #fff; font: 400 calc(12 * var(--t)) / 1 var(--font-hv); letter-spacing: -0.02em; text-align: center; text-transform: uppercase; text-box-trim: trim-both; text-box-edge: cap alphabetic; white-space: nowrap; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
 .workTab button:hover, .workTab.isActive button { background: #fff; color: #111; }
@@ -430,13 +431,13 @@ html.isNextLeaving .siteLayer { z-index: 3; } /* keeps the footer below the fixe
 span.wdPill:hover { background: none; color: #fff; }
 /* Figma "최종" Home (492:4304). Sizes are Figma px of the 1440 frame (--p). Latin text is Helvetica. */
 .home { --font-hv: Helvetica, "Helvetica Neue", Arial, sans-serif; }
-.homeKv { position: relative; height: calc(900 * var(--p)); overflow: hidden; background: var(--bg); }
+.homeKv { position: relative; height: calc(839 * var(--p)); overflow: hidden; background: var(--bg); }
 .homeKv > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .homeKv > img.isActive { opacity: 1; }
 .homeKv::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.4); pointer-events: none; } /* 40% (Figma 20%): user asked for darker photos so the title reads */
 .homeKv::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: calc(270 * var(--p)); background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0)); pointer-events: none; }
 /* Intro copy (Figma 524:5327): left 42, top 623, 460 wide, Pretendard Medium 16 / 1.6, the two Figma lines. */
-.home .homeKvLede { position: absolute; left: calc(42 * var(--p)); top: calc(623 * var(--p)); z-index: 2; width: calc(460 * var(--p)); margin: 0; color: #fff; font-size: calc(16 * var(--p)); font-weight: 500; line-height: 1.6; letter-spacing: calc(-0.32 * var(--p)); white-space: nowrap; animation: homeFadeIn 1s ease 0.6s both; }
+.home .homeKvLede { position: absolute; left: calc(42 * var(--p)); top: calc(660 * var(--p)); z-index: 2; width: calc(541 * var(--p)); margin: 0; color: #fff; font-size: calc(16 * var(--p)); font-weight: 500; line-height: 1.6; letter-spacing: calc(-0.32 * var(--p)); white-space: nowrap; animation: homeFadeIn 1s ease 0.6s both; }
 .homeKvLede > span { display: block; }
 /* Entry motion (templates.mjs INTRO): a #111 cover with MIN K. that lifts away. Hidden unless html.isIntro.
    The key visual copy waits under the cover and fades in as it lifts (.isIntroOut). */

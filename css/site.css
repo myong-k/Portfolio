@@ -458,6 +458,9 @@ html.isIntro { overflow: hidden; }
 html.isIntro .siteIntro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: #111; color: #fff; }
 .siteIntroMark { display: flex; margin: 0; overflow: clip; white-space: pre; font: 900 min(calc(120 * var(--t)), calc((100vw - 48px) / 4.2)) / 1.35 var(--font-en); font-stretch: 125%; letter-spacing: -0.02em; }
 .siteIntroText { display: inline-block; opacity: 0; will-change: transform; }
+/* About cover (Figma 636:2476): blue Helvetica line at 615, 254 of a 1440 x 701 frame (50% - 105, 50% - 96.5). */
+html.isIntro .siteIntro.isAbout { display: block; background: #101010; }
+.siteIntro.isAbout .siteIntroMark { position: absolute; left: calc(50% - 105 * var(--t)); top: calc(50% - 96.5 * var(--t)); color: #2478ff; font: 400 calc(65.824 * var(--t)) / 0.9 var(--font-hv); font-stretch: normal; letter-spacing: calc(-3.2912 * var(--t)); }
 html.isIntro:not(.isIntroOut) .homeKvLede { animation-play-state: paused; }
 @keyframes homeFadeIn { from { opacity: 0; } }
 
@@ -584,6 +587,7 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
    Mobile (700px and below)
    -------------------------------------------------------------------------- */
 @media (max-width: 700px) {
+  .siteIntro.isAbout .siteIntroMark { left: 16px; top: 50%; translate: 0 -50%; font-size: calc((100vw - 32px) / 9.8); letter-spacing: -0.05em; }
   :root { --t: 1px; --gnb-h: calc(74px + env(safe-area-inset-top, 0px)); }
   body { font-size: 12px; }
 

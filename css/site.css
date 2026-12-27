@@ -901,7 +901,12 @@ a.homeAwardRow:focus-visible, a.homeProjectRow:focus-visible { outline: 2px soli
   .workDetailPage.isFigma .wdCopy p[lang="ko"] { font-weight: 500; }
   /* --ls: per-block letter-spacing (em) so a paragraph wraps where the Figma text (Apple SD Gothic Neo) does. */
   .workDetailPage.isFigma .wdCopy p { letter-spacing: var(--ls, -0.01em); }
+  /* copy.at (templates.mjs): one heading + text box placed at Figma px inside a fixed-height section. */
+  .workDetailPage.isFigma .wdCopy.isAt { display: block; position: relative; height: calc(var(--ah) * var(--p)); padding: 0; box-sizing: border-box; }
+  .wdCopy.isAt .wdCopyAt { position: absolute; left: calc(var(--ax) * var(--p)); top: calc(var(--ay) * var(--p)); width: calc(var(--aw) * var(--p)); }
+  .wdCopy.isAt .wdCopyAt p { margin-top: calc(var(--ag) * var(--p)); font-size: calc(var(--as, 14) * var(--t)); line-height: 1.5; }
 }
+@media (max-width: 700px) { .wdCopyAt { display: contents; } }
 
 @media (max-width: 700px) {
   .cfStage { width: calc(100% - 16px); margin: 0 8px 20px; border-radius: 6px; }
